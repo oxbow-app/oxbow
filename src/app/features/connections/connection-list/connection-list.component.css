@@ -1,0 +1,154 @@
+:host {
+  display: block;
+  min-block-size: 0;
+}
+
+ul,
+li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list {
+  display: grid;
+  align-content: start;
+  gap: var(--space-half);
+  /* The same insets as a section body in the workspace's sidebar, so rows line up with its tables. */
+  padding: 0 var(--space-2) var(--space-1);
+}
+
+.list:focus-visible,
+.item:focus-visible {
+  outline: none;
+}
+
+.item:focus-visible > .row {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+/* A group's rows sit in the list's own rhythm. */
+[role='group'] {
+  display: grid;
+  gap: var(--space-half);
+}
+
+[role='group']:not(:empty) {
+  margin-block-start: var(--space-half);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  padding-block: var(--space-1);
+  /* As the workspace's outline rows (`outline-rows.css`). */
+  padding-inline: calc(var(--space-1) + var(--depth, 0) * var(--space-4)) var(--space-2);
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+
+.row:hover {
+  background: var(--color-bg-hover);
+}
+
+.group-row {
+  gap: var(--space-1);
+}
+
+.icon {
+  flex: none;
+  color: var(--color-kind-schema);
+}
+
+.group-row .icon {
+  margin-inline-end: var(--space-1);
+  color: var(--color-icon);
+}
+
+.chevron {
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  color: var(--color-icon);
+  transition: rotate var(--duration-fast) var(--ease-out);
+}
+
+.collapsed > .chevron {
+  rotate: -90deg;
+}
+
+.text {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.name,
+.details,
+.group-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.name,
+.group-name {
+  color: var(--color-text-strong);
+}
+
+.group-name {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  font-weight: var(--weight-semibold);
+}
+
+.count {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.details {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.connecting .details {
+  color: var(--color-accent-text);
+}
+
+/* Selection follows focus: accent while the list is focused and the window is key, gray otherwise. The gap a
+   dragged row leaves is never filled. */
+.item[aria-selected='true'] > .row:not(.cdk-drag-placeholder) {
+  background: var(--color-selection-unfocused);
+}
+
+.list:focus-within .item[aria-selected='true'] > .row:not(.cdk-drag-placeholder) {
+  background: var(--color-selection-focused);
+}
+
+.list:focus-within .item[aria-selected='true'] > .row :is(.name, .details, .icon) {
+  color: var(--color-on-accent);
+}
+
+:host-context(html[data-window-inactive])
+  .list
+  .item[aria-selected='true']
+  > .row:not(.cdk-drag-placeholder) {
+  background: var(--color-selection-unfocused);
+}
+
+:host-context(html[data-window-inactive]) .list .item[aria-selected='true'] > .row .name {
+  color: var(--color-text-strong);
+}
+
+:host-context(html[data-window-inactive]) .list .item[aria-selected='true'] > .row .details {
+  color: var(--color-text-muted);
+}
+
+:host-context(html[data-window-inactive]) .list .item[aria-selected='true'] > .row .icon {
+  color: var(--color-kind-schema);
+}

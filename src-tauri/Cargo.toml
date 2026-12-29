@@ -1,0 +1,169 @@
+[package]
+name = "oxbow"
+version = "0.14.0"
+description = "Oxbow, a desktop database client"
+authors = ["Diego Inostroza"]
+license = "AGPL-3.0-only"
+repository = "https://github.com/oxbow-app/oxbow"
+edition = "2024"
+rust-version = "1.90"
+default-run = "Oxbow"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+# The executable is "Oxbow": macOS shows the process name in bold in the menu bar, and in `tauri dev` that is
+# the binary's name, not `productName`.
+[[bin]]
+name = "Oxbow"
+path = "src/main.rs"
+
+[lib]
+name = "oxbow_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.7.3", features = [] }
+
+[dependencies]
+# `float_roundtrip`: parse floats exactly, so a `Cell::Float` sent back by the frontend keeps every bit
+# (the default parser can be off by one ulp).
+serde_json = { version = "1.0", features = ["float_roundtrip", "preserve_order"] }
+serde = { version = "1.0", features = ["derive"] }
+log = "0.4"
+tauri = { version = "2.12.4", features = [] }
+tauri-plugin-log = "2"
+# Native save and open panels (NSSavePanel/NSOpenPanel): where an export is written, and the CA file of a
+# connection. The webview cannot show them itself.
+tauri-plugin-dialog = "2.8"
+thiserror = "2"
+# Decodes the destination path of Export Diagram… (diagram_export/commands.rs). Already in the tree through tauri.
+percent-encoding = "2"
+async-trait = "0.1"
+# `time` for the MySQL connect timeout (mysql_async has none of its own); `net` and `io-util` for the SSH
+# tunnel's local listener and the copy between it and the SSH channel.
+tokio = { version = "1", features = ["rt", "sync", "time", "net", "io-util"] }
+futures-util = "0.3"
+# Unique temp files for atomic writes of the connections file (connections/store.rs).
+tempfile = "3"
+# The password of the read-only login Oxbow creates for agents (mcp/read_only_user.rs), from the OS's random
+# source. Already in the tree through other crates.
+getrandom = "0.3"
+# Codex's MCP registration (mcp/install/codex.rs): edits its config.toml keeping the user's comments and
+# layout. Already in the tree through tauri-build.
+toml_edit = "0.25"
+
+# Secrets (secrets/): the keyring API plus one native store per platform, in the target sections below.
+keyring-core = "1"
+
+# PostgreSQL driver (drivers/postgres/). TLS is rustls with the ring provider and the macOS trust store;
+# no OpenSSL.
+tokio-postgres = "0.7.18"
+# Buffer type of tokio-postgres' `ToSql`, for the text-format parameters (drivers/postgres/params.rs).
+bytes = "1"
+postgres-protocol = "0.6.12"
+fallible-iterator = "0.2"
+tokio-postgres-rustls = "0.14.0"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+rustls-platform-verifier = "0.7.1"
+
+# MySQL driver (drivers/mysql/). Without default features, which would build zlib from C: `minimal-rust` is
+# the pure-Rust compression backend, `rustls-tls` + `ring` + `tls12` give rustls with the same ring provider as
+# PostgreSQL (no OpenSSL, no aws-lc C build) and TLS 1.2 for older servers. No `derive`, `chrono` or `time`:
+# values are decoded by our own code (drivers/mysql/types.rs).
+mysql_async = { version = "0.37.1", default-features = false, features = ["minimal-rust", "rustls-tls", "ring", "tls12"] }
+
+# Time zone math for zoned timestamps (drivers/session_zone.rs). `jiff` over `chrono-tz`: it reads the
+# operating system's tz database (`/usr/share/zoneinfo` on macOS, feature `tzdb-zoneinfo`) instead of bundling a
+# snapshot, so the app follows the system's tz updates; it parses the POSIX rules (`<-03>+03`, `EST5EDT`) that
+# PostgreSQL reports as zones, and resolves wall-clock readings in a DST fold (MySQL). Windows has no tz database
+# of its own, so there (and only there) `tzdb-bundle-platform` bundles one. No other default features: no
+# system-zone detection (the session's zone comes from the server, not from the user's machine).
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-zoneinfo", "tzdb-bundle-platform"] }
+
+# Excel export (export/xlsx.rs). An .xlsx file is a zip of XML parts with a fixed schema (shared styles, content
+# types, relationships); writing that by hand would be a project of its own. `constant_memory` streams the
+# worksheet rows to a temp file as they arrive instead of holding them, so a full re-run to a file keeps memory
+# flat. Pure Rust, no default features.
+rust_xlsxwriter = { version = "0.101", default-features = false, features = ["constant_memory"] }
+
+# SSH tunnels (tunnel/). Pure Rust: `ring` instead of the default aws-lc-rs (a C build), `rsa` for RSA keys, no
+# `flate2` (compression is not worth it for a forward that mostly carries already compact protocol frames). The
+# key parsing, known_hosts and ssh-agent support that used to be `russh-keys` live in `russh::keys` now.
+russh = { version = "0.64.1", default-features = false, features = ["ring", "rsa"] }
+if-addrs = "0.15.0"
+tauri-plugin-updater = "2"
+csv = "1.4"
+# Decodes CSV and TSV files that are not UTF-8 (Windows-1252, UTF-16). Already in the tree through `calamine`.
+encoding_rs = "0.8"
+calamine = { version = "0.37", default-features = false }
+tauri-plugin-opener = "2"
+# The platform the frontend lays its window out for (window buttons, menu button, Ctrl or ⌘ in shortcuts). Its
+# script hands the value to the page before it loads, so the first paint already has the right layout.
+tauri-plugin-os = "2"
+# `backup`: SQLite's online backup API, which copies a database others may be writing to (drivers/sqlite/backup.rs).
+rusqlite = { version = "0.41.1", features = ["bundled", "column_decltype", "column_metadata", "backup"] }
+# Gzip for backup files (backup/): what `gunzip` and `zcat` read, so a backup also restores with the engines'
+# own command-line clients. The pure-Rust backend; already in the tree through mysql_async.
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+
+# Import Connections (connections/import/): TablePlus keeps its connections in a property list, DataGrip in XML
+# files, and DBeaver encrypts its saved credentials with AES-CBC under a key every install shares. All four are
+# already in the tree through Tauri, calamine and the SSH key parsing.
+plist = "1.10"
+quick-xml = "0.42"
+aes = "0.9"
+cbc = { version = "0.2", features = ["block-padding"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+apple-native-keyring-store = { version = "1", features = ["keychain"] }
+# AppKit's full screen notifications for the main window (full_screen.rs). Already in the tree through Tauri.
+objc2 = "0.6"
+block2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSResponder", "NSWindow"] }
+objc2-foundation = { version = "0.3", default-features = false, features = [
+  "std",
+  "block2",
+  "NSNotification",
+  "NSOperation",
+  "NSString",
+] }
+
+# The Credential Manager. No `search`: Oxbow looks secrets up by name only, and it would pull in regex.
+[target.'cfg(windows)'.dependencies]
+windows-native-keyring-store = { version = "1.1", default-features = false }
+# The MCP pipe (mcp/endpoint/): its permissions, and the user of the process at each end. Already in the tree.
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_Security_Authorization",
+  "Win32_System_Pipes",
+  "Win32_System_Threading",
+] }
+
+# The Secret Service over D-Bus (GNOME Keyring, KWallet). zbus is pure Rust, unlike libdbus; `async-io` runs its
+# own executor, so the blocking calls work from any thread, and `crypto-rust` avoids OpenSSL.
+# The MCP bridge on Windows (src/bin/oxbow-mcp/transport.rs): its threads block on the named pipe through
+# `SyncIoBridge`. Already in the tree through Tauri.
+[target.'cfg(windows)'.dependencies.tokio-util]
+version = "0.7"
+features = ["io-util"]
+
+[target.'cfg(unix)'.dependencies]
+# `setsid` and `kill`: child processes apart from the terminal Oxbow was started from (mcp/new_session.rs).
+libc = "0.2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus-secret-service-keyring-store = { version = "1", features = ["rt-async-io-crypto-rust"] }
+# The keyring store cannot create the default keyring a fresh system lacks (secrets/default_keyring.rs).
+secret-service = { version = "5", features = ["rt-async-io-crypto-rust"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+zip = { version = "9.0.5", default-features = false, features = ["deflate"] }
+
+[features]
+# Exposes the driver contract checks to integration tests in tests/ (they run against real databases).
+contract-tests = ["tokio/macros"]
+# Keeps saved passwords in a plain file in the app's data folder instead of the system's store, for a test
+# build driven unattended against local test databases. Never enabled for a release.
+qa-secrets = []

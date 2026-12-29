@@ -1,0 +1,35 @@
+[
+  {
+    "active": 1,
+    "tabs": [
+      {
+        "kind": "query",
+        "queryId": "q18f2a"
+      },
+      {
+        "kind": "table",
+        "schema": "public",
+        "table": "orders",
+        "tableKind": "table"
+      },
+      {
+        "kind": "table",
+        "schema": null,
+        "table": "users",
+        "tableKind": "materializedView"
+      },
+      {
+        "kind": "diagram",
+        "schema": "public"
+      },
+      {
+        "kind": "file",
+        "path": "reports/monthly.sql"
+      }
+    ]
+  },
+  {
+    "active": null,
+    "tabs": []
+  }
+]

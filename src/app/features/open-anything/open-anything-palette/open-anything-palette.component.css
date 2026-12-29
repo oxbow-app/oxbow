@@ -1,0 +1,137 @@
+/*
+ * Floats over the whole window on a dimmed backdrop, its field near the middle of the window: it belongs to no
+ * toolbar, so it does not look attached to one. The field stays put and the list grows down from it, so typing
+ * never moves it. A click on the backdrop takes the focus away, which closes it.
+ */
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-block-start: var(--offset-palette);
+  background: var(--color-scrim);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  inline-size: var(--size-sheet);
+  max-inline-size: calc(100% - 2 * var(--space-4));
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-popover);
+  color: var(--color-text);
+  box-shadow: var(--shadow-popover);
+  font: var(--weight-regular) var(--text-md) / 1 var(--font-ui);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  block-size: var(--size-control);
+  padding: 0 var(--space-2);
+  border: var(--border-hairline) solid var(--color-accent);
+  border-radius: calc(var(--radius-md) - var(--space-1) / 2);
+  background: var(--color-bg-input);
+  box-shadow: 0 0 0 var(--size-focus-ring) var(--color-focus-ring);
+}
+
+.field svg {
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  color: var(--color-icon);
+}
+
+input {
+  flex: 1;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  appearance: none;
+}
+
+input:focus-visible {
+  outline: none;
+}
+
+input::placeholder {
+  color: var(--color-text-faint);
+}
+
+/* Twelve rows, or what fits below the field in a short window. */
+.list {
+  max-block-size: min(
+    12 * var(--size-row),
+    100vh - var(--offset-palette) - var(--size-control) - 3 * var(--space-1) - var(--space-4)
+  );
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.option,
+.empty {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  block-size: var(--size-row);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.option[data-active='true'],
+.option:hover {
+  background: var(--color-bg-selected);
+}
+
+.kind {
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  color: var(--color-icon);
+}
+
+.kind.table {
+  color: var(--color-kind-table);
+}
+
+.kind.view {
+  color: var(--color-kind-view);
+}
+
+.kind.query {
+  color: var(--color-kind-query);
+}
+
+.kind.schema {
+  color: var(--color-kind-schema);
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.detail,
+.empty {
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+}
+
+.detail {
+  margin-inline-start: auto;
+  flex: none;
+}

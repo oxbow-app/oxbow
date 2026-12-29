@@ -1,0 +1,26 @@
+[
+  {
+    "failed": false,
+    "manualCommit": true,
+    "open": true,
+    "schemaChangesCommit": true,
+    "sessionId": "session-1",
+    "statements": 3
+  },
+  {
+    "failed": false,
+    "manualCommit": false,
+    "open": false,
+    "schemaChangesCommit": false,
+    "sessionId": "session-1",
+    "statements": 0
+  },
+  {
+    "failed": true,
+    "manualCommit": true,
+    "open": true,
+    "schemaChangesCommit": true,
+    "sessionId": "session-2",
+    "statements": 3
+  }
+]

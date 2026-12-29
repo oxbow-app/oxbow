@@ -1,0 +1,111 @@
+/* Dense read-only tables shared by every Structure section. */
+:host {
+  display: block;
+  min-inline-size: 0;
+  overflow-x: auto;
+}
+
+table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-md);
+  color: var(--color-text);
+}
+
+th,
+td {
+  block-size: var(--size-row);
+  padding: 0 var(--space-3);
+  border-block-end: var(--border-width) solid var(--color-border);
+  text-align: start;
+  white-space: nowrap;
+}
+
+th:first-child,
+td:first-child {
+  padding-inline-start: var(--space-4);
+}
+
+th {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+tbody tr:hover {
+  background: var(--color-bg-hover);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.name {
+  color: var(--color-text-strong);
+}
+
+.type {
+  color: var(--syntax-type);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.faint {
+  color: var(--color-text-faint);
+}
+
+/* Medium text (defaults, generation expressions) may wrap when the window is narrow. */
+.soft {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* Long text (comments, expressions) wraps instead of widening the table past the window. */
+.wrap {
+  min-inline-size: 24ch;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.icon {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  vertical-align: middle;
+}
+
+.icon-cell {
+  inline-size: var(--size-icon-sm);
+  padding-inline-end: 0;
+}
+
+.key {
+  color: var(--color-edited-border);
+}
+
+.check {
+  color: var(--color-icon);
+}
+
+/* A table name that opens its tab: link text in the accent, a plain button underneath. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.link:focus-visible {
+  border-radius: var(--radius-sm);
+  outline: var(--space-half) solid var(--color-focus-ring);
+}

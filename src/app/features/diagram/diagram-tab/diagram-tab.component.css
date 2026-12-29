@@ -1,0 +1,94 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  /* The tab's panel is a block, not a flex container: take its height, as the query and table tabs do. */
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  min-block-size: 0;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.canvas {
+  flex: 1;
+  min-block-size: 0;
+}
+
+/* The inspector docks on the right; its left edge drags to make it wider (`InspectorWidthService`). */
+.inspector {
+  position: relative;
+  display: flex;
+  flex: none;
+  inline-size: var(--diagram-inspector-width, var(--size-diagram-inspector));
+  /* Never so wide that the canvas disappears in a narrow window. */
+  max-inline-size: 70%;
+}
+
+.inspector-body {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.inspector-resize {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(-1 * var(--size-resize-hit) / 2);
+  z-index: 1;
+  inline-size: var(--size-resize-hit);
+  cursor: col-resize;
+}
+
+.inspector-resize:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 var(--size-focus-ring) var(--color-focus-ring);
+}
+
+/* The pending changes bar floats at the bottom center of the canvas, as it does over the grid; a failed Apply
+   says why just above it. */
+.pending {
+  position: absolute;
+  inset-block-end: var(--space-3);
+  inset-inline: 0;
+  z-index: 5;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  inline-size: fit-content;
+  max-inline-size: calc(100% - 2 * var(--space-3));
+  margin-inline: auto;
+}
+
+.apply-error {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-popover);
+  box-shadow: var(--shadow-popover);
+}
+
+.state {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-2);
+  flex: 1;
+  margin: 0;
+  padding: var(--space-6);
+  color: var(--color-text-muted);
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.state-title {
+  color: var(--color-text);
+  font-size: var(--text-md);
+}

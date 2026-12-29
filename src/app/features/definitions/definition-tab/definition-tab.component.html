@@ -1,0 +1,57 @@
+@if (session(); as session) {
+  @if (session.ready()) {
+    @if (readOnly()) {
+      <p class="notice" role="note">
+        This connection is read only, so changes to the definition can’t be applied.
+      </p>
+    } @else if (dropsFirst()) {
+      <p class="notice" role="note">
+        <svg lucideTriangleAlert class="notice-icon" aria-hidden="true"></svg>
+        Apply drops the {{ tab().object.ref.kind }} and creates it again, which isn’t atomic. If the
+        new definition fails, the previous one is created again.
+      </p>
+    }
+    <ox-sql-editor
+      class="editor"
+      [engine]="engine()"
+      [value]="session.draft()"
+      [errorMark]="session.errorMark()"
+      (valueChange)="session.draft.set($event)"
+      (errorCleared)="session.errorMark.set(undefined)"
+    />
+    @if (session.edited() || applyError()) {
+      <div class="pending">
+        @if (applyError(); as error) {
+          <ox-error-message class="apply-error" [error]="error" />
+        }
+        @if (session.edited()) {
+          <app-pending-changes-bar
+            actionLabel="Apply"
+            busyLabel="Applying…"
+            [count]="1"
+            [saving]="session.applying().kind === 'applying'"
+            [sql]="pendingSql()"
+            (discard)="session.discard()"
+            (save)="apply()"
+          />
+        }
+      </div>
+    }
+  } @else if (loadError(); as error) {
+    <div class="state">
+      <ox-error-message [error]="error" />
+      <button oxButton (click)="session.load()">Try Again</button>
+    </div>
+  } @else {
+    <p class="state" role="status">Loading the definition…</p>
+  }
+}
+@if (confirming()) {
+  <ox-confirm-sheet
+    confirmLabel="Apply"
+    [heading]="confirmHeading()"
+    message="This connection is protected. The change applies to its database right away."
+    (confirmed)="confirmApply()"
+    (cancelled)="confirming.set(false)"
+  />
+}

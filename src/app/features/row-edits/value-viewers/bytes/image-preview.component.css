@@ -1,0 +1,30 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-block-size: 0;
+}
+
+.frame {
+  display: grid;
+  place-items: center;
+  min-block-size: 0;
+  max-block-size: var(--size-value-view);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-chrome);
+  overflow: hidden;
+}
+
+img {
+  max-inline-size: 100%;
+  max-block-size: calc(var(--size-value-view) - 2 * var(--space-2));
+  object-fit: contain;
+}
+
+.caption {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}

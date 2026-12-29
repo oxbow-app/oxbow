@@ -1,0 +1,68 @@
+:host {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+/* Above the editor, like a query tab's agent notice: why Apply can't run, or what it does on this engine. */
+.notice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-border);
+  background: var(--color-bg-chrome);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  text-wrap: pretty;
+}
+
+.notice-icon {
+  flex: none;
+  inline-size: var(--size-icon);
+  block-size: var(--size-icon);
+  color: var(--color-warning);
+}
+
+.editor {
+  flex: 1;
+  min-block-size: 0;
+}
+
+/* The pending changes bar floats at the bottom center of the editor, as over the grid and the diagram; a failed
+   Apply says why just above it. */
+.pending {
+  position: absolute;
+  inset-block-end: var(--space-3);
+  inset-inline: 0;
+  z-index: 5;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  inline-size: fit-content;
+  max-inline-size: calc(100% - 2 * var(--space-3));
+  margin-inline: auto;
+}
+
+.apply-error {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-popover);
+  box-shadow: var(--shadow-popover);
+}
+
+.state {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-2);
+  flex: 1;
+  margin: 0;
+  padding: var(--space-6);
+  color: var(--color-text-muted);
+  text-align: center;
+  text-wrap: pretty;
+}

@@ -1,0 +1,42 @@
+@if (field(); as field) {
+  <th
+    scope="row"
+    class="row-header field"
+    aria-colindex="1"
+    [class.selected]="headerSelected()"
+    [attr.title]="field.name + ' · ' + field.typeName"
+  >
+    <app-column-label [column]="field" />
+  </th>
+} @else {
+  <!-- prettier-ignore -->
+  <th scope="row" class="row-header row-number" aria-colindex="1" [class.selected]="headerSelected()">{{ label() }}</th>
+}
+@let selected = span();
+@let active = activeCol();
+@let states = cellStates();
+@let hidden = hiddenColumns();
+@let pins = pinStarts();
+@let lastPin = lastPinned();
+@let links = linkColumns();
+@for (display of displays(); track $index) {
+  <!-- Text right against the tags: cells copy and measure their exact value. -->
+  <!-- prettier-ignore -->
+  <td
+    class="cell"
+    [attr.data-col]="$index"
+    [attr.data-tone]="display.tone"
+    [attr.data-state]="states?.[$index]"
+    [attr.aria-colindex]="$index + 2"
+    [attr.aria-selected]="selected !== null && $index >= selected.from && $index <= selected.to"
+    [attr.tabindex]="$index === active ? 0 : -1"
+    [class.edited]="edited()[$index]"
+    [class.active]="$index === active"
+    [class.hidden]="hidden[$index]"
+    [class.pinned]="!!pins[$index]"
+    [class.last-pinned]="$index === lastPin"
+    [class.link]="links[$index] && display.tone !== 'null' && display.tone !== 'default'"
+    [style.inset-inline-start]="pins[$index]"
+  >{{ display.text }}@if (links[$index] && display.tone !== 'null' && display.tone !== 'default') {<button type="button" class="peek" tabindex="-1" aria-label="Peek Referenced Row" title="Peek Referenced Row"><svg lucideArrowUpRight aria-hidden="true"></svg></button>}</td>
+}
+<td class="filler" aria-hidden="true"></td>

@@ -1,0 +1,6 @@
+<app-structure-section [heading]="heading()">
+  <button oxButton sectionActions class="copy" (click)="copy()">
+    {{ copied() ? 'Copied' : 'Copy' }}
+  </button>
+  <ox-sql-viewer [engine]="engine()" [text]="sql()" />
+</app-structure-section>

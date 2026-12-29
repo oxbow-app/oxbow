@@ -1,0 +1,18 @@
+[
+  {
+    "encoding": "UTF8",
+    "kind": "create",
+    "name": "shop",
+    "owner": "app"
+  },
+  {
+    "encoding": null,
+    "kind": "create",
+    "name": "plain",
+    "owner": null
+  },
+  {
+    "kind": "drop",
+    "name": "old"
+  }
+]

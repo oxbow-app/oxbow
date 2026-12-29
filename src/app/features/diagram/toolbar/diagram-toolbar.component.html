@@ -1,0 +1,86 @@
+<span class="path">
+  <svg lucideWorkflow class="kind" aria-hidden="true"></svg>
+  <span class="schema">{{ tab().schema }}</span>
+</span>
+@if (session(); as session) {
+  <label class="filter">
+    <svg lucideFunnel class="icon" aria-hidden="true"></svg>
+    <input
+      oxTextField
+      type="search"
+      aria-label="Highlight tables by name"
+      placeholder="Table name"
+      [value]="session.filter()"
+      [disabled]="!ready()"
+      (input)="setFilter($event)"
+    />
+  </label>
+  <button
+    oxButton
+    title="Show only primary and foreign key columns"
+    [attr.aria-pressed]="session.keysOnly()"
+    [disabled]="!ready()"
+    (click)="session.keysOnly.set(!session.keysOnly())"
+  >
+    <svg lucideKeyRound aria-hidden="true"></svg>
+    <span class="label">Keys Only</span>
+  </button>
+  <button oxButton title="Add a table to the schema" [disabled]="!editable()" (click)="newTable()">
+    <svg lucideTableProperties aria-hidden="true"></svg>
+    <span class="label">New Table</span>
+  </button>
+  <button
+    oxIconButton
+    label="Undo Schema Change"
+    shortcut="Mod+Z"
+    [disabled]="!editable() || !session.canUndo()"
+    (click)="session.undo()"
+  >
+    <svg lucideUndo2 aria-hidden="true"></svg>
+  </button>
+  <span class="spacer"></span>
+  <button
+    oxButton
+    title="Arrange every table again, replacing where you put them"
+    [disabled]="!ready()"
+    (click)="session.arrange()"
+  >
+    <svg lucideLayoutGrid aria-hidden="true"></svg>
+    <span class="label">Auto Layout</span>
+  </button>
+  <button
+    oxButton
+    title="Save the diagram as a PNG or SVG image"
+    [disabled]="!ready()"
+    (click)="exporting.set(true)"
+  >
+    <svg lucideImageDown aria-hidden="true"></svg>
+    <span class="label">Export…</span>
+  </button>
+  <span class="zoom" role="group" aria-label="Zoom">
+    <button
+      oxIconButton
+      label="Zoom Out (−)"
+      [disabled]="!ready()"
+      (click)="session.zoomBy(1 / zoomStep)"
+    >
+      <svg lucideMinus aria-hidden="true"></svg>
+    </button>
+    <span class="zoom-level" aria-live="polite">{{ zoomLabel() }}</span>
+    <button
+      oxIconButton
+      label="Zoom In (+)"
+      [disabled]="!ready()"
+      (click)="session.zoomBy(zoomStep)"
+    >
+      <svg lucidePlus aria-hidden="true"></svg>
+    </button>
+  </span>
+  <button oxButton title="Show every table (0)" [disabled]="!ready()" (click)="session.fit()">
+    <svg lucideMaximize aria-hidden="true"></svg>
+    <span class="label">Fit</span>
+  </button>
+  @if (exporting()) {
+    <app-diagram-export-sheet [session]="session" (closed)="exporting.set(false)" />
+  }
+}

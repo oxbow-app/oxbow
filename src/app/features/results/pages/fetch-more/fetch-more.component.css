@@ -1,0 +1,38 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-inline-start: var(--space-2);
+}
+
+:host:empty {
+  display: none;
+}
+
+.hint {
+  color: var(--color-warning);
+}
+
+.status {
+  color: var(--color-text-muted);
+}
+
+.error {
+  color: var(--color-danger);
+}
+
+/* A quiet text action, sized for the status bar. */
+.action {
+  block-size: calc(var(--size-control) - var(--space-1));
+  padding: 0 var(--space-1);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-accent-text);
+  font: inherit;
+  cursor: default;
+}
+
+.action:hover {
+  background: var(--color-bg-hover);
+}

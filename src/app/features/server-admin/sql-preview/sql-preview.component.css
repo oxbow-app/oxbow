@@ -1,0 +1,29 @@
+:host {
+  display: contents;
+}
+
+.label {
+  align-self: start;
+  padding-block-start: var(--space-1);
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+.hint {
+  margin: 0;
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+}
+
+.statements {
+  max-block-size: var(--size-sql-preview-max-height);
+  margin: 0;
+  padding: var(--space-2);
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-content);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  white-space: pre;
+}

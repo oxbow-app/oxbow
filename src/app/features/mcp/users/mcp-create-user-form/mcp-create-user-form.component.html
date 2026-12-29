@@ -1,0 +1,34 @@
+<form
+  class="form"
+  novalidate
+  [attr.aria-label]="'Create a read-only user on ' + connectionName()"
+  (submit)="create($event)"
+  (keydown.escape)="cancelled.emit()"
+>
+  <label class="label" [for]="connectionId() + '-new-mcp-user'">User</label>
+  <input oxTextField mono [id]="connectionId() + '-new-mcp-user'" [formField]="form.user" />
+  <ox-field-error class="message" [field]="form.user" />
+  <p class="hint">
+    Oxbow creates this user with the connection’s own login, lets it read the tables and views that
+    login sees, and makes it the user agents log in as. Its password is random and goes straight to
+    the keychain. The connection’s login must be allowed to create users.
+  </p>
+  <div class="sql">
+    <button oxButton type="button" [attr.aria-expanded]="showingSql()" (click)="toggleSql()">
+      {{ showingSql() ? 'Hide SQL' : 'Show SQL' }}
+    </button>
+    @if (showingSql()) {
+      @if (preview.isLoading()) {
+        <p class="hint">Reading the schemas…</p>
+      } @else if (preview.error()) {
+        <p class="hint">Couldn’t read what the user would get.</p>
+      } @else if (preview.hasValue()) {
+        <pre class="statements">{{ preview.value()?.join(';\n') }};</pre>
+      }
+    }
+  </div>
+  <div class="actions">
+    <button oxButton oxKeepFocus type="button" (click)="cancelled.emit()">Cancel</button>
+    <button oxButton variant="primary" type="submit" [disabled]="busy()">Create User</button>
+  </div>
+</form>

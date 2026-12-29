@@ -1,0 +1,44 @@
+[
+  {
+    "editable": true,
+    "elapsedMs": 7,
+    "firstKey": [
+      {
+        "type": "int",
+        "value": 201
+      }
+    ],
+    "hasMore": true,
+    "keyColumns": ["id"],
+    "lastKey": [
+      {
+        "type": "int",
+        "value": 300
+      }
+    ],
+    "messages": [],
+    "offset": 200,
+    "pageSize": 100,
+    "rowsAffected": null,
+    "rowsReturned": 100,
+    "stableOrder": true,
+    "stoppedEarly": true,
+    "timeZone": null
+  },
+  {
+    "editable": false,
+    "elapsedMs": 7,
+    "firstKey": null,
+    "hasMore": false,
+    "keyColumns": [],
+    "lastKey": null,
+    "messages": [],
+    "offset": 0,
+    "pageSize": 50,
+    "rowsAffected": null,
+    "rowsReturned": 12,
+    "stableOrder": false,
+    "stoppedEarly": false,
+    "timeZone": null
+  }
+]

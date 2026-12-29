@@ -1,0 +1,66 @@
+@let current = run();
+@if (result().saveError(); as error) {
+  <div class="banner">
+    <ox-error-message [error]="error" />
+    <button oxIconButton label="Dismiss" (click)="result().saveError.set(null)">
+      <svg lucideX aria-hidden="true"></svg>
+    </button>
+  </div>
+}
+@if (hasGrid()) {
+  @defer (on immediate) {
+    <app-results-grid
+      #grid
+      class="grid"
+      [columns]="current.columns()"
+      [rows]="current.rows()"
+      [loading]="current.status() === 'running'"
+      [editable]="current.editable()"
+      [keyColumns]="current.keyColumns()"
+      [rowOffset]="current.pageOffset()"
+      [(transposed)]="result().transposed"
+      [(columnLayout)]="result().columnLayout"
+      [oxExportSelection]="current"
+      [saving]="result().saving()"
+      [sqlPreview]="sqlPreview()"
+      [engine]="engine()"
+      [sort]="current.sort()"
+      [sortBlocked]="sortBlocked()"
+      [references]="references()"
+      (openRows)="referencedRows.open($event)"
+      (sortChange)="current.sortBy($event)"
+      (save)="save($event)"
+    />
+  } @loading (minimum 150ms) {
+    <p class="state" role="status">Loading results…</p>
+  }
+} @else {
+  @switch (current.status()) {
+    @case ('running') {
+      <p class="state" role="status">
+        <svg lucideLoaderCircle class="spinner" aria-hidden="true"></svg>
+        Running…
+      </p>
+    }
+    @case ('succeeded') {
+      <p class="state" role="status">
+        <svg lucideCircleCheck class="success" aria-hidden="true"></svg>
+        <span class="outcome">{{ outcome() }}</span>
+        <span class="elapsed">{{ elapsed() }}</span>
+      </p>
+    }
+    @case ('cancelled') {
+      <p class="state" role="status">
+        <svg lucideCircleSlash aria-hidden="true"></svg>
+        The statement was cancelled.
+      </p>
+    }
+    @case ('failed') {
+      @if (error(); as error) {
+        <div class="state failed">
+          <ox-error-message [error]="error" />
+        </div>
+      }
+    }
+  }
+}

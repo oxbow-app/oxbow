@@ -1,0 +1,86 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  block-size: var(--size-row);
+  padding-inline: var(--space-2);
+}
+
+/* The whole label is the disclosure button, like a Finder sidebar section. */
+.toggle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  block-size: 100%;
+  padding: 0 var(--space-1);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  text-align: start;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.chevron {
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  color: var(--color-icon);
+  transition: rotate var(--duration-fast) var(--ease-out);
+}
+
+.toggle.collapsed .chevron {
+  rotate: -90deg;
+}
+
+.heading {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.count {
+  margin-inline-start: var(--space-1);
+  color: var(--color-text-faint);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-regular);
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  visibility: hidden;
+}
+
+.header:hover .actions,
+.actions:focus-within {
+  visibility: visible;
+}
+
+.body {
+  flex: 1;
+  min-block-size: 0;
+  padding: 0 var(--space-2) var(--space-1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.body[hidden] {
+  display: none;
+}

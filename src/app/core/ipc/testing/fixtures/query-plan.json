@@ -1,0 +1,117 @@
+[
+  {
+    "analyze": "available",
+    "analyzed": true,
+    "executionMs": 5.75,
+    "planningMs": 0.5,
+    "raw": "[{\"Plan\": {}}]",
+    "root": {
+      "actualMs": 5.5,
+      "actualRows": 800.0,
+      "alias": null,
+      "children": [
+        {
+          "actualMs": 4.25,
+          "actualRows": 800.0,
+          "alias": "o",
+          "children": [],
+          "condition": null,
+          "cost": 755.0,
+          "detail": null,
+          "estimatedRows": 8.0,
+          "filter": "(status = 'refunded'::text)",
+          "flags": [
+            {
+              "kind": "mostExpensive"
+            },
+            {
+              "factor": 100.0,
+              "kind": "misestimate",
+              "underestimated": true
+            },
+            {
+              "kind": "fullScan",
+              "tableRows": 40000.0
+            }
+          ],
+          "id": 1,
+          "index": null,
+          "loops": 1.0,
+          "operation": "Seq Scan",
+          "share": 0.75,
+          "table": "orders"
+        }
+      ],
+      "condition": "(id = 1)",
+      "cost": 760.5,
+      "detail": "o.total DESC",
+      "estimatedRows": 8.0,
+      "filter": null,
+      "flags": [
+        {
+          "kind": "spillsToDisk"
+        }
+      ],
+      "id": 0,
+      "index": "orders_pkey",
+      "loops": 1.0,
+      "operation": "Sort",
+      "share": 0.25,
+      "table": null
+    },
+    "suggestions": [
+      {
+        "columns": ["status"],
+        "nodeId": 1,
+        "reason": "filter",
+        "statement": "CREATE INDEX \"orders_status_idx\" ON \"public\".\"orders\" (\"status\")",
+        "table": "orders"
+      },
+      {
+        "columns": ["customer_id"],
+        "nodeId": 1,
+        "reason": "join",
+        "statement": "CREATE INDEX \"orders_customer_id_idx\" ON \"public\".\"orders\" (\"customer_id\")",
+        "table": "orders"
+      }
+    ],
+    "totalCost": 760.5
+  },
+  {
+    "analyze": "notARead",
+    "analyzed": false,
+    "executionMs": null,
+    "planningMs": null,
+    "raw": "QUERY PLAN\n",
+    "root": null,
+    "suggestions": [],
+    "totalCost": null
+  },
+  {
+    "analyze": "unsupported",
+    "analyzed": false,
+    "executionMs": null,
+    "planningMs": null,
+    "raw": "QUERY PLAN\n`--SCAN orders\n",
+    "root": {
+      "actualMs": null,
+      "actualRows": null,
+      "alias": null,
+      "children": [],
+      "condition": null,
+      "cost": null,
+      "detail": null,
+      "estimatedRows": null,
+      "filter": null,
+      "flags": [],
+      "id": 0,
+      "index": null,
+      "loops": null,
+      "operation": "Scan",
+      "share": null,
+      "table": "orders"
+    },
+    "suggestions": [],
+    "totalCost": null
+  }
+]

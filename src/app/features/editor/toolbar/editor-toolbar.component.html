@@ -1,0 +1,57 @@
+<div class="start"><ng-content /></div>
+<div class="actions" role="toolbar" aria-label="Query">
+  <ng-content select="[toolbarTools]" />
+  <button
+    oxIconButton
+    label="Format SQL"
+    shortcut="Shift+Alt+F"
+    [disabled]="empty()"
+    (click)="format.emit()"
+  >
+    <svg lucideAlignLeft [size]="16" [strokeWidth]="1.75"></svg>
+  </button>
+  <span class="separator" aria-hidden="true"></span>
+  <button
+    type="button"
+    class="button"
+    [title]="'Run All (' + ('Mod+Shift+Enter' | shortcut) + ')'"
+    [disabled]="running() || empty() || offline()"
+    (click)="runAll.emit()"
+  >
+    <svg lucideListVideo [size]="14" [strokeWidth]="1.75"></svg>
+    <span class="label">Run All</span> <kbd [oxShortcutKeys]="'Mod+Shift+Enter'"></kbd>
+  </button>
+  <button
+    type="button"
+    class="button"
+    [title]="'Stop (' + ('Mod+.' | shortcut) + ')'"
+    [disabled]="!canStop()"
+    (click)="stop.emit()"
+  >
+    <svg lucideSquare [size]="14" [strokeWidth]="1.75"></svg>
+    <span class="label">Stop</span> <kbd [oxShortcutKeys]="'Mod+.'"></kbd>
+  </button>
+  <button
+    type="button"
+    class="button"
+    [title]="
+      'Explain (' +
+      ('Mod+E' | shortcut) +
+      '): shows the plan of the statement under the cursor, without running it'
+    "
+    [disabled]="running() || empty() || offline()"
+    (click)="explain.emit()"
+  >
+    <svg lucideListTree [size]="14" [strokeWidth]="1.75"></svg>
+    <span class="label">Explain</span> <kbd [oxShortcutKeys]="'Mod+E'"></kbd>
+  </button>
+  <button
+    type="button"
+    class="button primary"
+    [disabled]="running() || empty() || offline()"
+    (click)="run.emit()"
+  >
+    <svg lucidePlay [size]="14" [strokeWidth]="1.75"></svg>
+    Run <kbd [oxShortcutKeys]="'Mod+Enter'"></kbd>
+  </button>
+</div>

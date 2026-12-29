@@ -1,0 +1,103 @@
+<section class="block" aria-labelledby="appearance-title">
+  <h3 class="block-title" id="appearance-title">Appearance</h3>
+  <div class="group">
+    <div class="row">
+      <div class="text">
+        <span class="label">Appearance</span>
+        <p class="hint">System matches the appearance chosen in {{ systemSettings }}.</p>
+      </div>
+      <ox-segmented-control
+        label="Appearance"
+        [segments]="appearances"
+        [value]="appearance.appearance()"
+        (valueChange)="setAppearance($event)"
+      />
+    </div>
+    <div class="row">
+      <div class="text">
+        <label class="label" for="light-theme">Light Theme</label>
+        <p class="hint">Used whenever Oxbow is light.</p>
+      </div>
+      <select id="light-theme" oxPopupButton (change)="setLightTheme($event)">
+        @for (theme of lightThemes; track theme.value) {
+          <option [value]="theme.value" [selected]="theme.value === appearance.lightTheme()">
+            {{ theme.label }}
+          </option>
+        }
+      </select>
+    </div>
+    <div class="row">
+      <div class="text">
+        <label class="label" for="dark-theme">Dark Theme</label>
+        <p class="hint">Used whenever Oxbow is dark.</p>
+      </div>
+      <select id="dark-theme" oxPopupButton (change)="setDarkTheme($event)">
+        @for (theme of darkThemes; track theme.value) {
+          <option [value]="theme.value" [selected]="theme.value === appearance.darkTheme()">
+            {{ theme.label }}
+          </option>
+        }
+      </select>
+    </div>
+    <div class="row">
+      <div class="text">
+        <label class="label" for="zoom">Zoom</label>
+        <p class="hint">
+          Makes the whole interface bigger or smaller. {{ zoomKeys.in }} and
+          {{ zoomKeys.out }} change it from anywhere, and {{ zoomKeys.actual }} goes back to actual
+          size.
+        </p>
+      </div>
+      <select id="zoom" oxPopupButton aria-label="Zoom" (change)="setZoom($event)">
+        @for (option of zoomOptions; track option.value) {
+          <option [value]="option.value" [selected]="option.value === zoom()">
+            {{ option.label }}
+          </option>
+        }
+      </select>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="code-title">
+  <h3 class="block-title" id="code-title">Code</h3>
+  <div class="group">
+    <div class="row">
+      <div class="text">
+        <label class="label" for="code-font">Font</label>
+        <p class="hint">For the SQL editor and the results grid.</p>
+      </div>
+      <select id="code-font" oxPopupButton (change)="setFamily($event)">
+        <option value="" [selected]="family() === null">System Default</option>
+        @for (font of fonts(); track font) {
+          <option [value]="font" [selected]="font === family()">{{ font }}</option>
+        }
+      </select>
+    </div>
+    <div class="row">
+      <label class="label" for="editor-size">Editor Size</label>
+      <select id="editor-size" oxPopupButton (change)="setEditorSize($event)">
+        @for (size of sizes; track size) {
+          <option [value]="size" [selected]="size === editorSize()">{{ size }} pt</option>
+        }
+      </select>
+    </div>
+    <div class="row">
+      <label class="label" for="grid-size">Results Size</label>
+      <select id="grid-size" oxPopupButton (change)="setGridSize($event)">
+        @for (size of sizes; track size) {
+          <option [value]="size" [selected]="size === gridSize()">{{ size }} pt</option>
+        }
+      </select>
+    </div>
+    <div class="row">
+      <p class="hint">
+        Back to the system font, {{ defaultEditorSize }} pt in the editor and
+        {{ defaultGridSize }} pt in the results.
+      </p>
+      <button oxButton [disabled]="codeIsDefault()" (click)="restoreCodeDefaults()">
+        Restore Defaults
+      </button>
+    </div>
+  </div>
+</section>

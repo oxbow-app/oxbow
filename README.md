@@ -3,17 +3,17 @@
 </div>
 
 <p align="center">
-  <a href="https://github.com/oxbow-app/releases/releases/latest/download/Oxbow-macOS-arm64.dmg"><strong>Download for macOS</strong></a>
+  <a href="https://github.com/oxbow-app/oxbow/releases/latest/download/Oxbow-macOS-arm64.dmg"><strong>Download for macOS</strong></a>
   ·
-  <a href="https://github.com/oxbow-app/releases/releases/latest/download/Oxbow-Windows-x64-setup.exe"><strong>Download for Windows</strong></a>
+  <a href="https://github.com/oxbow-app/oxbow/releases/latest/download/Oxbow-Windows-x64-setup.exe"><strong>Download for Windows</strong></a>
   ·
-  <a href="https://github.com/oxbow-app/releases/releases/latest/download/Oxbow-Linux-x86_64.AppImage"><strong>Download for Linux</strong></a>
+  <a href="https://github.com/oxbow-app/oxbow/releases/latest/download/Oxbow-Linux-x86_64.AppImage"><strong>Download for Linux</strong></a>
   ·
   <a href="https://oxbowdb.app/">Website</a>
   ·
-  <a href="https://github.com/oxbow-app/releases/releases">Release notes</a>
+  <a href="https://github.com/oxbow-app/oxbow/releases">Release notes</a>
   ·
-  <a href="https://github.com/oxbow-app/releases/issues">Report an issue</a>
+  <a href="https://github.com/oxbow-app/oxbow/issues">Report an issue</a>
 </p>
 
 # Oxbow
@@ -24,7 +24,7 @@ Oxbow is a desktop database client with a built-in MCP server. Write queries, ed
 AI agents connected over MCP get only what you share: writes run only on connections you allow, or wait for your
 review as pending edits.
 
-**PostgreSQL · MySQL · MariaDB · SQLite · macOS · Windows · Linux** — free public beta, no account needed.
+**PostgreSQL · MySQL · MariaDB · SQLite · macOS · Windows · Linux** — free and open source, in public beta, no account needed.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/editor-light.webp">
@@ -99,14 +99,14 @@ Linux on x64.
 
 ### macOS
 
-1. Download [`Oxbow-macOS-arm64.dmg`](https://github.com/oxbow-app/releases/releases/latest/download/Oxbow-macOS-arm64.dmg).
+1. Download [`Oxbow-macOS-arm64.dmg`](https://github.com/oxbow-app/oxbow/releases/latest/download/Oxbow-macOS-arm64.dmg).
 2. Open it and drag Oxbow into Applications.
 3. The first time you open it, macOS may say it can’t check the app. Open **System Settings › Privacy & Security**
    and choose **Open Anyway**.
 
 ### Windows
 
-1. Download [`Oxbow-Windows-x64-setup.exe`](https://github.com/oxbow-app/releases/releases/latest/download/Oxbow-Windows-x64-setup.exe).
+1. Download [`Oxbow-Windows-x64-setup.exe`](https://github.com/oxbow-app/oxbow/releases/latest/download/Oxbow-Windows-x64-setup.exe).
    It also runs on Windows on Arm.
 2. Run it. It installs for your user only, so it doesn’t need administrator rights.
 3. Oxbow isn’t signed with a Microsoft certificate yet, so Windows may say it protected your PC. Choose
@@ -114,7 +114,7 @@ Linux on x64.
 
 ### Linux
 
-1. Download [`Oxbow-Linux-x86_64.AppImage`](https://github.com/oxbow-app/releases/releases/latest/download/Oxbow-Linux-x86_64.AppImage).
+1. Download [`Oxbow-Linux-x86_64.AppImage`](https://github.com/oxbow-app/oxbow/releases/latest/download/Oxbow-Linux-x86_64.AppImage).
 2. Make it executable and open it:
    ```sh
    chmod +x Oxbow-Linux-x86_64.AppImage
@@ -127,9 +127,23 @@ Oxbow updates itself from then on: when a new version is out, it asks before ins
 
 ## Feedback
 
-Bug reports, ideas and questions are welcome in [Issues](https://github.com/oxbow-app/releases/issues), or from
+Bug reports, ideas and questions are welcome in [Issues](https://github.com/oxbow-app/oxbow/issues), or from
 Oxbow itself with **Settings › General › Report a Problem…**, which fills in your version.
 
----
+## Free, for good
 
-© 2026 Diego Inostroza. All rights reserved.
+Everything Oxbow does today is free, and it stays free, with no account and no telemetry. If paid features come
+one day, they will be new features, never a part of what is free now, and keeping your agents in check will never
+be one of them.
+
+## Build it and contribute
+
+Oxbow is built with [Tauri 2](https://tauri.app): an Angular UI in `src/` and a Rust backend in `src-tauri/`.
+[CONTRIBUTING.md](CONTRIBUTING.md) has the setup, the checks and how to send a change. Report security problems
+privately, as [SECURITY.md](SECURITY.md) says.
+
+## License
+
+Oxbow is free software, licensed under the [GNU Affero General Public License v3.0](LICENSE), with the additional
+terms in [NOTICE.md](NOTICE.md): keep the attribution, mark modified versions, and use another name and other icons
+for them. The name "Oxbow" and its logo are not covered by the license.

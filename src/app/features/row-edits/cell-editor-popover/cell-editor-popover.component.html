@@ -1,0 +1,137 @@
+@let current = session();
+<div
+  #surface
+  class="surface ox-anchored ox-below-start"
+  popover="manual"
+  role="dialog"
+  [attr.aria-label]="(readOnly() ? 'Value of ' : 'Edit ') + current.name"
+  [style.position-anchor]="anchor()"
+  (keydown)="onKeydown($event)"
+>
+  <header class="header">
+    <span class="title">
+      <span class="name">{{ current.name }}</span>
+      <span class="type">{{ current.typeName }}</span>
+    </span>
+    <!-- Only the icon changes, so nothing in the header moves; the label tells screen readers. -->
+    <button
+      oxIconButton
+      class="tool"
+      [label]="copied() ? 'Copied' : 'Copy Value'"
+      (click)="copyValue()"
+    >
+      @if (copied()) {
+        <svg lucideCheck aria-hidden="true"></svg>
+      } @else {
+        <svg lucideCopy aria-hidden="true"></svg>
+      }
+    </button>
+    @if (canViewSql()) {
+      <button
+        oxIconButton
+        class="tool"
+        label="View SQL"
+        [pressed]="sqlOpen()"
+        (click)="toggleSql()"
+      >
+        <svg lucideCodeXml aria-hidden="true"></svg>
+      </button>
+    }
+    @if (!readOnly()) {
+      <span class="more">
+        <button
+          oxIconButton
+          class="tool"
+          label="More"
+          aria-haspopup="menu"
+          [attr.aria-expanded]="menuOpen()"
+          (click)="toggleMenu()"
+        >
+          <svg lucideEllipsis aria-hidden="true"></svg>
+        </button>
+        @if (menuOpen()) {
+          <span class="menu" role="menu" aria-label="More">
+            <button
+              type="button"
+              class="item"
+              role="menuitem"
+              [disabled]="!offersNull()"
+              (click)="setToNull()"
+            >
+              Set to NULL
+            </button>
+            @if (current.canSetDefault) {
+              <button type="button" class="item" role="menuitem" (click)="setToDefault()">
+                Set to Default
+              </button>
+            }
+          </span>
+        }
+      </span>
+    }
+    <button oxIconButton class="tool" label="Close" shortcut="Esc" (click)="cancel()">
+      <svg lucideX aria-hidden="true"></svg>
+    </button>
+  </header>
+
+  @if (views().length > 0) {
+    <ox-segmented-control class="views" label="View" [segments]="views()" [(value)]="view" />
+  }
+
+  @if (view() !== 'text') {
+    <app-value-viewer
+      class="viewer"
+      [view]="view()"
+      [text]="viewerText()"
+      [column]="current.name"
+    />
+  } @else if (isBool()) {
+    <ox-segmented-control
+      class="bool"
+      [label]="current.name"
+      [segments]="boolSegments()"
+      [disabled]="readOnly()"
+      [(value)]="boolDraft"
+    />
+  } @else {
+    <textarea
+      #field
+      class="field"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      [attr.aria-label]="current.name"
+      [attr.aria-invalid]="error() !== null"
+      [attr.aria-describedby]="error() !== null ? 'cell-editor-error' : null"
+      [attr.placeholder]="placeholder()"
+      [readOnly]="readOnly()"
+      [rows]="rows()"
+      [style.--field-columns]="columns()"
+      [value]="draft() ?? ''"
+      (input)="onInput($event)"
+    ></textarea>
+  }
+
+  @if (sqlOpen()) {
+    <app-sql-preview
+      class="sql"
+      [engine]="engine()"
+      [sql]="sqlText()"
+      [message]="sqlMessage()"
+      [failed]="sqlFailed()"
+    />
+  }
+
+  <footer class="footer">
+    @if (error(); as message) {
+      <p id="cell-editor-error" class="error" role="alert">{{ message }}</p>
+    } @else if (readOnly()) {
+      <p class="hint">Read-only</p>
+    }
+    @if (!readOnly()) {
+      <button oxButton variant="primary" class="apply" [disabled]="unchanged()" (click)="commit()">
+        Apply <kbd [oxShortcutKeys]="'Mod+Enter'"></kbd>
+      </button>
+    }
+  </footer>
+</div>

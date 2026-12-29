@@ -1,0 +1,82 @@
+:host {
+  display: inline-flex;
+  gap: var(--space-half);
+  padding: var(--space-half);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-control);
+  justify-self: start;
+}
+
+.segment {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+
+input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+}
+
+.face {
+  display: inline-grid;
+  place-content: center;
+  place-items: center;
+  block-size: calc(var(--size-control) - 2 * var(--space-half));
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+/* The label again under it, bold, unseen and zero tall, so a segment is as wide picked as not and the control
+   never changes width; the face centers the two as one block, so the label stays in the middle. */
+.face::after {
+  content: attr(data-label);
+  block-size: 0;
+  overflow: hidden;
+  font-weight: var(--weight-semibold);
+  visibility: hidden;
+}
+
+input:checked + .face {
+  background: var(--color-segment-picked);
+  box-shadow:
+    var(--shadow-control),
+    0 0 0 var(--border-hairline) var(--color-border-strong);
+  color: var(--color-text-strong);
+  font-weight: var(--weight-medium);
+}
+
+input:focus-visible + .face {
+  outline: var(--space-half) solid var(--color-focus-ring);
+  outline-offset: var(--border-width);
+}
+
+/* `class="fill"`: as wide as its container, every segment the same width and filled by its label's pill. */
+:host(.fill) {
+  display: grid;
+  justify-self: stretch;
+  box-sizing: border-box;
+  inline-size: 100%;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+
+:host(.fill) .segment {
+  display: grid;
+  place-items: stretch;
+  min-inline-size: 0;
+}
+
+:host(.fill) .face {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+input:disabled + .face {
+  opacity: var(--opacity-disabled);
+}

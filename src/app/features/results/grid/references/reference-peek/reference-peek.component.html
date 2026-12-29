@@ -1,0 +1,40 @@
+@let target = request().table;
+<div
+  #surface
+  class="surface ox-anchored ox-below-start"
+  popover="auto"
+  role="dialog"
+  [attr.aria-label]="'Referenced row in ' + target.table"
+  [style.position-anchor]="anchor()"
+  (toggle)="onToggle($event)"
+>
+  <header class="header">
+    <svg lucideTable2 class="kind" aria-hidden="true"></svg>
+    <span class="name">{{ target.table }}</span>
+    <button oxIconButton label="Open in Tab" (click)="openInTab()">
+      <svg lucideSquareArrowOutUpRight aria-hidden="true"></svg>
+    </button>
+  </header>
+  @if (error(); as error) {
+    <ox-error-message [error]="error" />
+  } @else if (missing()) {
+    <p class="note">No row in {{ target.table }} has this key.</p>
+  } @else if (row.isLoading() && fields().length === 0) {
+    <p class="note" role="status">Loading…</p>
+  } @else {
+    @if (ambiguous()) {
+      <p class="note">Several rows have this key; this is the first.</p>
+    }
+    <dl class="fields">
+      @for (field of fields(); track field.name) {
+        <div class="field" [class.key]="field.key">
+          <dt>
+            <span class="column">{{ field.name }}</span>
+            <span class="type">{{ field.typeName }}</span>
+          </dt>
+          <dd [attr.data-tone]="field.tone">{{ field.text }}</dd>
+        </div>
+      }
+    </dl>
+  }
+</div>

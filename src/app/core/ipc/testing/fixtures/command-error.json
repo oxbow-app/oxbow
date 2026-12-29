@@ -1,0 +1,452 @@
+[
+  {
+    "engine": "mySql",
+    "kind": "unsupportedEngine"
+  },
+  {
+    "kind": "unreachable",
+    "message": "connection refused",
+    "reason": "refused"
+  },
+  {
+    "kind": "authenticationFailed",
+    "message": "password authentication failed"
+  },
+  {
+    "kind": "accessDenied",
+    "message": "no pg_hba.conf entry for host"
+  },
+  {
+    "kind": "unsupportedAuthentication",
+    "message": "unknown authentication plugin"
+  },
+  {
+    "kind": "databaseNotFound",
+    "message": "database \"shop\" does not exist"
+  },
+  {
+    "kind": "tls",
+    "message": "certificate is not trusted"
+  },
+  {
+    "kind": "clientCertificate",
+    "message": "the server rejected the client certificate"
+  },
+  {
+    "code": "42P01",
+    "kind": "query",
+    "message": "relation \"nope\" does not exist"
+  },
+  {
+    "code": null,
+    "kind": "query",
+    "message": "syntax error"
+  },
+  {
+    "kind": "cancelled"
+  },
+  {
+    "kind": "timedOut",
+    "seconds": 30
+  },
+  {
+    "kind": "connectionLost",
+    "message": "server closed the connection"
+  },
+  {
+    "kind": "sinkClosed"
+  },
+  {
+    "kind": "corrupt"
+  },
+  {
+    "kind": "unsupportedVersion",
+    "version": 2
+  },
+  {
+    "kind": "io"
+  },
+  {
+    "kind": "unavailable"
+  },
+  {
+    "kind": "backend",
+    "operation": "read"
+  },
+  {
+    "kind": "historyIo"
+  },
+  {
+    "kind": "sessionNotFound",
+    "sessionId": "session-1"
+  },
+  {
+    "kind": "resultNotFound",
+    "resultId": "result-1"
+  },
+  {
+    "connectionId": "c1",
+    "kind": "connectionNotFound"
+  },
+  {
+    "error": {
+      "kind": "missingKey"
+    },
+    "index": 0,
+    "kind": "invalidChange"
+  },
+  {
+    "error": {
+      "column": "id",
+      "kind": "nullKey"
+    },
+    "index": 1,
+    "kind": "invalidChange"
+  },
+  {
+    "error": {
+      "kind": "emptySet"
+    },
+    "index": 2,
+    "kind": "invalidChange"
+  },
+  {
+    "error": {
+      "code": "42P01",
+      "kind": "query",
+      "message": "relation \"nope\" does not exist"
+    },
+    "index": 4,
+    "kind": "changeFailed"
+  },
+  {
+    "index": 5,
+    "kind": "rowCountMismatch",
+    "rowsAffected": 0
+  },
+  {
+    "index": 6,
+    "kind": "rowCountMismatch",
+    "rowsAffected": null
+  },
+  {
+    "error": {
+      "kind": "connectionLost",
+      "message": "server closed the connection"
+    },
+    "kind": "transactionFailed"
+  },
+  {
+    "kind": "connectionReset",
+    "message": "The connection was lost while the statement ran.",
+    "reconnected": true,
+    "statementMayHaveRun": true,
+    "transactionLost": true
+  },
+  {
+    "kind": "mcpSettings",
+    "message": "could not read or write the MCP settings file: denied"
+  },
+  {
+    "command": "claude mcp add --scope user oxbow -- /x/oxbow-mcp --socket /y/mcp.sock",
+    "kind": "claudeCodeNotFound"
+  },
+  {
+    "kind": "claudeCodeFailed",
+    "message": "MCP server oxbow already exists"
+  },
+  {
+    "client": "codex",
+    "kind": "defaultAccountFolder"
+  },
+  {
+    "app": "codex",
+    "kind": "mcpAppFailed",
+    "message": "config.toml is not valid TOML"
+  },
+  {
+    "kind": "writeFailed",
+    "message": "No space left on device (os error 28)"
+  },
+  {
+    "format": "xlsx",
+    "kind": "tooManyRows",
+    "limit": 1048576
+  },
+  {
+    "format": "xlsx",
+    "kind": "notText"
+  },
+  {
+    "kind": "needsLoadedRows"
+  },
+  {
+    "index": 10000,
+    "kind": "rowOutOfRange"
+  },
+  {
+    "index": 12,
+    "kind": "columnOutOfRange"
+  },
+  {
+    "kind": "emptyTableName"
+  },
+  {
+    "kind": "savedQueriesCorrupt"
+  },
+  {
+    "kind": "savedQueriesUnsupportedVersion",
+    "version": 2
+  },
+  {
+    "kind": "savedQueriesIo"
+  },
+  {
+    "id": "q1",
+    "kind": "savedQueryNotFound"
+  },
+  {
+    "kind": "emptyQueryName"
+  },
+  {
+    "id": "f1",
+    "kind": "queryFolderNotFound"
+  },
+  {
+    "kind": "emptyFolderName"
+  },
+  {
+    "kind": "sqlFileMissing"
+  },
+  {
+    "kind": "sqlFileNotText"
+  },
+  {
+    "kind": "sqlFileChanged"
+  },
+  {
+    "kind": "sqlFileIo"
+  },
+  {
+    "kind": "sshUnreachable",
+    "message": "Connection refused (os error 61)"
+  },
+  {
+    "kind": "sshAuthFailed",
+    "message": "the password for deploy was not accepted"
+  },
+  {
+    "kind": "sshKey",
+    "message": "/Users/me/.ssh/id_ed25519: the key is protected by a passphrase; enter it"
+  },
+  {
+    "kind": "sshAgent",
+    "message": "no ssh-agent is running (SSH_AUTH_SOCK is not set)"
+  },
+  {
+    "algorithm": "ssh-ed25519",
+    "fingerprint": "SHA256:2q5jjpxcRQyMmqfR6Pbd7Cl5ZrWyX4Xb1yLy8YyZq0E",
+    "host": "bastion.example.com",
+    "kind": "sshUnknownHostKey",
+    "port": 22,
+    "publicKey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJdD7y3aLq454yWBdwLWbieU1ebz9/cu7/QEXn9OIeZJ"
+  },
+  {
+    "algorithm": "ssh-ed25519",
+    "fingerprint": "SHA256:2q5jjpxcRQyMmqfR6Pbd7Cl5ZrWyX4Xb1yLy8YyZq0E",
+    "host": "bastion.example.com",
+    "kind": "sshHostKeyMismatch",
+    "port": 22
+  },
+  {
+    "host": "db.internal",
+    "kind": "sshForwardRefused",
+    "message": "port forwarding is disabled on the SSH server (AllowTcpForwarding)",
+    "port": 5432
+  },
+  {
+    "kind": "sshKnownHosts",
+    "message": "Permission denied (os error 13)"
+  },
+  {
+    "kind": "updateCheckFailed"
+  },
+  {
+    "kind": "updateDownloadFailed"
+  },
+  {
+    "kind": "updateNotSigned"
+  },
+  {
+    "kind": "updateInstallFailed"
+  },
+  {
+    "kind": "noUpdatePending"
+  },
+  {
+    "kind": "updatePreferencesIo"
+  },
+  {
+    "kind": "fileUnreadable",
+    "message": "No such file or directory (os error 2)"
+  },
+  {
+    "kind": "unknownImportFormat"
+  },
+  {
+    "kind": "notUtf8",
+    "row": 12
+  },
+  {
+    "kind": "malformedRow",
+    "message": "CSV parse error: record 3 (line: 4, byte: 52): found unclosed quote",
+    "row": 3
+  },
+  {
+    "expected": 4,
+    "found": 3,
+    "kind": "wrongValueCount",
+    "row": 7
+  },
+  {
+    "kind": "spreadsheetUnreadable",
+    "message": "Xlsx error: Workbook is password protected"
+  },
+  {
+    "kind": "sheetNotFound",
+    "sheet": "People"
+  },
+  {
+    "column": "total",
+    "error": "#DIV/0!",
+    "kind": "cellError",
+    "row": 4
+  },
+  {
+    "kind": "invalidJson",
+    "message": "EOF while parsing a list at line 1 column 10"
+  },
+  {
+    "kind": "notAnObject",
+    "row": 2
+  },
+  {
+    "kind": "noFileColumns"
+  },
+  {
+    "kind": "unknownSourceColumn",
+    "name": "email"
+  },
+  {
+    "kind": "unknownTargetColumn",
+    "name": "e_mail"
+  },
+  {
+    "kind": "nothingToImport"
+  },
+  {
+    "error": {
+      "column": "id",
+      "kind": "invalidType",
+      "reason": "it ends the statement"
+    },
+    "kind": "invalidNewTable"
+  },
+  {
+    "error": {
+      "code": "42P07",
+      "kind": "query",
+      "message": "relation \"people\" already exists"
+    },
+    "kind": "createTableFailed"
+  },
+  {
+    "error": {
+      "code": "22P02",
+      "kind": "query",
+      "message": "invalid input syntax for type integer: \"abc\""
+    },
+    "kind": "importRowFailed",
+    "row": 1234
+  },
+  {
+    "kind": "importStopped"
+  },
+  {
+    "kind": "explainRefused",
+    "reason": "notOneStatement"
+  },
+  {
+    "kind": "explainRefused",
+    "reason": "alreadyExplained"
+  },
+  {
+    "kind": "explainRefused",
+    "reason": "analyzeNeedsRead"
+  },
+  {
+    "kind": "explainRefused",
+    "reason": "analyzeUnsupported"
+  },
+  {
+    "error": {
+      "column": "email",
+      "kind": "renameInAlter"
+    },
+    "index": 2,
+    "kind": "invalidSchemaChange"
+  },
+  {
+    "applied": 3,
+    "error": {
+      "code": "1060",
+      "kind": "query",
+      "message": "Duplicate column name 'email'"
+    },
+    "index": 3,
+    "kind": "schemaChangeFailed",
+    "last": 4
+  },
+  {
+    "kind": "readOnlyConnection",
+    "reason": "turnsOffReadOnly"
+  },
+  {
+    "kind": "missingParameter",
+    "name": "customer_id"
+  },
+  {
+    "kind": "readOnlyConnection",
+    "reason": "changesServer"
+  },
+  {
+    "kind": "adminRefused",
+    "reason": "currentDatabase"
+  },
+  {
+    "kind": "transactionRefused",
+    "reason": "implicitCommit"
+  },
+  {
+    "kind": "transactionRefused",
+    "reason": "transactionOpen"
+  },
+  {
+    "kind": "transactionRefused",
+    "reason": "transactionFailed"
+  },
+  {
+    "kind": "definitionRefused",
+    "reason": "otherObject"
+  },
+  {
+    "error": {
+      "code": "42P01",
+      "kind": "query",
+      "message": "relation \"nope\" does not exist"
+    },
+    "kind": "definitionFailed",
+    "line": 4,
+    "outcome": "restored"
+  }
+]

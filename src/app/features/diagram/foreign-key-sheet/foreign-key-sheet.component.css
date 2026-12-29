@@ -1,0 +1,36 @@
+/* A short question: the compact sheet is wide enough for the two column paths. */
+:host {
+  --size-sheet: var(--size-sheet-compact);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: var(--size-form-label) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.label {
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+.path {
+  overflow: hidden;
+  color: var(--color-text-strong);
+  font-family: var(--font-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.form select {
+  justify-self: start;
+}
+
+.error {
+  grid-column: 2;
+}
+
+.form [sheetActions] {
+  grid-column: 1 / -1;
+}

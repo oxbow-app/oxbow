@@ -1,0 +1,4 @@
+/* One block of the General pane (settings-blocks.css draws it). */
+:host {
+  display: grid;
+}

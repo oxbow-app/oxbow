@@ -1,0 +1,16 @@
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Name</th>
+      <th scope="col">Definition</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (constraint of constraints(); track constraint.kind + constraint.name) {
+      <tr>
+        <td class="mono name">{{ constraint.name }}</td>
+        <td class="mono wrap">{{ constraint.definition }}</td>
+      </tr>
+    }
+  </tbody>
+</table>

@@ -1,0 +1,42 @@
+@if (matches().length > 0) {
+  <ul class="matches" aria-label="Tables with matching rows">
+    @for (match of matches(); track match.table.schema + '.' + match.table.table) {
+      <li>
+        <button
+          type="button"
+          class="match"
+          [title]="'Open ' + match.table.table + ' showing these rows'"
+          (click)="opened.emit(match)"
+        >
+          <svg lucideTable2 class="kind" aria-hidden="true"></svg>
+          <span class="name">
+            @if (showSchema()) {
+              <span class="schema">{{ match.table.schema }}.</span>
+            }
+            {{ match.table.table }}
+          </span>
+          <span class="rows">{{ match | matchRows }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+}
+
+@if (skips().length > 0) {
+  <section class="skipped" aria-labelledby="search-skipped-heading">
+    <h2 id="search-skipped-heading" class="heading">Not Searched</h2>
+    <ul class="skips">
+      @for (skip of skips(); track skip.table.schema + '.' + skip.table.table) {
+        <li class="skip">
+          <span class="name">
+            @if (showSchema()) {
+              <span class="schema">{{ skip.table.schema }}.</span>
+            }
+            {{ skip.table.table }}
+          </span>
+          <span class="reason">{{ skip.reason | skipReason }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+}

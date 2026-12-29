@@ -1,0 +1,126 @@
+<div class="titlebar" data-tauri-drag-region>
+  @if (windowChrome) {
+    <ox-app-menu-button class="app-menu" />
+    <ox-window-controls class="window-controls" />
+  }
+</div>
+
+<section class="home" aria-labelledby="connections-heading">
+  <aside class="sidebar" aria-label="Saved connections">
+    @if (!loading() && !loadError()) {
+      @if (connections().length > 0) {
+        <ox-search-field
+          class="search"
+          label="Search Connections"
+          shortcut="Mod+F"
+          [(value)]="query"
+          (keydown)="searchKeydown($event)"
+        />
+      }
+      <div
+        class="list"
+        cdkScrollable
+        (keydown)="deleteFromKeyboard($event)"
+        (contextmenu)="openListMenu($event)"
+      >
+        @if (connections().length === 0 && !adding()) {
+          <p class="empty">No Saved Connections</p>
+        } @else if (noMatches(); as noMatches) {
+          <p class="empty" role="status">{{ noMatches }}</p>
+        } @else {
+          <app-connection-list
+            [tree]="tree()"
+            [adding]="adding()"
+            [edited]="edited()"
+            [selected]="selected()"
+            (selectedChange)="select($event)"
+            (menuRequested)="openConnectionMenu($event)"
+            (groupMenuRequested)="openGroupMenu($event)"
+            (moved)="move($event)"
+            (expandedChange)="setExpanded($event.id, $event.expanded)"
+            [connectingId]="connectingId()"
+            (activated)="connectById($event)"
+          />
+        }
+      </div>
+      <div class="bar">
+        <button oxButton class="add" (click)="startNew()">
+          <svg lucidePlus aria-hidden="true"></svg>
+          New Connection
+        </button>
+        <button oxIconButton label="New Folder…" (click)="startNewGroup()">
+          <svg lucideFolderPlus aria-hidden="true"></svg>
+        </button>
+        <button oxIconButton label="Import Connections…" (click)="startImport()">
+          <svg lucideImport aria-hidden="true"></svg>
+        </button>
+        <button
+          oxIconButton
+          [label]="droppingNew() ? 'Discard New Connection' : 'Delete Connection…'"
+          [shortcut]="deleteShortcut"
+          [disabled]="selectedConnection() === null && !adding()"
+          (click)="askToDeleteSelected()"
+        >
+          <svg lucideTrash2 class="tall" aria-hidden="true"></svg>
+        </button>
+      </div>
+    }
+  </aside>
+  <div class="detail">
+    <div class="page">
+      <header>
+        <h1 id="connections-heading">Connections</h1>
+        <p>Choose a saved connection, or add a new one.</p>
+      </header>
+      @if (loading()) {
+        <p class="quiet" aria-live="polite">Loading Connections…</p>
+      } @else if (loadError(); as loadError) {
+        <div class="problem">
+          <ox-error-message [error]="loadError" />
+          <div class="buttons">
+            <button oxButton (click)="store.retry()">Try Again</button>
+          </div>
+        </div>
+      } @else {
+        <app-connection-form
+          [connection]="selectedConnection()"
+          [connecting]="connectingId() !== null"
+          (saved)="onSaved($event)"
+          (connectRequested)="connect($event)"
+        />
+        @if (connectErrorDescription(); as error) {
+          <ox-error-message [error]="error" />
+        }
+        @if (connectHostKey(); as hostKey) {
+          <app-host-key-prompt
+            [hostKey]="hostKey"
+            actionLabel="Trust and Connect"
+            [disabled]="connectingId() !== null"
+            (trusted)="connectAgain()"
+          />
+        }
+      }
+    </div>
+  </div>
+</section>
+
+@let current = sheet();
+@if (current.kind === 'delete') {
+  <ox-confirm-sheet
+    [heading]="'Delete “' + current.connection.name + '”?'"
+    [message]="'Its saved password is removed from ' + secretStore + '. You can’t undo this.'"
+    confirmLabel="Delete"
+    [busy]="deleting()"
+    [error]="deleteErrorTitle()"
+    (confirmed)="confirmDelete(current.connection)"
+    (cancelled)="closeSheet()"
+  />
+}
+
+@if (current.kind === 'import') {
+  <app-import-connections-sheet (imported)="onImported()" (closed)="closeSheet()" />
+}
+
+@if (groupSheet().kind !== 'none') {
+  <app-group-sheet [sheet]="groupSheet()" (closed)="closeGroupSheet()" />
+}

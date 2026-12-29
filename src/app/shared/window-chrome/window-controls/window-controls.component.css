@@ -1,0 +1,39 @@
+:host {
+  display: flex;
+  flex: none;
+  align-self: stretch;
+}
+
+.control {
+  display: grid;
+  place-items: center;
+  inline-size: var(--size-window-control);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-icon);
+}
+
+.control svg {
+  inline-size: var(--size-window-control-icon);
+  block-size: var(--size-window-control-icon);
+}
+
+.control:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-strong);
+}
+
+.close:hover {
+  background: var(--color-window-close-hover);
+  color: var(--color-on-window-close);
+}
+
+.control:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 var(--size-focus-ring) var(--color-focus-ring);
+}
+
+:host-context(html[data-window-inactive]) .control:not(:hover) {
+  opacity: var(--opacity-inactive-icon);
+}

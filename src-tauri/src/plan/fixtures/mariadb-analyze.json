@@ -1,0 +1,68 @@
+{
+  "query_optimization": {
+    "r_total_time_ms": 0.063249117
+  },
+  "query_block": {
+    "select_id": 1,
+    "cost": 69.64532376,
+    "r_loops": 1,
+    "r_total_time_ms": 4.468516664,
+    "nested_loop": [
+      {
+        "read_sorted_file": {
+          "r_rows": 800,
+          "filesort": {
+            "sort_key": "o.total desc",
+            "r_loops": 1,
+            "r_total_time_ms": 4.212550164,
+            "r_used_priority_queue": false,
+            "r_output_rows": 800,
+            "r_buffer_size": "2048KiB",
+            "r_sort_mode": "sort_key,packed_addon_fields",
+            "table": {
+              "table_name": "o",
+              "access_type": "ALL",
+              "loops": 1,
+              "r_loops": 1,
+              "rows": 40255,
+              "r_rows": 40000,
+              "cost": 6.7091878,
+              "r_table_time_ms": 2.365567181,
+              "r_other_time_ms": 1.84305083,
+              "r_engine_stats": {
+                "pages_accessed": 98
+              },
+              "filtered": 100,
+              "r_filtered": 2,
+              "attached_condition": "o.`status` = 'refunded'"
+            }
+          }
+        }
+      },
+      {
+        "table": {
+          "table_name": "c",
+          "access_type": "eq_ref",
+          "possible_keys": ["PRIMARY"],
+          "key": "PRIMARY",
+          "key_length": "4",
+          "used_key_parts": ["id"],
+          "ref": ["oxbow.o.customer_id"],
+          "loops": 40255,
+          "r_loops": 800,
+          "r_table_loops": 628,
+          "rows": 1,
+          "r_rows": 1,
+          "cost": 36.0114166,
+          "r_table_time_ms": 0.184100109,
+          "r_other_time_ms": 0.052623935,
+          "r_engine_stats": {
+            "pages_accessed": 1256
+          },
+          "filtered": 100,
+          "r_filtered": 100
+        }
+      }
+    ]
+  }
+}

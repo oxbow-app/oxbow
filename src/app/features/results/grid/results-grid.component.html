@@ -1,0 +1,274 @@
+@let flipped = transposed();
+@let hiddenColumns = layout.hidden();
+@let pinStarts = flipped ? [] : layout.pinStarts();
+@let lastPinned = flipped ? -1 : layout.lastPinned();
+@let found = columnFind();
+@let foundFlags = findMatches();
+<div #scroller class="grid" [class.has-changes]="buffer.hasChanges()" [class.transposed]="flipped">
+  <table
+    #table
+    role="grid"
+    aria-label="Results"
+    aria-multiselectable="true"
+    [attr.aria-readonly]="!canEdit()"
+    [attr.aria-rowcount]="(flipped ? columns().length : viewRows().length) + 1"
+    [attr.aria-colcount]="(flipped ? viewRows().length : columns().length) + 1"
+    [style.width]="'max(' + tracks.table() + 'px, 100%)'"
+    (mousedown)="onMouseDown($event)"
+    (mouseover)="onMouseOver($event)"
+    (click)="onClick($event)"
+    (dblclick)="onDoubleClick($event)"
+    (contextmenu)="onContextMenu($event)"
+    (keydown)="onKeydown($event)"
+    (focusin)="onFocusIn($event)"
+  >
+    <colgroup>
+      @for (width of tracks.cols(); track $index) {
+        <col [style.width.px]="width" />
+      }
+      <!-- Takes whatever width the columns leave, so the grid always reaches the right edge. -->
+      <col />
+    </colgroup>
+    <thead>
+      <tr aria-rowindex="1">
+        <th scope="col" class="corner" aria-colindex="1">
+          <button
+            oxIconButton
+            class="transpose"
+            label="Transpose"
+            [shortcut]="transposeShortcut"
+            [pressed]="flipped"
+            (click)="toggleTransposed()"
+          >
+            <svg lucideTableProperties aria-hidden="true"></svg>
+          </button>
+          @if (flipped) {
+            <span
+              class="resize"
+              [appColumnResize]="transposedWidths.field()"
+              (resized)="transposedWidths.field.set($event)"
+            ></span>
+          }
+        </th>
+        @if (flipped) {
+          @let recordWidths = transposedWidths.records();
+          @for (record of viewRows(); track $index) {
+            <th
+              scope="col"
+              class="record"
+              [class.inserted]="record.state === 'inserted'"
+              [class.deleted]="record.state === 'deleted'"
+              [attr.data-col]="$index"
+              [attr.aria-colindex]="$index + 2"
+              [attr.aria-selected]="selection.wholeRows()[$index]"
+              [class.selected]="selection.wholeRows()[$index]"
+            >
+              {{ record.label }}
+              <span
+                class="resize"
+                [appColumnResize]="recordWidths[$index]"
+                (resized)="transposedWidths.resizeRecord($index, $event)"
+              ></span>
+            </th>
+          }
+          @if (canEdit()) {
+            <th scope="col" class="add-record">
+              <button
+                type="button"
+                class="add-row"
+                aria-label="Add Row"
+                title="Add Row"
+                [disabled]="saving()"
+                (click)="addRow()"
+              >
+                <svg lucidePlus [size]="14" [strokeWidth]="1.75"></svg>
+              </button>
+            </th>
+          }
+        } @else {
+          @let sorts = sortStates();
+          @for (column of columns(); track $index) {
+            @let sorted = sorts?.[$index] ?? null;
+            <th
+              scope="col"
+              class="column"
+              [class.sortable]="sorts !== null"
+              [attr.data-col]="$index"
+              [attr.aria-colindex]="$index + 2"
+              [attr.aria-selected]="selection.wholeColumns()[$index]"
+              [attr.aria-sort]="
+                sorts === null
+                  ? null
+                  : sorted === null
+                    ? 'none'
+                    : sorted.direction === 'asc'
+                      ? 'ascending'
+                      : 'descending'
+              "
+              [class.selected]="selection.wholeColumns()[$index]"
+              [class.hidden]="hiddenColumns[$index]"
+              [class.find-match]="foundFlags[$index]"
+              [class.find-current]="found.current === $index"
+              [class.pinned]="!!pinStarts[$index]"
+              [class.last-pinned]="$index === lastPinned"
+              [style.inset-inline-start]="pinStarts[$index]"
+              [attr.title]="column.name + ' · ' + column.typeName"
+            >
+              <app-column-label [column]="column" />
+              @if (sorts !== null) {
+                <button
+                  type="button"
+                  class="sort"
+                  [class.sorted]="sorted !== null"
+                  [disabled]="sortHint() !== null"
+                  [attr.aria-label]="'Sort by ' + column.name"
+                  [title]="
+                    sortHint() ??
+                    'Sort by ' + column.name + ' (' + shiftClick + ' to add to the sort)'
+                  "
+                  (click)="toggleSort(column.name, $event.shiftKey)"
+                >
+                  @switch (sorted?.direction) {
+                    @case ('asc') {
+                      <svg lucideArrowUp [size]="14" [strokeWidth]="1.75" aria-hidden="true"></svg>
+                    }
+                    @case ('desc') {
+                      <svg
+                        lucideArrowDown
+                        [size]="14"
+                        [strokeWidth]="1.75"
+                        aria-hidden="true"
+                      ></svg>
+                    }
+                    @default {
+                      <svg
+                        lucideArrowUpDown
+                        [size]="14"
+                        [strokeWidth]="1.75"
+                        aria-hidden="true"
+                      ></svg>
+                    }
+                  }
+                  @if (sorted?.rank; as rank) {
+                    <span class="rank">{{ rank }}</span>
+                  }
+                </button>
+              }
+              <span
+                class="resize"
+                [appColumnResize]="columnWidths.widths()[$index]"
+                (resized)="columnWidths.resize($index, $event)"
+              ></span>
+            </th>
+          }
+        }
+        <th class="filler" aria-hidden="true"></th>
+      </tr>
+    </thead>
+    <tbody>
+      @let active = selection.active();
+      @if (flipped) {
+        @let values = fieldValues();
+        @let edits = fieldEdits();
+        @let states = recordStates();
+        @for (field of columns(); track $index) {
+          <tr
+            appResultsRow
+            [field]="field"
+            [values]="values[$index]"
+            [edits]="edits[$index]"
+            [cellStates]="states"
+            [rowIndex]="$index"
+            [span]="selection.columnSpans()[$index]"
+            [activeCol]="active !== null && active.col === $index ? active.row : -1"
+            [headerSelected]="selection.wholeColumns()[$index]"
+            [class.hidden]="hiddenColumns[$index]"
+            [class.find-match]="foundFlags[$index]"
+            [class.find-current]="found.current === $index"
+          ></tr>
+        }
+      } @else {
+        @for (row of viewRows(); track $index) {
+          <tr
+            appResultsRow
+            [values]="row.values"
+            [edits]="row.edits"
+            [rowIndex]="$index"
+            [label]="row.label"
+            [state]="row.state"
+            [span]="selection.rowSpans()[$index]"
+            [activeCol]="active !== null && active.row === $index ? active.col : -1"
+            [headerSelected]="selection.wholeRows()[$index]"
+            [hiddenColumns]="hiddenColumns"
+            [pinStarts]="pinStarts"
+            [lastPinned]="lastPinned"
+            [linkColumns]="linkColumns()"
+          ></tr>
+        }
+      }
+    </tbody>
+    @if (canEdit() && !flipped) {
+      <tfoot>
+        <tr>
+          <th scope="row" class="add-row-cell">
+            <button
+              type="button"
+              class="add-row"
+              aria-label="Add Row"
+              title="Add Row"
+              [disabled]="saving()"
+              (click)="addRow()"
+            >
+              <svg lucidePlus [size]="14" [strokeWidth]="1.75"></svg>
+            </button>
+          </th>
+          <td class="add-row-filler" [attr.colspan]="layout.visibleWidths().length + 1"></td>
+        </tr>
+      </tfoot>
+    }
+  </table>
+  @if (viewRows().length === 0 && !loading()) {
+    <p class="empty">No rows</p>
+  }
+  @if (editing(); as session) {
+    <app-cell-editor-popover
+      [session]="session"
+      [anchor]="editorAnchor.name"
+      [sqlPreview]="sqlPreview()"
+      [changeFor]="editorChangeFor()"
+      (committed)="onEditorCommitted($event)"
+      (cancelled)="onEditorCancelled()"
+    />
+  }
+  @if (peek.request(); as request) {
+    @if (references(); as references) {
+      <app-reference-peek
+        [anchor]="peek.anchor"
+        [request]="request"
+        [load]="references.loadRow"
+        (open)="openRows.emit($event)"
+        (closed)="onPeekClosed()"
+      />
+    }
+  }
+</div>
+@if (findingColumn()) {
+  <app-column-finder
+    [columns]="columns()"
+    [hidden]="hiddenColumns"
+    (found)="onColumnFound($event)"
+    (chosen)="onColumnChosen($event)"
+    (closed)="onFinderClosed($event)"
+  />
+}
+@if (buffer.hasChanges()) {
+  <app-pending-changes-bar
+    class="pending"
+    [count]="buffer.changeCount()"
+    counting="rows"
+    [saving]="saving()"
+    [sql]="pendingSql()"
+    (discard)="discardChanges()"
+    (save)="emitSave()"
+  />
+}

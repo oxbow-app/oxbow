@@ -1,0 +1,41 @@
+<table>
+  <thead>
+    <tr>
+      <th class="icon-cell" scope="col" aria-label="Primary key"></th>
+      <th scope="col">Name</th>
+      <th scope="col">Columns</th>
+      <th scope="col">Unique</th>
+      <th scope="col">Method</th>
+      @if (showCondition()) {
+        <th scope="col">Condition</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (index of indexes(); track index.name) {
+      <tr>
+        <td class="icon-cell">
+          @if (index.primary) {
+            <svg
+              lucideKeyRound
+              class="icon key"
+              [strokeWidth]="1.75"
+              aria-label="Primary key"
+            ></svg>
+          }
+        </td>
+        <td class="mono name">{{ index.name }}</td>
+        <td class="mono">{{ index.columns | columnList }}</td>
+        <td>
+          @if (index.unique) {
+            <svg lucideCheck class="icon check" [strokeWidth]="1.75" aria-label="Unique"></svg>
+          }
+        </td>
+        <td class="muted">{{ index.method }}</td>
+        @if (showCondition()) {
+          <td class="mono wrap muted">{{ index.predicate }}</td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

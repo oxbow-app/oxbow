@@ -1,0 +1,10 @@
+[
+  {
+    "schema": "public",
+    "table": "items"
+  },
+  {
+    "schema": null,
+    "table": "items"
+  }
+]

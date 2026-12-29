@@ -1,0 +1,72 @@
+<div class="bar">
+  <ox-search-field class="search" label="Search JSON" [(value)]="query" />
+  <button
+    oxIconButton
+    class="tool"
+    label="Copy Path"
+    [disabled]="selectedPath() === null"
+    (click)="copyPath()"
+  >
+    <svg lucideCopy aria-hidden="true"></svg>
+  </button>
+</div>
+
+@if (root() === null) {
+  <p class="hint">The value is not valid JSON. Use the Text view to see and fix it.</p>
+} @else if (tree(); as top) {
+  <ul
+    ngTree
+    #outline="ngTree"
+    class="outline"
+    aria-label="JSON value"
+    selectionMode="explicit"
+    [(value)]="selected"
+  >
+    <ng-template
+      [ngTemplateOutlet]="branch"
+      [ngTemplateOutletContext]="{ nodes: [top], parent: outline }"
+    />
+  </ul>
+} @else {
+  <p class="hint">No keys or values match.</p>
+}
+
+<ng-template #branch let-nodes="nodes" let-parent="parent">
+  @for (node of nodes; track node.id) {
+    <li
+      ngTreeItem
+      #item="ngTreeItem"
+      class="item"
+      [parent]="parent"
+      [value]="node.id"
+      [label]="node.label"
+      [expanded]="node.expanded"
+      (expandedChange)="onExpandedChange(node, $event)"
+      [attr.title]="node.id"
+    >
+      <div
+        class="row"
+        [class.collapsed]="node.expandable && !node.expanded"
+        [style.--depth]="node.depth"
+      >
+        @if (node.expandable) {
+          <svg lucideChevronDown class="chevron" [strokeWidth]="2"></svg>
+        } @else {
+          <span class="chevron"></span>
+        }
+        <span class="key" [class.match]="node.match">{{ node.label }}</span>
+        <span class="value" [attr.data-kind]="node.kind">{{ node.preview }}</span>
+      </div>
+      @if (node.expandable) {
+        <ul role="group">
+          <ng-template ngTreeItemGroup [ownedBy]="item" #group="ngTreeItemGroup">
+            <ng-template
+              [ngTemplateOutlet]="branch"
+              [ngTemplateOutletContext]="{ nodes: node.children, parent: group }"
+            />
+          </ng-template>
+        </ul>
+      }
+    </li>
+  }
+</ng-template>

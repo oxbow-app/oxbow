@@ -1,0 +1,6 @@
+# Blank issues stay on: versions up to 0.14 open "Report a Problem…" as a blank issue with the body filled in.
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/oxbow-app/oxbow/security/advisories/new
+    about: Please report security problems privately, never in a public issue. See SECURITY.md.

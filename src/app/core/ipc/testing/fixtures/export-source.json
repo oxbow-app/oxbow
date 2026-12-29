@@ -1,0 +1,88 @@
+[
+  {
+    "columns": null,
+    "kind": "result",
+    "resultId": "result-1",
+    "scope": {
+      "kind": "page",
+      "offset": 100,
+      "size": 100
+    }
+  },
+  {
+    "columns": null,
+    "kind": "result",
+    "resultId": "result-1",
+    "scope": {
+      "kind": "all"
+    }
+  },
+  {
+    "columns": [0, 3],
+    "kind": "result",
+    "resultId": "result-1",
+    "scope": {
+      "indices": [4, 2],
+      "kind": "rows"
+    }
+  },
+  {
+    "columns": [
+      {
+        "isPrimaryKey": true,
+        "name": "id",
+        "nullable": false,
+        "typeName": "int8"
+      }
+    ],
+    "kind": "rows",
+    "rows": [
+      [
+        {
+          "type": "int",
+          "value": 1
+        }
+      ],
+      [
+        {
+          "type": "null"
+        }
+      ]
+    ],
+    "sessionId": "session-1"
+  },
+  {
+    "kind": "query",
+    "sessionId": "session-1",
+    "sql": "select * from items"
+  },
+  {
+    "kind": "table",
+    "schema": "public",
+    "sessionId": "session-1",
+    "table": "items",
+    "view": {
+      "filter": null,
+      "sort": []
+    }
+  },
+  {
+    "kind": "table",
+    "schema": "public",
+    "sessionId": "session-1",
+    "table": "items",
+    "view": {
+      "filter": "total > 20",
+      "sort": [
+        {
+          "column": "total",
+          "direction": "desc"
+        },
+        {
+          "column": "name",
+          "direction": "asc"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,34 @@
+<ox-sheet [heading]="heading()" (dismissed)="transactions.answerLeave('stay')">
+  <p class="message">{{ message() }}</p>
+  @if (transactions.error(); as error) {
+    <p class="error" role="alert">{{ error.title }}</p>
+  }
+  <div sheetActions>
+    <button
+      oxButton
+      class="leading"
+      [disabled]="transactions.busy()"
+      (click)="transactions.answerLeave('stay')"
+    >
+      Cancel
+    </button>
+    <button
+      oxButton
+      variant="destructive"
+      [disabled]="transactions.busy()"
+      (click)="transactions.answerLeave('rollback')"
+    >
+      Roll Back
+    </button>
+    @if (!failed()) {
+      <button
+        oxButton
+        variant="primary"
+        [disabled]="transactions.busy()"
+        (click)="transactions.answerLeave('commit')"
+      >
+        Commit
+      </button>
+    }
+  </div>
+</ox-sheet>

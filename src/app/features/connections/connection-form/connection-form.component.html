@@ -1,0 +1,435 @@
+<section class="pane" aria-labelledby="connection-form-heading">
+  <h2 id="connection-form-heading">{{ heading() }}</h2>
+  <form class="form" novalidate (submit)="save($event)">
+    <span class="label" aria-hidden="true">Engine</span>
+    <ox-segmented-control
+      label="Engine"
+      [segments]="engines"
+      [value]="draft().engine"
+      [disabled]="busy()"
+      (valueChange)="changeEngine($event)"
+    />
+
+    <label class="label" for="connection-url">URL</label>
+    <input
+      oxTextField
+      mono
+      id="connection-url"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder="Paste a connection URL"
+      [disabled]="busy()"
+      [value]="url()"
+      (input)="editUrl($event)"
+      (paste)="pasteUrl($event)"
+      (blur)="applyUrl()"
+      (keydown.enter)="applyUrlOnEnter($event)"
+    />
+    @if (urlError(); as error) {
+      <ox-error-message class="message" [error]="error" />
+    } @else {
+      <span class="message hint">
+        Paste or edit a URL to fill in the fields. Its password stays in the Password field.
+      </span>
+    }
+
+    <label class="label" for="connection-name">Name</label>
+    <input oxTextField id="connection-name" placeholder="Production" [formField]="form.name" />
+    <ox-field-error class="message" [field]="form.name" />
+
+    @if (fileBased()) {
+      <label class="label" for="connection-file">File</label>
+      <div class="pair file-actions">
+        <input
+          oxTextField
+          mono
+          id="connection-file"
+          placeholder="/path/to/database.sqlite"
+          [formField]="form.database"
+        />
+        <button oxButton [disabled]="busy()" (click)="chooseDatabaseFile()">Choose…</button>
+        <button oxButton [disabled]="busy()" (click)="createDatabaseFile()">New…</button>
+      </div>
+      <ox-field-error class="message" [field]="form.database" />
+      @if (failure(); as failure) {
+        @if (failure.field === 'host' || failure.field === 'database') {
+          <ox-error-message class="message" [error]="failure.description" />
+        }
+      }
+    } @else {
+      <label class="label" for="connection-host">Host</label>
+      <div class="pair">
+        <input
+          oxTextField
+          mono
+          id="connection-host"
+          placeholder="localhost"
+          [formField]="form.host"
+        />
+        <input oxTextField mono type="number" aria-label="Port" [formField]="form.port" />
+      </div>
+      <ox-field-error class="message" [field]="form.host" />
+      <ox-field-error class="message" [field]="form.port" />
+      @if (failure(); as failure) {
+        @if (failure.field === 'host') {
+          <ox-error-message class="message" [error]="failure.description" />
+        }
+      }
+
+      <label class="label" for="connection-user">User</label>
+      <input oxTextField mono id="connection-user" placeholder="postgres" [formField]="form.user" />
+      <ox-field-error class="message" [field]="form.user" />
+      @if (failure(); as failure) {
+        @if (failure.field === 'user') {
+          <ox-error-message class="message" [error]="failure.description" />
+        }
+      }
+
+      <label class="label" for="connection-password">Password</label>
+      <span class="secret">
+        <input
+          oxTextField
+          id="connection-password"
+          [type]="passwordShown() ? 'text' : 'password'"
+          autocomplete="off"
+          spellcheck="false"
+          [placeholder]="passwordPlaceholder()"
+          [formField]="form.password"
+        />
+        <button
+          oxIconButton
+          type="button"
+          class="reveal"
+          [label]="passwordShown() ? 'Hide Password' : 'Show Password'"
+          [pressed]="passwordShown()"
+          (click)="togglePassword()"
+        >
+          @if (passwordShown()) {
+            <svg lucideEyeOff aria-hidden="true"></svg>
+          } @else {
+            <svg lucideEye aria-hidden="true"></svg>
+          }
+        </button>
+      </span>
+      @if (failure(); as failure) {
+        @if (failure.field === 'password') {
+          <ox-error-message class="message" [error]="failure.description" />
+        }
+      }
+
+      <label class="label" for="connection-database">Database</label>
+      <input
+        oxTextField
+        mono
+        id="connection-database"
+        placeholder="Default"
+        [formField]="form.database"
+      />
+      @if (failure(); as failure) {
+        @if (failure.field === 'database') {
+          <ox-error-message class="message" [error]="failure.description" />
+        }
+      }
+    }
+
+    @if (!fileBased()) {
+      <button
+        oxDisclosureButton
+        class="disclosure"
+        controls="connection-tls-options"
+        [expanded]="tlsOpen()"
+        (click)="toggleTls()"
+      >
+        TLS
+      </button>
+      @if (tlsOpen()) {
+        <div class="folded" id="connection-tls-options" role="group" aria-label="TLS">
+          <label class="label" for="connection-tls">Mode</label>
+          <select oxPopupButton id="connection-tls" class="tls" [formField]="form.tls">
+            @for (option of tlsOptions; track option.mode) {
+              <option [value]="option.mode">{{ option.label }}</option>
+            }
+          </select>
+          <span class="message hint">{{ tlsHint() }}</span>
+          @if (failure(); as failure) {
+            @if (failure.field === 'tls') {
+              <ox-error-message class="message" [error]="failure.description" />
+            }
+          }
+
+          @if (showCaFile()) {
+            <label class="label" for="connection-ca-file">CA File</label>
+            <div class="pair file">
+              <input
+                oxTextField
+                mono
+                id="connection-ca-file"
+                [placeholder]="caFilePlaceholder()"
+                [formField]="form.caFile"
+              />
+              <button
+                oxButton
+                [disabled]="busy()"
+                (click)="chooseFileFor('caFile', certificateFilters)"
+              >
+                Choose…
+              </button>
+            </div>
+            <ox-field-error class="message" [field]="form.caFile" />
+          }
+
+          @if (showClientCertificate()) {
+            <label class="label" for="connection-client-cert">Client Cert</label>
+            <div class="pair file">
+              <input
+                oxTextField
+                mono
+                id="connection-client-cert"
+                placeholder="Optional · /path/to/client.crt"
+                [formField]="form.clientCertFile"
+              />
+              <button
+                oxButton
+                [disabled]="busy()"
+                (click)="chooseFileFor('clientCertFile', certificateFilters)"
+              >
+                Choose…
+              </button>
+            </div>
+            <ox-field-error class="message" [field]="form.clientCertFile" />
+
+            <label class="label" for="connection-client-key">Client Key</label>
+            <div class="pair file">
+              <input
+                oxTextField
+                mono
+                id="connection-client-key"
+                placeholder="Optional · /path/to/client.key"
+                [formField]="form.clientKeyFile"
+              />
+              <button
+                oxButton
+                [disabled]="busy()"
+                (click)="chooseFileFor('clientKeyFile', privateKeyFilters)"
+              >
+                Choose…
+              </button>
+            </div>
+            <ox-field-error class="message" [field]="form.clientKeyFile" />
+            <span class="message hint">
+              For servers that ask for a client certificate. PEM files; the key can’t have a
+              passphrase.
+            </span>
+            @if (failure(); as failure) {
+              @if (failure.field === 'clientCertificate') {
+                <ox-error-message class="message" [error]="failure.description" />
+              }
+            }
+          }
+        </div>
+      }
+
+      <button
+        oxDisclosureButton
+        class="disclosure"
+        controls="connection-ssh-options"
+        [expanded]="sshOpen()"
+        (click)="toggleSsh()"
+      >
+        SSH Tunnel
+      </button>
+      @if (sshOpen()) {
+        <div class="folded" id="connection-ssh-options" role="group" aria-label="SSH Tunnel">
+          <label class="label" for="connection-ssh">Use Tunnel</label>
+          <span class="toggle">
+            <input type="checkbox" oxSwitch id="connection-ssh" [formField]="form.ssh" />
+          </span>
+          <span class="message hint">
+            Connects through an SSH server. Host and port above are the database as that server sees
+            it.
+          </span>
+          @if (draft().ssh) {
+            <label class="label" for="connection-ssh-host">SSH Host</label>
+            <div class="pair">
+              <input
+                oxTextField
+                mono
+                id="connection-ssh-host"
+                placeholder="bastion.example.com"
+                [formField]="form.sshHost"
+              />
+              <input
+                oxTextField
+                mono
+                type="number"
+                aria-label="SSH Port"
+                [formField]="form.sshPort"
+              />
+            </div>
+            <ox-field-error class="message" [field]="form.sshHost" />
+            <ox-field-error class="message" [field]="form.sshPort" />
+
+            <label class="label" for="connection-ssh-user">SSH User</label>
+            <input
+              oxTextField
+              mono
+              id="connection-ssh-user"
+              placeholder="ubuntu"
+              [formField]="form.sshUser"
+            />
+            <ox-field-error class="message" [field]="form.sshUser" />
+
+            <span class="label" aria-hidden="true">Authentication</span>
+            <ox-segmented-control
+              label="SSH Authentication"
+              [segments]="sshAuthSegments"
+              [value]="draft().sshAuth"
+              [disabled]="busy()"
+              (valueChange)="changeSshAuth($event)"
+            />
+
+            @switch (draft().sshAuth) {
+              @case ('privateKey') {
+                <label class="label" for="connection-ssh-key">Key File</label>
+                <div class="pair file">
+                  <input
+                    oxTextField
+                    mono
+                    id="connection-ssh-key"
+                    placeholder="~/.ssh/id_ed25519"
+                    [formField]="form.sshKeyFile"
+                  />
+                  <button
+                    oxButton
+                    [disabled]="busy()"
+                    (click)="chooseFileFor('sshKeyFile', anyFile)"
+                  >
+                    Choose…
+                  </button>
+                </div>
+                <ox-field-error class="message" [field]="form.sshKeyFile" />
+                <span class="message hint">
+                  Keys usually live in ~/.ssh.
+                  @if (isMac) {
+                    In the panel, press ⇧⌘. to show hidden folders.
+                  }
+                </span>
+              }
+              @case ('agent') {
+                <span class="message hint">Uses the keys loaded in ssh-agent.</span>
+              }
+            }
+
+            @if (draft().sshAuth !== 'agent') {
+              <label class="label" for="connection-ssh-secret">{{ sshSecretLabel() }}</label>
+              <span class="secret">
+                <input
+                  oxTextField
+                  id="connection-ssh-secret"
+                  [type]="sshSecretShown() ? 'text' : 'password'"
+                  autocomplete="off"
+                  spellcheck="false"
+                  [placeholder]="sshSecretPlaceholder()"
+                  [formField]="form.sshSecret"
+                />
+                <button
+                  oxIconButton
+                  type="button"
+                  class="reveal"
+                  [label]="
+                    sshSecretShown() ? 'Hide ' + sshSecretLabel() : 'Show ' + sshSecretLabel()
+                  "
+                  [pressed]="sshSecretShown()"
+                  (click)="toggleSshSecret()"
+                >
+                  @if (sshSecretShown()) {
+                    <svg lucideEyeOff aria-hidden="true"></svg>
+                  } @else {
+                    <svg lucideEye aria-hidden="true"></svg>
+                  }
+                </button>
+              </span>
+            }
+            @if (failure(); as failure) {
+              @if (failure.field === 'ssh') {
+                <ox-error-message class="message" [error]="failure.description" />
+              }
+            }
+          }
+        </div>
+      }
+    }
+    <button
+      oxDisclosureButton
+      class="disclosure"
+      controls="connection-options"
+      [expanded]="optionsOpen()"
+      (click)="toggleOptions()"
+    >
+      Options
+    </button>
+    @if (optionsOpen()) {
+      <div class="folded" id="connection-options" role="group" aria-label="Options">
+        <label class="label" for="connection-timeout">Query Timeout</label>
+        <div class="pair seconds">
+          <input
+            oxTextField
+            mono
+            type="number"
+            id="connection-timeout"
+            placeholder="None"
+            [formField]="form.queryTimeout"
+          />
+          <span class="unit">seconds</span>
+        </div>
+        <ox-field-error class="message" [field]="form.queryTimeout" />
+        <span class="message hint">
+          Stops statements from the editor that run longer. Empty means no limit.
+        </span>
+
+        <label class="label" for="connection-read-only">Read Only</label>
+        <span class="toggle">
+          <input type="checkbox" oxSwitch id="connection-read-only" [formField]="form.readOnly" />
+        </span>
+        <span class="message hint">
+          Opens sessions in the database’s read-only mode. Rows, the schema and imports can’t be
+          changed.
+        </span>
+      </div>
+    }
+
+    <div class="status" aria-live="polite">
+      @switch (check().status) {
+        @case ('testing') {
+          <span class="testing">Connecting…</span>
+        }
+        @case ('succeeded') {
+          <span class="succeeded"
+            ><svg lucideCircleCheck aria-hidden="true"></svg>Connection succeeded.</span
+          >
+        }
+      }
+      @if (failure(); as failure) {
+        @if (failure.field === 'form') {
+          <ox-error-message [error]="failure.description" />
+        }
+      }
+      @if (unknownHostKey(); as hostKey) {
+        <app-host-key-prompt
+          [hostKey]="hostKey"
+          actionLabel="Trust and Test"
+          [disabled]="busy()"
+          (trusted)="test()"
+        />
+      }
+    </div>
+
+    <div class="actions">
+      <button oxButton class="leading" [disabled]="busy()" (click)="test()">Test Connection</button>
+      <button oxButton type="submit" [disabled]="busy()">Save</button>
+      <button oxButton variant="primary" [disabled]="busy() || connecting()" (click)="connect()">
+        Connect
+      </button>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,57 @@
+[
+  {
+    "enums": [
+      {
+        "labels": ["sad", "ok", "happy"],
+        "name": "mood"
+      }
+    ],
+    "events": [
+      {
+        "enabled": true,
+        "name": "nightly_cleanup",
+        "schedule": "EVERY 1 DAY"
+      }
+    ],
+    "routines": [
+      {
+        "arguments": "a integer, b integer DEFAULT 1",
+        "kind": "function",
+        "language": "sql",
+        "name": "add",
+        "returnType": "integer",
+        "signature": "integer, integer"
+      },
+      {
+        "arguments": "",
+        "kind": "procedure",
+        "language": "plpgsql",
+        "name": "purge",
+        "returnType": null,
+        "signature": ""
+      }
+    ],
+    "sequences": [
+      {
+        "dataType": "bigint",
+        "increment": "1",
+        "lastValue": "42",
+        "name": "orders_id_seq",
+        "ownedBy": "orders.id"
+      },
+      {
+        "dataType": "integer",
+        "increment": "5",
+        "lastValue": null,
+        "name": "spare_seq",
+        "ownedBy": null
+      }
+    ]
+  },
+  {
+    "enums": [],
+    "events": [],
+    "routines": [],
+    "sequences": []
+  }
+]

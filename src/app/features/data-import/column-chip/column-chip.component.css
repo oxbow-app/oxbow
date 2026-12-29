@@ -1,0 +1,65 @@
+/* A chip in a column header: mono like the column it describes, sized to what it says. */
+:host {
+  position: relative;
+  display: inline-flex;
+  max-inline-size: 100%;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+:host(.type) {
+  color: var(--syntax-type);
+}
+
+:host(.editing) {
+  display: flex;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  block-size: calc(var(--size-control) - var(--space-1));
+  padding: 0 var(--space-1) 0 var(--space-2);
+  overflow: hidden;
+  border: var(--border-hairline) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.chevron {
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+/* The native select over the chip: invisible, it opens the system menu and takes the keys and the focus. */
+select {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  font: inherit;
+}
+
+:host(:hover:not(:has(select:disabled))) .chip {
+  background: var(--color-bg-hover);
+}
+
+:host(:has(select:focus-visible)) .chip {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 var(--size-focus-ring) var(--color-focus-ring);
+}
+
+:host(:has(select:disabled)) .chip {
+  opacity: var(--opacity-disabled);
+}
+
+input {
+  block-size: calc(var(--size-control) - var(--space-1));
+  font-size: inherit;
+}

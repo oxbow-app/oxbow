@@ -1,0 +1,78 @@
+@if (session(); as session) {
+  <div class="notices">
+    @if (agentNotice(); as notice) {
+      <div class="agent-notice" role="status">
+        <p class="agent-text">
+          <svg lucideBot class="agent-icon" aria-hidden="true"></svg>
+          <span>{{ notice }}</span>
+        </p>
+        <button oxIconButton label="Dismiss Notice" (click)="dismissAgentNotice()">
+          <svg lucideX aria-hidden="true"></svg>
+        </button>
+      </div>
+    }
+    @if (fileNotice(); as state) {
+      <app-file-notice
+        [state]="state"
+        (reload)="files.reload(tab().id)"
+        (overwrite)="files.overwrite(tab().id)"
+      />
+    }
+  </div>
+  <ox-sql-editor
+    class="editor"
+    [engine]="engine()"
+    [(value)]="session.script"
+    [schema]="catalog.names()"
+    [loadColumns]="columns.load"
+    [autofocus]="autofocus()"
+    [running]="session.running()"
+    [canStop]="session.canStop()"
+    [errorMark]="session.errorMark()"
+    (runCurrent)="session.execute($event)"
+    (runAll)="session.execute($event)"
+    (explain)="session.explain($event)"
+    (cancel)="session.stop()"
+    (error)="session.reportEditorError($event)"
+    (formatFailed)="session.reportFormatError($event)"
+    (errorCleared)="session.errorMark.set(undefined)"
+    (openTable)="tableLinks.open($event)"
+  />
+  <div class="handle" oxSplitHandle [(fraction)]="editorShare" [initial]="initialShare"></div>
+  <app-result-tabs class="results" [session]="session" />
+  @if (session.pendingParameters(); as pending) {
+    <app-parameters-panel
+      [names]="pending.names"
+      [remembered]="session.parameterValues()"
+      (run)="session.runWithParameters($event)"
+      (cancelled)="session.cancelParameters()"
+    />
+  }
+  @if (session.pendingImplicitCommit()) {
+    <ox-confirm-sheet
+      heading="Commit the open transaction?"
+      message="This server commits the open transaction before a schema change, so its statements can’t be rolled back afterwards."
+      confirmLabel="Commit and Run"
+      (confirmed)="session.runWithImplicitCommit()"
+      (cancelled)="session.cancelImplicitCommit()"
+    />
+  }
+  @if (session.pendingDiscard(); as discard) {
+    <ox-confirm-sheet
+      [heading]="
+        discard.count === 1
+          ? 'Discard your changes to this result?'
+          : 'Discard your changes to ' + discard.count + ' results?'
+      "
+      message="Edits in the grid haven’t been saved to the database."
+      confirmLabel="Discard"
+      (confirmed)="session.confirmDiscard()"
+      (cancelled)="session.cancelDiscard()"
+    />
+  }
+  @if (saveError()) {
+    <p class="save-error" role="alert">
+      Couldn’t save this query. Oxbow tries again when you edit it.
+    </p>
+  }
+}

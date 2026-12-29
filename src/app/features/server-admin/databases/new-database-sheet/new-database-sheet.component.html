@@ -1,0 +1,56 @@
+<ox-sheet heading="New Database" (dismissed)="cancelled.emit()">
+  <form class="form" novalidate aria-label="New database" (submit)="create($event)">
+    <label class="label" for="new-database-name">Name</label>
+    <input id="new-database-name" oxTextField mono [formField]="form.name" />
+    <ox-field-error class="field-error" [field]="form.name" />
+
+    @if (hasOwner()) {
+      <label class="label" for="new-database-owner">Owner</label>
+      <input
+        id="new-database-owner"
+        oxTextField
+        mono
+        placeholder="This connection’s login"
+        [formField]="form.owner"
+      />
+    }
+
+    @if (encodings().length > 0) {
+      <label class="label" for="new-database-encoding">Encoding</label>
+      <select id="new-database-encoding" oxPopupButton [formField]="form.encoding">
+        <option value="">Server Default</option>
+        @for (encoding of encodings(); track encoding) {
+          <option [value]="encoding">{{ encoding }}</option>
+        }
+      </select>
+    }
+
+    <app-sql-preview
+      [statements]="state.statements()"
+      [loading]="state.previewLoading()"
+      [error]="state.previewError()"
+      hint="Enter a name to see the SQL."
+    />
+
+    @if (readOnly()) {
+      <p class="hint">This connection is read only, so it can’t create databases.</p>
+    }
+    @if (state.applyError(); as error) {
+      <p class="error" role="alert">{{ error }}</p>
+    }
+    <div sheetActions>
+      <button
+        oxButton
+        oxKeepFocus
+        type="button"
+        [disabled]="state.busy()"
+        (click)="cancelled.emit()"
+      >
+        Cancel
+      </button>
+      <button oxButton variant="primary" type="submit" [disabled]="readOnly() || state.busy()">
+        Create Database
+      </button>
+    </div>
+  </form>
+</ox-sheet>

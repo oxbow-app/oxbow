@@ -1,0 +1,29 @@
+@if (state().open) {
+  <div class="transaction" role="status" [class.failed]="state().failed">
+    @if (state().failed) {
+      <svg lucideTriangleAlert aria-hidden="true"></svg>
+    } @else {
+      <svg lucideGitCommitHorizontal aria-hidden="true"></svg>
+    }
+    <span class="text">{{ summary() }}</span>
+    @if (transactions.error(); as error) {
+      <span class="error" role="alert" [attr.title]="error.detail">{{ error.title }}</span>
+    }
+    <button oxButton [disabled]="transactions.busy()" (click)="transactions.rollback()">
+      Roll Back
+    </button>
+    @if (!state().failed) {
+      <button
+        oxButton
+        variant="primary"
+        [disabled]="transactions.busy()"
+        (click)="transactions.commit()"
+      >
+        Commit
+      </button>
+    }
+  </div>
+}
+@if (transactions.leaving()) {
+  <app-end-transaction-sheet />
+}

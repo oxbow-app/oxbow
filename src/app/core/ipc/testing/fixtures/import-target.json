@@ -1,0 +1,26 @@
+[
+  {
+    "columns": [
+      {
+        "source": "Name",
+        "target": "name"
+      }
+    ],
+    "kind": "existingTable",
+    "schema": "public",
+    "table": "people"
+  },
+  {
+    "columns": [
+      {
+        "dataType": "bigint",
+        "name": "id",
+        "source": "id"
+      }
+    ],
+    "kind": "newTable",
+    "primaryKey": ["id"],
+    "schema": "app",
+    "table": "people"
+  }
+]

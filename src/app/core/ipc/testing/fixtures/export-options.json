@@ -1,0 +1,24 @@
+[
+  {
+    "byteOrderMark": false,
+    "decimalsAsNumbers": false,
+    "delimiter": "comma",
+    "includeHeader": true,
+    "nullAsText": false,
+    "table": {
+      "schema": null,
+      "table": "table_name"
+    }
+  },
+  {
+    "byteOrderMark": true,
+    "decimalsAsNumbers": true,
+    "delimiter": "semicolon",
+    "includeHeader": false,
+    "nullAsText": true,
+    "table": {
+      "schema": "public",
+      "table": "items"
+    }
+  }
+]

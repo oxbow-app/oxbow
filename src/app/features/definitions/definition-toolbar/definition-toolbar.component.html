@@ -1,0 +1,25 @@
+<span class="path">
+  @switch (tab().object.ref.kind) {
+    @case ('procedure') {
+      <svg lucideCog class="kind" aria-hidden="true"></svg>
+    }
+    @case ('trigger') {
+      <svg lucideZap class="kind" aria-hidden="true"></svg>
+    }
+    @default {
+      <svg lucideSquareFunction class="kind" aria-hidden="true"></svg>
+    }
+  }
+  <span class="qualifier">{{ qualifier() }}</span>
+  <span class="name">{{ tab().object.ref.name }}</span>
+</span>
+<span class="spacer"></span>
+<button
+  oxButton
+  title="Read the definition from the database again"
+  [disabled]="!canReload()"
+  (click)="session()?.load()"
+>
+  <svg lucideRefreshCw aria-hidden="true"></svg>
+  Reload
+</button>

@@ -1,0 +1,156 @@
+.pane {
+  display: grid;
+  gap: var(--space-5);
+  max-inline-size: var(--size-connections-form);
+}
+
+h2 {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: var(--size-form-label) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.label {
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+.message,
+.status,
+.actions,
+.disclosure {
+  grid-column: 2;
+}
+
+/* An unfolded part keeps the form's two columns, so its labels and fields line up with the rest. */
+.folded {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  row-gap: var(--space-3);
+}
+
+.message {
+  margin-top: calc(-1 * var(--space-1));
+}
+
+.hint {
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--size-port-field);
+  gap: var(--space-2);
+}
+
+/* The CA path stays typeable (or pasted); Choose… opens the open panel. */
+.file-actions {
+  grid-template-columns: 1fr auto auto;
+}
+
+.file {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+/* A short number field with its unit next to it. */
+.seconds {
+  grid-template-columns: var(--size-port-field) auto;
+  align-items: center;
+}
+
+.unit {
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+}
+
+.tls {
+  justify-self: start;
+}
+
+.status {
+  font-size: var(--text-sm);
+}
+
+.status:empty {
+  display: none;
+}
+
+/* The SSH switch sits at the start of its row, like the TLS popup. */
+.toggle {
+  display: flex;
+  align-items: center;
+  block-size: var(--size-control);
+}
+
+.testing {
+  color: var(--color-text-muted);
+}
+
+.succeeded {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-success);
+}
+
+.succeeded svg {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.leading {
+  margin-inline-end: auto;
+}
+
+/* Each label above its field, close to it, with the form's spacing between one field and the next. */
+.form {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.label {
+  margin-block-end: calc(var(--space-1) - var(--space-3));
+  text-align: left;
+}
+
+.message,
+.status,
+.disclosure {
+  grid-column: 1;
+}
+
+/* The reveal button sits inside the password field's trailing edge. */
+.secret {
+  position: relative;
+  display: grid;
+}
+
+.secret input {
+  padding-inline-end: calc(var(--size-control) + var(--space-1));
+}
+
+.reveal {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--space-half);
+  margin-block: auto;
+}

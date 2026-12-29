@@ -1,0 +1,82 @@
+[
+  {
+    "accountFolders": [
+      {
+        "client": "claudeCode",
+        "command": "CLAUDE_CONFIG_DIR=/home/me/.claude-work command claude mcp add --scope user oxbow -- /x/oxbow-mcp --socket /y/mcp.sock",
+        "folder": "/home/me/.claude-work",
+        "registration": "notRegistered"
+      },
+      {
+        "client": "codex",
+        "command": null,
+        "folder": "/home/me/.codex-work",
+        "registration": "registered"
+      }
+    ],
+    "apps": [
+      {
+        "app": "claudeDesktop",
+        "registration": "outOfDate"
+      },
+      {
+        "app": "codex",
+        "registration": "notRegistered"
+      }
+    ],
+    "bridgeFound": false,
+    "claudeCode": "registered",
+    "claudeCodeCommand": "claude mcp add --scope user oxbow -- /x/oxbow-mcp --socket /y/mcp.sock",
+    "clients": ["claude-code"],
+    "connections": [
+      {
+        "access": {
+          "changes": "off",
+          "editor": false,
+          "queries": "readOnly",
+          "schema": true
+        },
+        "engine": "postgres",
+        "hidden": {
+          "columns": [],
+          "tables": []
+        },
+        "id": "c1",
+        "local": true,
+        "mcpUser": null,
+        "name": "Bookshop",
+        "protected": false
+      },
+      {
+        "access": {
+          "changes": "off",
+          "editor": false,
+          "queries": "off",
+          "schema": false
+        },
+        "engine": "mySql",
+        "hidden": {
+          "columns": [
+            {
+              "column": "email",
+              "schema": "shop",
+              "table": "customers"
+            }
+          ],
+          "tables": [
+            {
+              "schema": "shop",
+              "table": "payments"
+            }
+          ]
+        },
+        "id": "c2",
+        "local": false,
+        "mcpUser": "oxbow_reader",
+        "name": "Production",
+        "protected": true
+      }
+    ],
+    "enabled": true
+  }
+]

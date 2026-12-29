@@ -1,0 +1,119 @@
+[
+  {
+    "columns": [
+      {
+        "autoIncrement": true,
+        "collation": null,
+        "comment": "the key",
+        "dataType": "bigint",
+        "default": null,
+        "name": "id",
+        "nullable": false,
+        "onUpdate": null
+      },
+      {
+        "autoIncrement": false,
+        "collation": null,
+        "comment": null,
+        "dataType": "timestamp",
+        "default": "now()",
+        "name": "updated_at",
+        "nullable": false,
+        "onUpdate": "CURRENT_TIMESTAMP"
+      }
+    ],
+    "kind": "createTable",
+    "primaryKey": ["id"],
+    "table": "people"
+  },
+  {
+    "kind": "renameTable",
+    "newName": "persons",
+    "table": "people"
+  },
+  {
+    "kind": "dropTable",
+    "table": "old"
+  },
+  {
+    "comment": "Everyone we know",
+    "kind": "setTableComment",
+    "table": "people"
+  },
+  {
+    "column": {
+      "autoIncrement": false,
+      "collation": "C",
+      "comment": null,
+      "dataType": "varchar(120)",
+      "default": null,
+      "name": "email",
+      "nullable": true,
+      "onUpdate": null
+    },
+    "kind": "addColumn",
+    "table": "people"
+  },
+  {
+    "column": "email",
+    "kind": "renameColumn",
+    "newName": "mail",
+    "table": "people"
+  },
+  {
+    "column": "mail",
+    "kind": "dropColumn",
+    "table": "people"
+  },
+  {
+    "after": {
+      "autoIncrement": false,
+      "collation": "C",
+      "comment": null,
+      "dataType": "varchar(120)",
+      "default": null,
+      "name": "email",
+      "nullable": false,
+      "onUpdate": null
+    },
+    "before": {
+      "autoIncrement": false,
+      "collation": "C",
+      "comment": null,
+      "dataType": "varchar(120)",
+      "default": null,
+      "name": "email",
+      "nullable": true,
+      "onUpdate": null
+    },
+    "kind": "alterColumn",
+    "table": "people"
+  },
+  {
+    "columns": ["person_id"],
+    "kind": "addForeignKey",
+    "name": null,
+    "onDelete": "cascade",
+    "onUpdate": "noAction",
+    "referencedColumns": ["id"],
+    "referencedTable": "people",
+    "table": "orders"
+  },
+  {
+    "kind": "dropForeignKey",
+    "name": "orders_person_id_fkey",
+    "table": "orders"
+  },
+  {
+    "columns": ["email"],
+    "kind": "createIndex",
+    "name": "people_email_key",
+    "table": "people",
+    "unique": true
+  },
+  {
+    "kind": "dropIndex",
+    "name": "people_email_key",
+    "table": "people"
+  }
+]

@@ -1,0 +1,109 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font: var(--weight-regular) var(--text-sm) / var(--leading-ui) var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--size-control);
+  block-size: calc(var(--size-control) - var(--space-1));
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-icon);
+  cursor: default;
+}
+
+/* First and Previous, Next and Last read as pairs: side by side, without the gap between the other items. */
+.icon-button + .icon-button {
+  margin-inline-start: calc(-1 * var(--space-1));
+}
+
+.icon-button:hover:not(:disabled) {
+  background: var(--color-bg-hover);
+  color: var(--color-text);
+}
+
+.icon-button:disabled {
+  color: var(--color-text-faint);
+  opacity: 0.6;
+}
+
+:host-context(html[data-window-inactive]) .icon-button {
+  opacity: 0.7;
+}
+
+.range {
+  min-inline-size: 9ch;
+  padding: 0 var(--space-1);
+  text-align: center;
+}
+
+.range.loading {
+  color: var(--color-text-faint);
+}
+
+.size {
+  position: relative;
+  display: inline-grid;
+  align-items: center;
+  margin-inline-start: var(--space-2);
+}
+
+.size select {
+  color: inherit;
+}
+
+.size select:hover:not(:disabled),
+.size select:active:not(:disabled) {
+  color: var(--color-text);
+}
+
+.chevrons {
+  position: absolute;
+  inset-inline-end: var(--space-1);
+  color: var(--color-icon);
+  pointer-events: none;
+}
+
+.size:has(select:disabled) .chevrons {
+  opacity: var(--opacity-disabled);
+}
+
+.spinner {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  color: var(--color-icon);
+  animation: spin calc(8 * var(--duration-fast)) linear infinite;
+}
+
+.error {
+  margin-inline-start: var(--space-2);
+  color: var(--color-danger);
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
+/* In a very narrow status bar, Previous and Next stay; First and Last Page give their room to the page size. */
+@container status-bar (inline-size < 40rem) {
+  .edge {
+    display: none;
+  }
+}

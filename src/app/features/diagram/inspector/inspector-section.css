@@ -1,0 +1,121 @@
+/* The sections of the diagram inspector (Columns, Indexes, Foreign Keys): a header with the title and an add
+   button, then a list of rows, then an editor or an add form. */
+.section {
+  display: grid;
+  /* minmax(0, …) so a long name or reference ellipsizes instead of widening the inspector. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  padding-block: var(--space-2);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--space-3) var(--space-1);
+}
+
+.section-title {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0 var(--space-2);
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  min-block-size: var(--size-row);
+  padding-inline: var(--space-1);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+/* The row's own buttons keep their size; the text gives way. */
+.row > button {
+  flex: none;
+}
+
+.row[data-mark='added'] {
+  background: var(--color-inserted-bg);
+}
+
+.row[data-mark='edited'] {
+  background: var(--color-edited-bg);
+}
+
+.row[data-mark='dropped'] {
+  background: var(--color-deleted-bg);
+}
+
+.row[data-mark='dropped'] .row-name {
+  text-decoration: line-through;
+}
+
+.row-name {
+  /* A long name gives way first, so the type next to it stays readable. */
+  flex: 0 3 auto;
+  overflow: hidden;
+  color: var(--color-text);
+  text-overflow: ellipsis;
+}
+
+.row-detail {
+  flex: 1 1 auto;
+  overflow: hidden;
+  color: var(--color-text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+}
+
+/* A name over its detail, for rows whose detail is too long to share the line (foreign keys). */
+.row-text {
+  display: grid;
+  flex: 1;
+  min-inline-size: 0;
+  padding-block: var(--space-1);
+}
+
+.empty {
+  margin: 0;
+  padding-inline: var(--space-3);
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+}
+
+/* An add form or an editor under the list: label and field rows. */
+.form {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-1) var(--space-3) 0;
+}
+
+.label {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.actions {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}

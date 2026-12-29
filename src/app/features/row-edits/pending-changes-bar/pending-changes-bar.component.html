@@ -1,0 +1,41 @@
+<span class="count" aria-live="polite">{{ label() }}</span>
+@if (sql() !== null) {
+  <button
+    type="button"
+    class="button preview"
+    aria-haspopup="dialog"
+    [attr.popovertarget]="id"
+    [attr.aria-expanded]="previewOpen()"
+    [style.anchor-name]="anchor"
+  >
+    <svg lucideEye class="icon" [size]="14" [strokeWidth]="1.75"></svg>
+    Preview SQL
+  </button>
+  <div
+    class="panel ox-anchored ox-above-start"
+    popover
+    role="dialog"
+    aria-label="SQL to Run"
+    [id]="id"
+    [style.position-anchor]="anchor"
+    (toggle)="onToggle($any($event))"
+  >
+    @if (previewOpen()) {
+      <h2 class="title">SQL to Run</h2>
+      <app-sql-preview
+        [engine]="engine()"
+        [sql]="script()"
+        [message]="message()"
+        [failed]="preview.status() === 'error'"
+      />
+    }
+  </div>
+}
+<button type="button" class="button" [disabled]="saving()" (click)="discard.emit()">
+  <svg lucideUndo2 class="icon" [size]="14" [strokeWidth]="1.75"></svg>
+  Discard
+</button>
+<button type="button" class="button primary" [disabled]="saving()" (click)="save.emit()">
+  <svg lucideCheck class="icon" [size]="14" [strokeWidth]="1.75"></svg>
+  {{ saving() ? busyLabel() : actionLabel() }}
+</button>

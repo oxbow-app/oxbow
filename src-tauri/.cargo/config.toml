@@ -1,0 +1,3 @@
+# Signs the dev app binary with a stable certificate when the machine has one (scripts/dev-run.sh).
+[target.'cfg(target_os = "macos")']
+runner = "../scripts/dev-run.sh"

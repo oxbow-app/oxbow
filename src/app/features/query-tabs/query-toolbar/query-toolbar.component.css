@@ -1,0 +1,30 @@
+:host {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+/* The window shell's toolbar row already has the height and the side padding. */
+/* Allowed to shrink below its content, so a long database name is cut and the buttons stay in view. */
+ox-editor-toolbar {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: auto;
+  padding-inline: 0;
+  background: none;
+}
+
+.database {
+  /* Never squeezed: it ran under the name beside it. */
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  color: var(--color-kind-schema);
+}
+
+.target {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

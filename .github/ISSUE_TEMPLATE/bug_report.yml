@@ -1,0 +1,95 @@
+name: Report a problem
+description: Something in Oxbow does not work, or does not work as it should.
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. Oxbow is made by one person, and a clear report is the fastest way
+        to a fix. Please search the [open issues](https://github.com/oxbow-app/oxbow/issues) first: if yours is
+        there, a 👍 on it helps more than a new one.
+
+        **Never paste passwords, connection strings with passwords, or private data from your databases.**
+        Security problems go to [private reporting](https://github.com/oxbow-app/oxbow/security/advisories/new),
+        not here.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where in Oxbow
+      options:
+        - Connections (connecting, SSH, TLS, saved passwords)
+        - Query editor
+        - Results grid and editing rows
+        - Schema, sidebar or diagram
+        - AI agents (MCP)
+        - Import, export or backups
+        - Installing or updating
+        - Somewhere else
+    validations:
+      required: true
+
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Database engine
+      description: Leave it on "Not about one engine" when it happens everywhere.
+      options:
+        - Not about one engine
+        - PostgreSQL
+        - MySQL
+        - MariaDB
+        - SQLite
+    validations:
+      required: true
+
+  - type: dropdown
+    id: regression
+    attributes:
+      label: Did it work in an earlier version?
+      options:
+        - I don't know
+        - 'Yes'
+        - 'No'
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: And what you expected instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The shortest way to see it happen. For a query, the SQL and the table it reads help a lot.
+      placeholder: |
+        1. Open a PostgreSQL connection
+        2. Run `SELECT ...`
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: error
+    attributes:
+      label: Error message
+      description: Copy the message Oxbow showed, if there was one. It is formatted as code for you.
+      render: text
+
+  - type: input
+    id: version
+    attributes:
+      label: Oxbow version and system
+      description: In Settings › General. "Report a Problem…" in the app fills it in.
+      placeholder: Oxbow 0.14.0 on macOS
+    validations:
+      required: true
+
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Screenshots, the database server version, or anything that might help.

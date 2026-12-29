@@ -1,0 +1,27 @@
+[
+  {
+    "schemas": [
+      {
+        "name": "public",
+        "tables": [
+          {
+            "kind": "table",
+            "name": "items"
+          },
+          {
+            "kind": "view",
+            "name": "item_names"
+          },
+          {
+            "kind": "materializedView",
+            "name": "item_totals"
+          }
+        ]
+      },
+      {
+        "name": "empty",
+        "tables": []
+      }
+    ]
+  }
+]

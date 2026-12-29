@@ -1,0 +1,12 @@
+<ox-sheet [heading]="heading()" (dismissed)="cancelled.emit()">
+  <p class="message">{{ message() }}</p>
+  @if (error(); as error) {
+    <p class="error" role="alert">{{ error }}</p>
+  }
+  <div sheetActions>
+    <button oxButton [disabled]="busy()" (click)="cancelled.emit()">Cancel</button>
+    <button oxButton [variant]="tone()" [disabled]="busy()" (click)="confirmed.emit()">
+      {{ confirmLabel() }}
+    </button>
+  </div>
+</ox-sheet>
