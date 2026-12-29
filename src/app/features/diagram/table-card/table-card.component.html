@@ -1,0 +1,36 @@
+<div class="header" data-card-header [style.height.px]="metrics.header">
+  @if (table().kind === 'table') {
+    <svg lucideTable2 class="kind" aria-hidden="true"></svg>
+  } @else {
+    <svg lucideEye class="kind view" aria-hidden="true"></svg>
+  }
+  <span class="name" [title]="table().comment ?? table().name">{{ table().name }}</span>
+</div>
+<ul class="columns">
+  @for (column of columns(); track column.name) {
+    <li
+      class="column"
+      [attr.data-column]="column.name"
+      [attr.data-mark]="columnMarks().get(column.name) ?? null"
+      [class.link-target]="linkTarget() === column.name"
+      [style.height.px]="metrics.row"
+    >
+      <span class="key" aria-hidden="true">
+        @if (column.isPrimaryKey) {
+          <svg lucideKeyRound class="primary"></svg>
+        } @else if (foreign().has(column.name)) {
+          <svg lucideLink class="foreign"></svg>
+        }
+      </span>
+      <span class="column-name" [class.required]="!column.nullable">{{ column.name }}</span>
+      <span class="type">{{ column.dataType }}</span>
+      @if (linkable() && columnMarks().get(column.name) !== 'dropped') {
+        <span
+          class="link-handle"
+          data-link-handle
+          title="Drag to a column of another table to add a foreign key"
+        ></span>
+      }
+    </li>
+  }
+</ul>

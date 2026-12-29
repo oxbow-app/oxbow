@@ -1,0 +1,76 @@
+<div #panel class="panel">
+  <div class="field">
+    <svg lucideSearch aria-hidden="true"></svg>
+    <input
+      #field
+      ngCombobox
+      #combobox="ngCombobox"
+      alwaysExpanded
+      aria-label="Open Anything"
+      placeholder="Tables, views, functions, queries and tabs"
+      autocomplete="off"
+      spellcheck="false"
+      [(value)]="query"
+      (keydown.escape)="escape()"
+    />
+  </div>
+  <ng-template ngComboboxPopup [combobox]="combobox">
+    <ul
+      ngComboboxWidget
+      ngListbox
+      #listbox="ngListbox"
+      class="list"
+      aria-label="Matches"
+      selectionMode="explicit"
+      [value]="[]"
+      [activeDescendant]="listbox.activeDescendant()"
+      (valueChange)="choose($event)"
+    >
+      @for (item of matches(); track item.id) {
+        <li ngOption class="option" [value]="item.id" [label]="item.name">
+          @switch (item.kind) {
+            @case ('table') {
+              @switch (item.tableKind) {
+                @case ('table') {
+                  <svg lucideTable2 class="kind table" aria-hidden="true"></svg>
+                }
+                @case ('view') {
+                  <svg lucideEye class="kind view" aria-hidden="true"></svg>
+                }
+                @default {
+                  <svg lucideLayers class="kind view" aria-hidden="true"></svg>
+                }
+              }
+            }
+            @case ('routine') {
+              <svg lucideSquareFunction class="kind schema" aria-hidden="true"></svg>
+            }
+            @case ('query') {
+              <svg lucideFileCode class="kind query" aria-hidden="true"></svg>
+            }
+            @case ('tab') {
+              @switch (item.tab.kind) {
+                @case ('table') {
+                  <svg lucideTable2 class="kind table" aria-hidden="true"></svg>
+                }
+                @case ('diagram') {
+                  <svg lucideWorkflow class="kind schema" aria-hidden="true"></svg>
+                }
+                @case ('agent') {
+                  <svg lucideBot class="kind" aria-hidden="true"></svg>
+                }
+                @default {
+                  <svg lucideFileCode class="kind query" aria-hidden="true"></svg>
+                }
+              }
+            }
+          }
+          <span class="name">{{ item.name }}</span>
+          <span class="detail">{{ item.detail }}</span>
+        </li>
+      } @empty {
+        <li class="empty">Nothing matches</li>
+      }
+    </ul>
+  </ng-template>
+</div>

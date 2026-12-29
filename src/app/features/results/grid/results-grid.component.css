@@ -1,0 +1,247 @@
+:host {
+  position: relative;
+  display: grid;
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: hidden;
+  background: var(--color-bg-content);
+}
+
+.grid {
+  position: relative;
+  /* No stable gutter: it kept a scrollbar-wide strip empty at the right even without vertical overflow. */
+  overflow: auto;
+  scroll-padding-block-start: var(--size-grid-row);
+  scroll-padding-inline-start: calc(var(--lead-width) + var(--pinned-width));
+}
+
+.grid.has-changes {
+  scroll-padding-block-end: calc(var(--size-toolbar) + var(--space-3));
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  /* Cell values at the grid's text size (one step below the UI text unless Settings changes it); headers set their own. */
+  font: var(--weight-regular) var(--text-grid) / 1 var(--font-mono);
+  color: var(--color-text);
+}
+
+thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  box-sizing: border-box;
+  block-size: var(--size-grid-row);
+  padding: 0 var(--space-2);
+  border-inline-end: var(--border-width) solid var(--color-border);
+  border-block-end: var(--border-width) solid var(--color-border);
+  background: var(--color-bg-content);
+  color: var(--color-text-strong);
+  font: var(--weight-semibold) var(--text-md) / 1 var(--font-ui);
+  text-align: start;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* A hidden column's header, or its row when transposed. */
+.hidden {
+  display: none;
+}
+
+/* Pinned headers stick on both axes, above the headers that scroll under them. */
+thead th.pinned {
+  z-index: 3;
+}
+
+thead th.last-pinned {
+  border-inline-end-color: var(--color-border-strong);
+}
+
+thead th.filler {
+  padding: 0;
+  border-inline-end: 0;
+}
+
+thead th.selected {
+  background: var(--color-bg-selected);
+}
+
+/* The column finder's matches, and the one it is on. */
+thead th.find-match {
+  background: var(--color-bg-find-match);
+}
+
+thead th.find-current {
+  box-shadow: inset 0 calc(-2 * var(--border-width)) 0 var(--color-accent);
+}
+
+/* Header variants repeat `thead th`: emulated encapsulation scopes every compound, so a bare class loses. */
+thead th.corner {
+  inset-inline-start: 0;
+  z-index: 3;
+  padding: 0 var(--space-1);
+  background: var(--color-bg-chrome);
+  text-align: start;
+}
+
+.transpose {
+  vertical-align: middle;
+}
+
+.transpose svg {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+/* Transposed grid: the top row numbers the records, like the normal grid's row-number column. */
+thead th.record {
+  background: var(--color-bg-chrome);
+  color: var(--color-text-faint);
+  font: var(--weight-regular) var(--text-sm) / 1 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+thead th.record.selected {
+  background: var(--color-bg-selected);
+  color: var(--color-text-strong);
+}
+
+thead th.record.inserted {
+  color: var(--color-inserted-border);
+}
+
+thead th.record.deleted {
+  text-decoration: line-through;
+  text-decoration-color: var(--color-deleted-border);
+}
+
+thead th.add-record {
+  padding: 0;
+  background: var(--color-bg-content);
+  text-align: center;
+}
+
+/* A sortable header keeps its label and the sort button on one line, the button at the trailing edge. */
+thead th.column.sortable {
+  padding-inline-end: var(--space-1);
+}
+
+thead th.column.sortable > app-column-label {
+  display: inline-flex;
+  max-inline-size: calc(100% - var(--size-control));
+  vertical-align: middle;
+}
+
+.sort {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space-1) / 2);
+  margin-block: auto;
+  block-size: var(--size-icon);
+  padding: 0 calc(var(--space-1) / 2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text-faint);
+  font: var(--weight-semibold) var(--text-xs) / 1 var(--font-ui);
+  opacity: 0;
+}
+
+thead th.column:hover .sort,
+.sort:focus-visible,
+.sort.sorted {
+  opacity: 1;
+}
+
+.sort:hover:not(:disabled) {
+  background: var(--color-bg-hover);
+  color: var(--color-text);
+}
+
+.sort.sorted {
+  color: var(--color-accent-text);
+}
+
+.sort:disabled {
+  color: var(--color-text-faint);
+}
+
+.sort:focus-visible {
+  outline: var(--size-focus-ring) solid var(--color-focus-ring);
+}
+
+.resize {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: var(--space-2);
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.resize:hover,
+.resize:active {
+  box-shadow: inset calc(-2 * var(--border-width)) 0 0 var(--color-accent);
+}
+
+tfoot th,
+tfoot td {
+  box-sizing: border-box;
+  block-size: var(--size-grid-row);
+  padding: 0;
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+
+.add-row-cell {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--color-bg-chrome);
+  border-inline-end: var(--border-width) solid var(--color-border);
+  text-align: end;
+}
+
+.add-row {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--size-control);
+  block-size: calc(var(--size-grid-row) - 2 * var(--space-1));
+  margin-inline-end: var(--space-1);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-icon);
+  cursor: default;
+}
+
+.add-row:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text);
+}
+
+.empty {
+  margin: 0;
+  padding: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  text-align: center;
+}
+
+.pending {
+  position: absolute;
+  inset-block-end: var(--space-3);
+  inset-inline: 0;
+  z-index: 5;
+  inline-size: fit-content;
+  margin-inline: auto;
+}
+
+.add-record .add-row {
+  margin: 0;
+}

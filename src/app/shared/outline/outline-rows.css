@@ -1,0 +1,139 @@
+/*
+ * Rows of a sidebar outline (an Angular Aria tree): the schema sections and the saved queries share them.
+ * Include it in a component's `styleUrls`; the markup is `ul.outline > li.item > .row`, with `--depth` on
+ * the row for the indent.
+ */
+:host {
+  display: block;
+  color: var(--color-text);
+  font-size: var(--text-md);
+}
+
+ul,
+li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item:focus-visible {
+  outline: none;
+}
+
+.item:focus-visible > .row {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  block-size: var(--size-row);
+  padding-inline: calc(var(--space-1) + var(--depth, 0) * var(--space-4)) var(--space-2);
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+
+.row:hover {
+  background: var(--color-bg-hover);
+}
+
+.icon {
+  flex: none;
+  inline-size: var(--size-icon);
+  block-size: var(--size-icon);
+  color: var(--kind, var(--color-icon));
+}
+
+.kind-table {
+  --kind: var(--color-kind-table);
+}
+
+.kind-view {
+  --kind: var(--color-kind-view);
+}
+
+.kind-query {
+  --kind: var(--color-kind-query);
+}
+
+.kind-schema {
+  --kind: var(--color-kind-schema);
+}
+
+.chevron {
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  color: var(--color-icon);
+  transition: rotate var(--duration-fast) var(--ease-out);
+}
+
+.collapsed > .chevron {
+  rotate: -90deg;
+}
+
+.label {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.label.strong {
+  color: var(--color-text-strong);
+  font-weight: var(--weight-semibold);
+}
+
+.count {
+  flex: none;
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-regular);
+}
+
+.count.push {
+  margin-inline-start: auto;
+}
+
+.label mark {
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-soft);
+  color: inherit;
+}
+
+.hint {
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+}
+
+/* Selection follows focus: accent while the list has focus, gray otherwise and when the window is inactive. */
+.item[aria-selected='true'] > .row {
+  background: var(--color-selection-unfocused);
+}
+
+.outline:focus-within .item[aria-selected='true'] > .row {
+  background: var(--color-selection-focused);
+  color: var(--color-on-accent);
+}
+
+.outline:focus-within .item[aria-selected='true'] > .row :is(.icon, .chevron, .count, .label) {
+  color: inherit;
+}
+
+.outline:focus-within .item[aria-selected='true'] > .row mark {
+  background: color-mix(in srgb, currentColor 28%, transparent);
+}
+
+:host-context([data-window-inactive]) .outline:focus-within .item[aria-selected='true'] > .row {
+  background: var(--color-selection-unfocused);
+  color: var(--color-text);
+}
+
+:host-context([data-window-inactive]) .outline:focus-within .item[aria-selected='true'] > .row .icon {
+  color: var(--kind, var(--color-icon));
+}

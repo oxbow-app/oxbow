@@ -1,0 +1,18 @@
+[
+  {
+    "connectionId": "c1",
+    "createdAtMs": 1794321125000,
+    "database": "shop",
+    "path": "/Users/me/Documents/Oxbow Backups/Shop/2026-11-10 14.32.05.sql.gz",
+    "schema": null,
+    "sizeBytes": 1048576
+  },
+  {
+    "connectionId": "c1",
+    "createdAtMs": 1794321125000,
+    "database": "shop",
+    "path": "/Users/me/Documents/Oxbow Backups/Shop/2026-11-10 14.32.05.sql.gz",
+    "schema": "public",
+    "sizeBytes": 1048576
+  }
+]

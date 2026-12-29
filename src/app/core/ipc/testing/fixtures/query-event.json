@@ -1,0 +1,47 @@
+[
+  {
+    "columns": [
+      {
+        "isPrimaryKey": false,
+        "name": "id",
+        "nullable": null,
+        "typeName": "int8"
+      },
+      {
+        "isPrimaryKey": false,
+        "name": "name",
+        "nullable": null,
+        "typeName": "text"
+      }
+    ],
+    "kind": "columns"
+  },
+  {
+    "kind": "rows",
+    "rows": [
+      [
+        {
+          "type": "int",
+          "value": 1
+        },
+        {
+          "type": "text",
+          "value": "first"
+        }
+      ],
+      [
+        {
+          "type": "int",
+          "value": 2
+        },
+        {
+          "type": "null"
+        }
+      ]
+    ]
+  },
+  {
+    "bufferedRows": 1500,
+    "kind": "progress"
+  }
+]

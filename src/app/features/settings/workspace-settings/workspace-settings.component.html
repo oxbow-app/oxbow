@@ -1,0 +1,56 @@
+<section class="block" aria-labelledby="behavior-title">
+  <h3 class="block-title" id="behavior-title">Behavior</h3>
+  <div class="group">
+    <div class="row">
+      <div class="text">
+        <label class="label" for="rows-per-page">Rows per Page</label>
+        <p class="hint">
+          How many rows a new result or table shows at first. The page size below each grid still
+          changes it for that one.
+        </p>
+      </div>
+      <select
+        id="rows-per-page"
+        oxPopupButton
+        aria-label="Rows per Page"
+        (change)="setPageSize($event)"
+      >
+        @for (size of pageSizes; track size) {
+          <option [value]="size" [selected]="size === pageSize()">{{ size }}</option>
+        }
+      </select>
+    </div>
+    <div class="row">
+      <div class="text">
+        <span class="label">Startup</span>
+        <p class="hint">
+          Oxbow opens the connection you had open when you quit, with its tabs. After you
+          disconnect, it starts on the list of connections.
+        </p>
+      </div>
+      <input
+        type="checkbox"
+        oxSwitch
+        aria-label="Reopen the Last Connection"
+        [checked]="reopen()"
+        (change)="setReopen($event)"
+      />
+    </div>
+    <div class="row">
+      <div class="text">
+        <span class="label">Manual Commit</span>
+        <p class="hint">
+          Start the transaction with any statement, reads included, as most SQL clients do. Off,
+          only a statement that can change something starts it, so a read alone holds no locks.
+        </p>
+      </div>
+      <input
+        type="checkbox"
+        oxSwitch
+        aria-label="Start Transactions on Reads"
+        [checked]="beginOnReads()"
+        (change)="setBeginOnReads($event)"
+      />
+    </div>
+  </div>
+</section>

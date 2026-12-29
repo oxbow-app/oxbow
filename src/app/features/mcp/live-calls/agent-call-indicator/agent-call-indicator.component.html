@@ -1,0 +1,12 @@
+@if (latest(); as call) {
+  <span class="call" role="status" [attr.title]="call.text">
+    <svg lucideBot class="icon" aria-hidden="true"></svg>
+    <span class="text">{{ call.text }}…</span>
+    @if (call.more > 0) {
+      <span class="more">+{{ call.more }}</span>
+    }
+    @if (call.cancellable) {
+      <button type="button" class="link" (click)="cancel(call.key)">Cancel</button>
+    }
+  </span>
+}

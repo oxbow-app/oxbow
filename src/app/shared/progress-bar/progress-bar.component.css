@@ -1,0 +1,18 @@
+:host {
+  display: block;
+  appearance: none;
+  inline-size: 100%;
+  block-size: var(--size-progress-bar);
+  border: 0;
+  border-radius: var(--size-progress-bar);
+  background: var(--color-bg-hover);
+  overflow: hidden;
+}
+
+:host::-webkit-progress-bar {
+  background: var(--color-bg-hover);
+}
+
+:host::-webkit-progress-value {
+  background: var(--color-accent);
+}

@@ -1,0 +1,172 @@
+@let options = spec().options;
+<button
+  oxIconButton
+  class="trigger"
+  label="Export…"
+  aria-haspopup="dialog"
+  [attr.popovertarget]="id"
+  [style.anchor-name]="anchor"
+>
+  <svg lucideDownload aria-hidden="true"></svg>
+</button>
+<div
+  class="panel ox-anchored ox-above-end"
+  popover
+  role="dialog"
+  [id]="id"
+  [attr.aria-labelledby]="id + '-title'"
+  [style.position-anchor]="anchor"
+>
+  <form class="form" novalidate (submit)="save($event)">
+    <h2 class="title" [id]="id + '-title'">Export</h2>
+
+    <label class="label" [for]="id + '-format'">Format</label>
+    <select
+      oxPopupButton
+      [id]="id + '-format'"
+      [value]="format()"
+      [disabled]="busy()"
+      (change)="chooseFormat($event)"
+    >
+      @for (item of formats; track item.format) {
+        <option [value]="item.format" [selected]="item.format === format()">
+          {{ item.label }}
+        </option>
+      }
+    </select>
+
+    <label class="label" [for]="id + '-rows'">Rows</label>
+    <select
+      oxPopupButton
+      [id]="id + '-rows'"
+      [value]="effectiveScope()"
+      [disabled]="busy()"
+      (change)="chooseScope($event)"
+    >
+      @for (option of scopes(); track option.value) {
+        <option
+          [value]="option.value"
+          [disabled]="!option.available"
+          [selected]="option.value === effectiveScope()"
+        >
+          {{ option.label }}
+        </option>
+      }
+    </select>
+
+    @if (options.delimiter) {
+      <span class="label" aria-hidden="true">Delimiter</span>
+      <ox-segmented-control
+        label="Delimiter"
+        [segments]="delimiters"
+        [disabled]="busy()"
+        [value]="delimiter()"
+        (valueChange)="preferences.setDelimiter($event)"
+      />
+    }
+    @if (options.table) {
+      <label class="label" [for]="id + '-table'">Table</label>
+      <input
+        oxTextField
+        mono
+        [id]="id + '-table'"
+        [value]="tableName()"
+        [disabled]="busy()"
+        (input)="editTableName($event)"
+      />
+    }
+    @if (options.header || options.nullText || options.decimals || options.byteOrderMark) {
+      <span class="label" aria-hidden="true">Options</span>
+      <div class="checks">
+        @if (options.header) {
+          <label class="check">
+            <input
+              type="checkbox"
+              [checked]="includeHeader()"
+              [disabled]="busy()"
+              #headerBox
+              (change)="preferences.setIncludeHeader(headerBox.checked)"
+            />
+            Header row
+          </label>
+        }
+        @if (options.nullText) {
+          <label class="check">
+            <input
+              type="checkbox"
+              [checked]="nullAsText()"
+              [disabled]="busy()"
+              #nullBox
+              (change)="preferences.setNullAsText(nullBox.checked)"
+            />
+            Write NULL as “NULL”
+          </label>
+        }
+        @if (options.decimals) {
+          <label class="check">
+            <input
+              type="checkbox"
+              [checked]="decimalsAsNumbers()"
+              [disabled]="busy()"
+              #decimalsBox
+              (change)="preferences.setDecimalsAsNumbers(decimalsBox.checked)"
+            />
+            Decimals as numbers
+          </label>
+        }
+        @if (options.byteOrderMark) {
+          <label class="check" title="Excel needs it to read accents; copied text never has it">
+            <input
+              type="checkbox"
+              [checked]="byteOrderMark()"
+              [disabled]="busy()"
+              #bomBox
+              (change)="preferences.setByteOrderMark(bomBox.checked)"
+            />
+            Byte order mark for Excel
+          </label>
+        }
+      </div>
+    }
+
+    @if (hint(); as hint) {
+      <p class="hint">{{ hint }}</p>
+    }
+
+    <div class="status" aria-live="polite">
+      @switch (status().kind) {
+        @case ('cancelled') {
+          <span class="muted">The export was cancelled. No file was written.</span>
+        }
+      }
+      @let current = status();
+      @if (current.kind === 'failed') {
+        <ox-error-message [error]="current.error" />
+      }
+    </div>
+
+    <div class="actions">
+      @let saving = status();
+      @if (saving.kind === 'saving' && saving.cancellable) {
+        <button oxButton (click)="cancel()">Cancel</button>
+      } @else {
+        <!-- "Copied" replaces the label in place, at a fixed width, so the panel never moves. -->
+        <button oxButton class="copy" [disabled]="!canCopy()" (click)="copy()">
+          {{ status().kind === 'copied' ? 'Copied' : 'Copy' }}
+        </button>
+      }
+      <!-- Like Copy, the button reports saving in place; the rows written are its tooltip and live label. -->
+      <button
+        oxButton
+        variant="primary"
+        type="submit"
+        class="save"
+        [disabled]="!canSave()"
+        [attr.title]="progress() ?? savedLabel()"
+      >
+        {{ saveLabel() }}
+      </button>
+      <span class="visually-hidden" aria-live="polite">{{ progress() ?? savedLabel() }}</span>
+    </div>
+  </form>
+</div>

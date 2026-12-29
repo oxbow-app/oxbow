@@ -1,0 +1,27 @@
+[
+  {
+    "processes": [
+      {
+        "application": "psql",
+        "client": "10.0.0.4:51234",
+        "database": "shop",
+        "id": 4182,
+        "query": "SELECT pg_sleep(30)",
+        "seconds": 12,
+        "state": "active",
+        "user": "app"
+      },
+      {
+        "application": null,
+        "client": null,
+        "database": null,
+        "id": 9,
+        "query": null,
+        "seconds": null,
+        "state": null,
+        "user": null
+      }
+    ],
+    "seesAll": false
+  }
+]

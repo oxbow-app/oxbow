@@ -1,0 +1,53 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0 var(--space-1);
+}
+
+.page {
+  box-sizing: border-box;
+  inline-size: 7ch;
+  block-size: calc(var(--size-control) - var(--space-1));
+  padding: 0 var(--space-1);
+  border: var(--border-hairline) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-input);
+  color: var(--color-text);
+  font: inherit;
+  text-align: center;
+  appearance: textfield;
+}
+
+/* The stepper arrows do not fit a status bar field; the arrow keys still step. */
+.page::-webkit-inner-spin-button,
+.page::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.page:focus-visible {
+  border-color: var(--color-accent);
+  outline: none;
+  box-shadow: 0 0 0 var(--size-focus-ring) var(--color-focus-ring);
+}
+
+.page[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+
+.page:disabled {
+  color: var(--color-text-faint);
+  opacity: var(--opacity-disabled);
+}
+
+.error {
+  color: var(--color-danger);
+}

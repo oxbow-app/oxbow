@@ -1,0 +1,36 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  justify-self: start;
+  block-size: var(--size-control);
+  padding: 0 var(--space-2) 0 var(--space-1);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+:host(:hover) {
+  background: var(--color-bg-hover);
+  color: var(--color-text);
+}
+
+:host(:disabled) {
+  opacity: var(--opacity-disabled);
+  pointer-events: none;
+}
+
+.chevron {
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  color: var(--color-icon);
+  transition: rotate var(--duration-fast) var(--ease-out);
+}
+
+:host([aria-expanded='true']) .chevron {
+  rotate: 90deg;
+}

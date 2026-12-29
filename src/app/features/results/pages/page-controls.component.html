@@ -1,0 +1,91 @@
+@let current = run();
+@let hint = lockHint();
+<button
+  type="button"
+  class="icon-button edge"
+  aria-label="First Page"
+  [attr.title]="hint ?? 'First Page'"
+  [disabled]="!canGoBack()"
+  (click)="first()"
+>
+  <svg lucideChevronFirst [size]="14" [strokeWidth]="1.75"></svg>
+</button>
+<button
+  type="button"
+  class="icon-button"
+  aria-label="Previous Page"
+  [attr.title]="hint ?? 'Previous Page'"
+  [disabled]="!canGoBack()"
+  (click)="previous()"
+>
+  <svg lucideChevronLeft [size]="14" [strokeWidth]="1.75"></svg>
+</button>
+@if (numbered()) {
+  <app-page-number-field
+    [class.loading]="current.loadingPage()"
+    [pageIndex]="current.pageIndex()"
+    [pageCount]="pageCount()"
+    [disabled]="!ready()"
+    [hint]="hint"
+    (go)="goTo($event)"
+  />
+} @else {
+  <span class="range" [class.loading]="current.loadingPage()" aria-live="polite">{{
+    rangeLabel()
+  }}</span>
+}
+<button
+  type="button"
+  class="icon-button"
+  aria-label="Next Page"
+  [attr.title]="hint ?? 'Next Page'"
+  [disabled]="!canGoForward()"
+  (click)="next()"
+>
+  <svg lucideChevronRight [size]="14" [strokeWidth]="1.75"></svg>
+</button>
+<button
+  type="button"
+  class="icon-button edge"
+  aria-label="Last Page"
+  [attr.title]="hint ?? 'Last Page'"
+  [disabled]="!canGoLast()"
+  (click)="last()"
+>
+  <svg lucideChevronLast [size]="14" [strokeWidth]="1.75"></svg>
+</button>
+<span class="size">
+  <select
+    oxPopupButton
+    flat
+    aria-label="Rows per page"
+    [attr.title]="hint ?? 'Rows per page'"
+    [disabled]="!ready()"
+    [value]="current.pageSize()"
+    (change)="changeSize($event)"
+  >
+    @for (size of sizes; track size) {
+      <option [value]="size" [selected]="size === current.pageSize()">{{ size }} rows</option>
+    }
+  </select>
+  <svg
+    lucideChevronsUpDown
+    class="chevrons"
+    [size]="14"
+    [strokeWidth]="1.75"
+    aria-hidden="true"
+  ></svg>
+</span>
+@if (current.loadingPage()) {
+  <svg
+    lucideLoaderCircle
+    class="spinner"
+    [size]="14"
+    [strokeWidth]="1.75"
+    title="Loading page"
+  ></svg>
+}
+@if (current.pageError() !== undefined) {
+  <span class="error" role="status">Couldn’t load the page. Try again.</span>
+}
+<app-fetch-more [run]="current" />

@@ -1,0 +1,28 @@
+:host {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--size-control);
+  block-size: var(--size-control);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-icon);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+:host(:hover),
+:host([aria-expanded='true']) {
+  background: var(--color-bg-hover);
+}
+
+:host([aria-pressed='true']) {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+}
+
+:host(:disabled) {
+  opacity: var(--opacity-disabled);
+  pointer-events: none;
+}

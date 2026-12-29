@@ -1,0 +1,39 @@
+<button
+  oxIconButton
+  ngMenuTrigger
+  class="section-action"
+  [menu]="surface"
+  [label]="label()"
+  style="anchor-name: --query-sort-menu"
+>
+  <svg lucideArrowDownUp aria-hidden="true"></svg>
+</button>
+
+<div
+  ngMenu
+  #surface="ngMenu"
+  class="surface ox-anchored ox-below-end"
+  aria-label="Sort queries by"
+  style="position-anchor: --query-sort-menu"
+  [hidden]="!surface.visible()"
+  (itemSelected)="select($event)"
+>
+  <ng-template ngMenuContent>
+    @for (option of options; track option.sort) {
+      <div
+        ngMenuItem
+        class="item"
+        role="menuitemradio"
+        [value]="option.sort"
+        [attr.aria-checked]="option.sort === saved.sort()"
+      >
+        <span class="check">
+          @if (option.sort === saved.sort()) {
+            <svg lucideCheck aria-hidden="true"></svg>
+          }
+        </span>
+        {{ option.label }}
+      </div>
+    }
+  </ng-template>
+</div>

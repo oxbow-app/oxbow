@@ -1,0 +1,37 @@
+@if (session(); as session) {
+  <ox-editor-toolbar
+    [running]="session.running()"
+    [canStop]="session.canStop()"
+    [empty]="session.empty()"
+    [offline]="!sessionState.connected()"
+    (format)="session.format()"
+    (run)="session.runCurrent()"
+    (runAll)="session.runAll()"
+    (explain)="session.explainCurrent()"
+    (stop)="session.stop()"
+  >
+    <svg lucideDatabase class="database" aria-hidden="true"></svg>
+    <span class="target" [title]="targetTitle()">{{ target() }}</span>
+    <app-manual-commit-button toolbarTools />
+    <button
+      oxIconButton
+      toolbarTools
+      [label]="copied() ? 'Copied for Agent' : 'Copy for Agent'"
+      title="Copies the SQL and its error, to paste into an agent’s chat"
+      [disabled]="session.empty()"
+      (click)="copyForAgent()"
+    >
+      @if (copied()) {
+        <svg lucideCheck aria-hidden="true"></svg>
+      } @else {
+        <svg lucideClipboardCopy aria-hidden="true"></svg>
+      }
+    </button>
+    <app-history-popover
+      toolbarTools
+      [connectionId]="connectionId()"
+      (insert)="session.insertText($event)"
+      (run)="session.insertAndRun($event)"
+    />
+  </ox-editor-toolbar>
+}

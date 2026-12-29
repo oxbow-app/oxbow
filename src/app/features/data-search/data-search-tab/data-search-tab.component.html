@@ -1,0 +1,91 @@
+<form class="query" novalidate aria-label="Search data" (submit)="search($event)">
+  <div class="line">
+    <label class="hidden-label" for="data-search-value">Value</label>
+    <input
+      id="data-search-value"
+      class="value"
+      oxTextField
+      placeholder="Value to find"
+      [formField]="form.value"
+    />
+    <ox-segmented-control label="Match" [segments]="matchModes" [formField]="form.mode" />
+    @if (running()) {
+      <button oxButton type="button" [disabled]="stopping()" (click)="stop()">Stop</button>
+    } @else {
+      <button oxButton variant="primary" type="submit">Search</button>
+    }
+  </div>
+  <ox-field-error class="field-error" [field]="form.value" />
+
+  <div class="line options">
+    @if (schemas().length > 1) {
+      <label class="label" for="data-search-schema">Schema</label>
+      <select id="data-search-schema" oxPopupButton [formField]="form.schema">
+        <option value="">All Schemas</option>
+        @for (name of schemas(); track name) {
+          <option [value]="name">{{ name }}</option>
+        }
+      </select>
+    }
+    <label class="label" for="data-search-tables">Tables</label>
+    <input
+      id="data-search-tables"
+      class="tables"
+      oxTextField
+      placeholder="All tables"
+      [formField]="form.tables"
+    />
+    <span class="scope">{{ scopeText() }}</span>
+
+    <label class="label" for="data-search-timeout">Per Table</label>
+    <select id="data-search-timeout" oxPopupButton [formField]="form.tableTimeout">
+      @for (seconds of tableTimeouts; track seconds) {
+        <option [value]="seconds">{{ seconds }} Seconds</option>
+      }
+    </select>
+  </div>
+  <ox-field-error class="field-error" [field]="form.tables" />
+
+  <div class="line options">
+    <label class="toggle">
+      <input type="checkbox" oxSwitch [formField]="form.numbers" />
+      Number Columns
+    </label>
+    @if (uuidType()) {
+      <label class="toggle">
+        <input type="checkbox" oxSwitch [formField]="form.uuids" />
+        UUID Columns
+      </label>
+    }
+  </div>
+  <p class="hint">
+    Text columns are always searched, and Contains ignores case.
+    @if (!uuidType()) {
+      This engine keeps UUIDs in text columns, so they are searched too.
+    }
+  </p>
+</form>
+
+@if (running()) {
+  <progress
+    class="bar"
+    oxProgressBar
+    max="1"
+    aria-label="Search progress"
+    [attr.value]="progressValue()"
+  ></progress>
+}
+@if (statusText(); as text) {
+  <p class="status" role="status">{{ text }}</p>
+}
+@if (runError(); as error) {
+  <ox-error-message class="run-error" [error]="error" />
+}
+
+<app-search-results
+  class="results"
+  [matches]="matches()"
+  [skips]="skips()"
+  [showSchema]="schemas().length > 1"
+  (opened)="foundRows.open($event)"
+/>

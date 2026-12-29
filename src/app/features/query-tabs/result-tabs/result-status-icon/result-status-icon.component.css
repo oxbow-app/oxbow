@@ -1,0 +1,47 @@
+:host {
+  display: contents;
+}
+
+.slot {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+.icon {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+.danger {
+  color: var(--color-danger);
+}
+
+.success {
+  color: var(--color-success);
+}
+
+/* Stopped by the user: not an error, so muted rather than red. */
+.cancelled {
+  color: var(--color-text-faint);
+}
+
+.spinner {
+  color: var(--color-icon);
+  animation: spin calc(8 * var(--duration-fast)) linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

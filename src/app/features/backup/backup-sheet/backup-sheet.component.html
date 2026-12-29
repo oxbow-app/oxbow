@@ -1,0 +1,97 @@
+<ox-sheet heading="Back Up" (dismissed)="dismiss()">
+  @if (summary(); as summary) {
+    <p class="done" role="status">{{ doneText() }}</p>
+    @if (summary.notExported.length > 0) {
+      <p class="note">Not in the backup, also listed at the end of the file:</p>
+      <ul class="left-out">
+        @for (item of summary.notExported; track item.kind + item.name) {
+          <li>
+            <span class="name">{{ item.name }}</span>
+            <span class="reason">{{ item.kind }}: {{ item.reason }}</span>
+          </li>
+        }
+      </ul>
+    }
+    <div sheetActions>
+      <button oxButton class="leading" (click)="reveal(summary.path)">Show in Folder</button>
+      <button oxButton variant="primary" (click)="dismiss()">Done</button>
+    </div>
+  } @else {
+    <div class="form">
+      @if (databases().length > 1) {
+        <label class="label" for="backup-database">Database</label>
+        <select
+          id="backup-database"
+          oxPopupButton
+          [disabled]="running()"
+          (change)="setDatabase($event)"
+        >
+          @for (entry of databases(); track entry.name) {
+            <option [value]="entry.name" [selected]="entry.name === database()">
+              {{ entry.name }}
+            </option>
+          }
+        </select>
+      } @else {
+        <span class="label">Database</span>
+        <span class="value">{{ database() ?? '' }}</span>
+      }
+
+      @if (traits().schemasInDatabase) {
+        <label class="label" for="backup-schema">Schema</label>
+        <select
+          id="backup-schema"
+          oxPopupButton
+          [disabled]="running()"
+          (change)="setSchema($event)"
+        >
+          <option value="" [selected]="schema() === null">All Schemas</option>
+          @for (name of schemas(); track name) {
+            <option [value]="name" [selected]="name === schema()">{{ name }}</option>
+          }
+        </select>
+      }
+
+      <span class="label">Folder</span>
+      <span class="folder">
+        <span class="path" [title]="folder() ?? ''">{{ folderLabel() }}</span>
+        <button oxButton [disabled]="running()" (click)="chooseFolder()">Choose…</button>
+      </span>
+
+      <span class="label"></span>
+      <p class="hint">
+        A compressed SQL file named by date and time, which {{ restoreClient() }} can restore too.
+        Nothing leaves this computer.
+      </p>
+    </div>
+
+    @if (folderError(); as error) {
+      <ox-error-message [error]="error" />
+    }
+    @if (runError(); as error) {
+      <ox-error-message [error]="error" />
+    }
+    @if (running()) {
+      <progress
+        class="bar"
+        oxProgressBar
+        max="1"
+        aria-label="Backup progress"
+        [attr.value]="progressValue()"
+      ></progress>
+    }
+
+    <div sheetActions>
+      @if (running()) {
+        <span class="progress" role="status">{{ progressText() }}</span>
+        <button oxButton [disabled]="stopping()" (click)="stop()">Stop</button>
+      } @else {
+        <button oxButton (click)="dismiss()">Cancel</button>
+      }
+      <!-- Enabled while the folder loads, so the sheet opens with focus on it rather than on Choose…. -->
+      <button oxButton variant="primary" autofocus [disabled]="running()" (click)="backUp()">
+        Back Up
+      </button>
+    </div>
+  }
+</ox-sheet>

@@ -1,0 +1,75 @@
+<!-- Across the window, with the traffic lights in it: it moves the window, and on Windows and Linux holds the close
+     button. The sidebar and the page sit below it. -->
+<div class="titlebar" data-tauri-drag-region>
+  @if (windowControls) {
+    <ox-window-controls class="window-controls" [closeOnly]="true" />
+  }
+</div>
+
+<nav class="sidebar" aria-label="Settings" data-tauri-drag-region>
+  <button
+    type="button"
+    class="side-item"
+    [attr.aria-current]="page() === 'general' ? 'page' : null"
+    (click)="page.set('general')"
+  >
+    <svg lucideSettings aria-hidden="true"></svg>
+    <span class="item-name">General</span>
+  </button>
+
+  <p class="sidebar-label">Agents</p>
+  <button
+    type="button"
+    class="side-item"
+    [attr.aria-current]="page() === 'apps' ? 'page' : null"
+    (click)="page.set('apps')"
+  >
+    <svg lucidePlug aria-hidden="true"></svg>
+    <span class="item-name">Apps</span>
+    @if (appsAdded(); as added) {
+      <span class="item-meta">{{ added }}</span>
+    }
+  </button>
+  <button
+    type="button"
+    class="side-item"
+    [attr.aria-current]="page() === 'activity' ? 'page' : null"
+    (click)="page.set('activity')"
+  >
+    <svg lucideList aria-hidden="true"></svg>
+    <span class="item-name">Activity</span>
+  </button>
+
+  <p class="sidebar-label" id="settings-connections">Connections</p>
+  @if (sidebarConnections().length > 0) {
+    <div class="connections" role="group" aria-labelledby="settings-connections">
+      @for (connection of sidebarConnections(); track connection.id) {
+        <button
+          type="button"
+          class="side-item"
+          [attr.aria-current]="page() === connectionPage(connection.id) ? 'page' : null"
+          (click)="page.set(connectionPage(connection.id))"
+        >
+          <svg lucideDatabase aria-hidden="true"></svg>
+          <span class="item-name">{{ connection.name }}</span>
+          <span class="item-meta">{{ connection.level }}</span>
+        </button>
+      }
+    </div>
+  } @else if (status()) {
+    <p class="sidebar-empty">
+      <span class="empty-title">No saved connections</span>
+      Save one first, then choose here what agents may see of it.
+    </p>
+  }
+</nav>
+
+<!-- The scroll bar's track is always there, so a page that grows past the window (Activity) does not shift the
+       content sideways when the bar appears: WebKit ignores `scrollbar-gutter`. -->
+<div #pageArea class="page" [class.flush]="page() === 'activity'">
+  @if (agentsPage(); as agentsPage) {
+    <app-mcp-settings [page]="agentsPage" (navigate)="page.set($event)" />
+  } @else {
+    <app-general-settings />
+  }
+</div>

@@ -1,0 +1,21 @@
+<ox-sheet heading="Export Diagram" (dismissed)="closed.emit()">
+  <div class="form">
+    <span class="label">Format</span>
+    <ox-segmented-control label="Format" [segments]="formats" [(value)]="format" />
+
+    <span class="label">Area</span>
+    <ox-segmented-control label="Area" [segments]="areas" [(value)]="area" />
+
+    <span class="label"></span>
+    <p class="hint">{{ hint() }}</p>
+  </div>
+
+  @if (error(); as error) {
+    <ox-error-message [error]="error" />
+  }
+
+  <div sheetActions>
+    <button oxButton (click)="closed.emit()">Cancel</button>
+    <button oxButton variant="primary" [disabled]="saving()" (click)="export()">Export…</button>
+  </div>
+</ox-sheet>

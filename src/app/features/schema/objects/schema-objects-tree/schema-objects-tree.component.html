@@ -1,0 +1,132 @@
+@if (noMatches(); as hint) {
+  <p class="hint">{{ hint }}</p>
+} @else {
+  <ul
+    ngTree
+    #tree="ngTree"
+    class="outline"
+    aria-label="Functions, procedures, sequences, types and events"
+    selectionMode="explicit"
+    [value]="selectedIds()"
+    (valueChange)="onSelectionChange($event)"
+    (keydown.enter)="onEnter($event)"
+    (keydown)="onKeydown($event)"
+  >
+    <ng-template
+      [ngTemplateOutlet]="branch"
+      [ngTemplateOutletContext]="{ nodes: rows(), parent: tree }"
+    />
+  </ul>
+}
+
+<ng-template #branch let-nodes="nodes" let-parent="parent">
+  @for (node of nodes; track node.id) {
+    <li
+      ngTreeItem
+      #item="ngTreeItem"
+      class="item"
+      [parent]="parent"
+      [value]="node.id"
+      [label]="node.label"
+      [selectable]="node.type === 'object'"
+      [expanded]="node.expanded"
+      (expandedChange)="onExpandedChange(node, $event)"
+      [attr.data-node-id]="node.id"
+    >
+      <div
+        class="row"
+        [class.status-row]="node.type === 'status'"
+        [class.collapsed]="node.expandable && !node.expanded"
+        [style.--depth]="node.depth"
+        (click)="onRowClick(node)"
+        (dblclick)="onRowDoubleClick(node)"
+        (contextmenu)="onContextMenu($event, node)"
+      >
+        @if (node.expandable) {
+          <svg lucideChevronDown class="chevron" [strokeWidth]="2"></svg>
+        } @else {
+          <span class="chevron"></span>
+        }
+
+        @if (node.type === 'schema') {
+          <svg lucideWorkflow class="icon kind-schema" [strokeWidth]="1.75"></svg>
+        } @else if (node.type === 'group' || node.type === 'object') {
+          @switch (node.group) {
+            @case ('functions') {
+              <svg lucideSquareFunction class="icon kind-routine" [strokeWidth]="1.75"></svg>
+            }
+            @case ('procedures') {
+              <svg lucideCog class="icon kind-routine" [strokeWidth]="1.75"></svg>
+            }
+            @case ('sequences') {
+              <svg lucideHash class="icon kind-sequence" [strokeWidth]="1.75"></svg>
+            }
+            @case ('types') {
+              <svg lucideTags class="icon kind-type" [strokeWidth]="1.75"></svg>
+            }
+            @case ('events') {
+              <svg lucideCalendarClock class="icon kind-event" [strokeWidth]="1.75"></svg>
+            }
+          }
+        }
+
+        @if (node.type === 'status') {
+          <span class="label status-label">
+            {{ node.label }}
+            @if (node.status === 'error') {
+              <span class="retry">Retry</span>
+            }
+          </span>
+        } @else {
+          <span class="label" [class.strong]="node.type === 'schema' || node.type === 'group'">
+            @for (segment of node.segments; track $index) {
+              @if (segment.match) {
+                <mark>{{ segment.text }}</mark>
+              } @else {
+                <span>{{ segment.text }}</span>
+              }
+            }
+          </span>
+        }
+
+        @switch (node.type) {
+          @case ('schema') {
+            @if (node.count !== undefined) {
+              <span class="count">{{ node.count }}</span>
+            }
+          }
+          @case ('group') {
+            <span class="count">{{ node.count }}</span>
+          }
+          @case ('object') {
+            <span class="count detail" [title]="node.detail">{{ node.detail }}</span>
+          }
+        }
+      </div>
+
+      @if (node.expandable) {
+        <ul role="group">
+          <ng-template ngTreeItemGroup [ownedBy]="item" #group="ngTreeItemGroup">
+            <ng-template
+              [ngTemplateOutlet]="branch"
+              [ngTemplateOutletContext]="{ nodes: node.children, parent: group }"
+            />
+          </ng-template>
+        </ul>
+      }
+    </li>
+  }
+</ng-template>
+
+@if (viewing(); as object) {
+  @if (sessionId(); as id) {
+    @if (engine(); as engineKind) {
+      <app-object-definition-sheet
+        [sessionId]="id"
+        [engine]="engineKind"
+        [object]="object"
+        (closed)="viewing.set(null)"
+      />
+    }
+  }
+}

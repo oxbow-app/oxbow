@@ -1,0 +1,82 @@
+:host {
+  display: grid;
+  min-inline-size: 0;
+}
+
+header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  block-size: var(--size-row);
+  /* The chevron sits in the gutter, so the heading's text starts about where the tables' first column does. */
+  padding: 0 var(--space-4) 0 var(--space-half);
+  border-block-end: var(--border-width) solid var(--color-border);
+  background: var(--color-bg-chrome);
+}
+
+h2 {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+/* The heading folds its section, as a sidebar section's does: the chevron and the title are one button. */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: default;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.chevron {
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  color: var(--color-icon);
+  transition: rotate var(--duration-fast) var(--ease-out);
+}
+
+.toggle.folded .chevron {
+  rotate: -90deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}
+
+/* An empty section has no chevron: its heading keeps the place one would take, to stay aligned. */
+.title:not(:has(.toggle)) {
+  padding-inline-start: calc(var(--size-icon-sm) + var(--space-1));
+}
+
+.count {
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.empty {
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+}

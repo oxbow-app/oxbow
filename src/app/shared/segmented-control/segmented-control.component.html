@@ -1,0 +1,13 @@
+@for (segment of segments(); track segment.value) {
+  <label class="segment" [title]="segment.title ?? ''">
+    <input
+      type="radio"
+      [name]="groupName"
+      [value]="segment.value"
+      [checked]="segment.value === value()"
+      [disabled]="disabled() || segment.disabled === true"
+      (change)="value.set(segment.value)"
+    />
+    <span class="face" [attr.data-label]="segment.label">{{ segment.label }}</span>
+  </label>
+}

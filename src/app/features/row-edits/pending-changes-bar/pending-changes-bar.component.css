@@ -1,0 +1,96 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-popover);
+  box-shadow: var(--shadow-popover);
+  font: var(--weight-regular) var(--text-md) / var(--leading-ui) var(--font-ui);
+  white-space: nowrap;
+}
+
+.count {
+  margin-inline-end: var(--space-1);
+  color: var(--color-text-strong);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  block-size: var(--size-control);
+  padding: 0 var(--space-2);
+  border: var(--border-hairline) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-button);
+  box-shadow: var(--shadow-control);
+  color: var(--color-text);
+  font: inherit;
+  cursor: default;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--color-bg-hover);
+}
+
+.button:disabled {
+  color: var(--color-text-faint);
+}
+
+.button.primary {
+  border-color: transparent;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: var(--weight-medium);
+}
+
+.button.primary:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+}
+
+.button.primary:disabled {
+  opacity: 0.6;
+}
+
+.icon {
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+.preview[aria-expanded='true'] {
+  background: var(--color-bg-hover);
+}
+
+/* Floats above the bar (the bar sits at the bottom of the grid); height cap and flip come from `ox-anchored`.
+   Centered on Preview SQL but kept inside the window: as wide as it is, hung from the button's left edge it
+   ran past the window's right edge in a narrow window. Only a vertical flip, since it is placed sideways here. */
+.panel {
+  --panel-width: min(var(--size-pending-preview), 100vw - 2 * var(--space-2));
+
+  left: clamp(
+    var(--space-2),
+    anchor(center) - var(--panel-width) / 2,
+    100vw - var(--space-2) - var(--panel-width)
+  );
+  inline-size: var(--panel-width);
+  position-try-fallbacks: flip-block;
+  padding: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-popover);
+  box-shadow: var(--shadow-popover);
+  color: var(--color-text);
+  font: var(--weight-regular) var(--text-md) / var(--leading-ui) var(--font-ui);
+  white-space: normal;
+}
+
+.title {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-strong);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}

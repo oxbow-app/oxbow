@@ -1,0 +1,37 @@
+:host {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.path {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  /* The name gives way as the row narrows, like the other toolbars, down to a few readable characters. */
+  min-inline-size: calc(var(--size-icon-sm) + var(--space-1) + 6ch);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.kind {
+  flex: none;
+  color: var(--color-kind-view);
+}
+
+.qualifier {
+  color: var(--color-text-muted);
+}
+
+.name {
+  overflow: hidden;
+  color: var(--color-text-strong);
+  font-weight: var(--weight-semibold);
+  text-overflow: ellipsis;
+}
+
+.spacer {
+  flex: 1;
+}

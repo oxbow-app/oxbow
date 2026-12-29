@@ -1,0 +1,8 @@
+<ox-sql-viewer class="viewer" [engine]="engine()" [text]="text()" />
+<button oxIconButton class="copy" [label]="copied() ? 'Copied' : 'Copy SQL'" (click)="copy()">
+  @if (copied()) {
+    <svg lucideCheck aria-hidden="true"></svg>
+  } @else {
+    <svg lucideCopy aria-hidden="true"></svg>
+  }
+</button>

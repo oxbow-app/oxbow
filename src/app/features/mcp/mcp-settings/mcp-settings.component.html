@@ -1,0 +1,80 @@
+@if (loadError(); as error) {
+  <ox-error-message [error]="error" />
+}
+@if (status(); as status) {
+  @if (!status.bridgeFound) {
+    <p class="warning">
+      <svg lucideTriangleAlert aria-hidden="true"></svg>
+      The oxbow-mcp bridge isn’t next to the app. In a development build, run
+      <code>cargo build --bin oxbow-mcp</code> in src-tauri.
+    </p>
+  }
+}
+@if (actionError(); as error) {
+  <ox-error-message [error]="error" />
+}
+
+@switch (page()) {
+  @case ('apps') {
+    <header class="page-head">
+      <h2>Apps</h2>
+      <p class="hint">
+        Add Oxbow to the apps your agents run in. Oxbow writes its own entry, nothing to paste.
+      </p>
+    </header>
+    <div class="group">
+      <div class="server">
+        <div class="server-text">
+          <label for="agents-server">Let agents use Oxbow</label>
+          <p class="running" [class.off]="!enabled()">
+            @if (enabled()) {
+              <svg lucideCircleCheck aria-hidden="true"></svg>
+            }
+            {{ serverLine() }}
+          </p>
+        </div>
+        <input
+          id="agents-server"
+          type="checkbox"
+          oxSwitch
+          [checked]="enabled()"
+          [disabled]="!status()"
+          (change)="toggleServer($event)"
+        />
+      </div>
+    </div>
+    @if (status(); as status) {
+      <app-mcp-install [status]="status" (registered)="reload()" />
+    }
+    <p class="hint small">
+      If Oxbow is closed when an agent needs it, the agent opens it. Passwords stay in the keychain.
+    </p>
+  }
+  @case ('activity') {
+    <app-mcp-activity
+      [connections]="connections()"
+      [enabled]="enabled()"
+      (failed)="actionError.set($event)"
+    />
+  }
+  @default {
+    @if (selectedRow(); as row) {
+      <header class="page-head">
+        <h2>{{ row.name }}</h2>
+        <p class="hint">
+          {{ engineLabels[row.engine] }},
+          {{ row.local ? 'on ' + thisComputer : 'not on ' + thisComputer }}
+        </p>
+      </header>
+      @if (!enabled()) {
+        <p class="notice">
+          Agents are off, so they reach no connection.
+          <button type="button" class="link" (click)="navigate.emit('apps')">
+            Turn Them On in Apps
+          </button>
+        </p>
+      }
+      <app-agent-sharing [connectionId]="row.id" />
+    }
+  }
+}

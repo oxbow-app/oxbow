@@ -1,0 +1,33 @@
+[
+  {
+    "databaseOwner": true,
+    "encodings": ["UTF8", "LATIN1"],
+    "scopes": [
+      {
+        "privileges": ["SELECT"],
+        "scope": "global"
+      },
+      {
+        "privileges": ["SELECT"],
+        "scope": "database"
+      },
+      {
+        "privileges": ["SELECT"],
+        "scope": "schema"
+      },
+      {
+        "privileges": ["SELECT"],
+        "scope": "table"
+      },
+      {
+        "privileges": ["SELECT"],
+        "scope": "allTables"
+      },
+      {
+        "privileges": ["SELECT"],
+        "scope": "defaultTables"
+      }
+    ],
+    "userHosts": false
+  }
+]

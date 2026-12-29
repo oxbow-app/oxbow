@@ -1,0 +1,152 @@
+:host {
+  position: relative;
+  display: block;
+  block-size: 100dvh;
+  background: var(--color-bg-content);
+}
+
+/*
+ * The window's title strip, over both columns: on macOS the traffic lights sit in the sidebar's part of it, as in the
+ * workspace; on Windows and Linux it holds the ≡ button and the window buttons.
+ */
+.titlebar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  block-size: var(--size-titlebar);
+}
+
+.app-menu {
+  margin-inline-start: var(--space-2);
+}
+
+.window-controls {
+  align-self: stretch;
+  margin-inline-start: auto;
+}
+
+/* The saved connections down the window's left edge, as the workspace's sidebar, and the form beside them. */
+.home {
+  display: grid;
+  grid-template-columns: var(--size-sidebar) minmax(0, 1fr);
+  block-size: 100%;
+}
+
+/* The form and any connect error, at the form's width, centred in the space beside the list. */
+.page {
+  display: grid;
+  gap: var(--space-5);
+  max-inline-size: var(--size-connections-form);
+  margin-inline: auto;
+  /* A fixed distance from the top, so the heading stays put when a part unfolds below it. The space below belongs
+     to the content, not to the scroll container: WebKit leaves a scroll container's end padding out of what scrolls,
+     which put the form's buttons against the window's bottom edge. */
+  padding: calc(var(--size-titlebar) + var(--space-6)) var(--space-6) var(--space-6);
+}
+
+/* The window's heading, for assistive technology: on screen the list and the form say what the window is. */
+header {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.quiet {
+  color: var(--color-text-faint);
+}
+
+.problem {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.buttons {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.sidebar {
+  /* The title strip, the search field (when there are connections), the list filling the height, and the bar. */
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  padding-block-start: var(--size-titlebar);
+  border-inline-end: var(--border-width) solid var(--color-border);
+  background: var(--color-bg-chrome);
+}
+
+.search {
+  flex: none;
+  /* The workspace sidebar's search insets to the sidebar's edges. Above and below, the same visible space: from the
+     traffic lights to the field, and from the field to the first connection's name (the row adds its own top
+     padding; the extra pixel makes up for the little room above the name's ascenders). */
+  margin: var(--space-1) var(--space-3) calc(var(--space-2) + 1px);
+}
+
+.list {
+  flex: 1;
+  min-block-size: 0;
+  overflow: auto;
+}
+
+.list .empty {
+  margin: 0;
+  padding: var(--space-3);
+  border: 0;
+  color: var(--color-text-faint);
+  text-align: center;
+}
+
+/* The scrollbar's room is kept on both sides from the start, so the form stays put, and centred, when an unfolded
+   part makes it scroll. With overlay scrollbars (macOS by default) there is no room to keep. */
+.detail {
+  min-inline-size: 0;
+  overflow: auto;
+  scrollbar-gutter: stable both-edges;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  /* The same space on every side. */
+  padding: var(--space-2);
+  border-top: var(--border-hairline) solid var(--color-border-strong);
+  background: var(--color-bg-chrome);
+}
+
+.add {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* The + beside the label at the label's size; the icon-only buttons keep the 16px icons of every other toolbar. */
+.add svg {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+/* The trash, drawn taller than the folder and the tray beside it, a pixel smaller so it weighs as much as they do. */
+.tall {
+  inline-size: var(--size-icon-tall);
+  block-size: var(--size-icon-tall);
+}

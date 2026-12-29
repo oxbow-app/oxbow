@@ -1,0 +1,36 @@
+/* Row, selection and focus styles come from shared/outline/outline-rows.css. */
+
+.status-row {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.retry {
+  color: var(--color-accent-text);
+}
+
+/* Object kinds borrow the existing kind tokens; routines read like views, types like queries. */
+.kind-routine {
+  --kind: var(--color-kind-view);
+}
+
+.kind-sequence {
+  --kind: var(--color-kind-table);
+}
+
+.kind-type {
+  --kind: var(--color-kind-schema);
+}
+
+.kind-event {
+  --kind: var(--color-kind-query);
+}
+
+/* The muted detail after a name: arguments and return type, data type, label count, schedule. It shortens
+   long before the name does, so a routine's arguments never squeeze its name to a few letters. */
+.detail {
+  flex: 0 1000 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

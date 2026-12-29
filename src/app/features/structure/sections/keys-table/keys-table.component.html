@@ -1,0 +1,56 @@
+<table>
+  <thead>
+    <tr>
+      @if (direction() === 'outgoing') {
+        <th scope="col">Name</th>
+        <th scope="col">Columns</th>
+        <th scope="col">References</th>
+      } @else {
+        <th scope="col">Table</th>
+        <th scope="col">Columns</th>
+        <th scope="col">Name</th>
+      }
+      <th scope="col">On Update</th>
+      <th scope="col">On Delete</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (key of keys(); track key.schema + '.' + key.table + '.' + key.name) {
+      <tr>
+        @if (direction() === 'outgoing') {
+          <td class="mono name">{{ key.name }}</td>
+          <td class="mono">{{ key.columns | columnList }}</td>
+          <td class="mono">
+            <button
+              type="button"
+              class="link"
+              [title]="'Open ' + key.referencedSchema + '.' + key.referencedTable"
+              (click)="open(key.referencedSchema, key.referencedTable)"
+            >
+              {{ key.referencedTable }}
+            </button>
+            <span class="muted">({{ key.referencedColumns | columnList }})</span>
+          </td>
+        } @else {
+          <td class="mono">
+            <button
+              type="button"
+              class="link"
+              [title]="'Open ' + key.schema + '.' + key.table"
+              (click)="open(key.schema, key.table)"
+            >
+              {{ key.table }}
+            </button>
+          </td>
+          <td class="mono">
+            {{ key.columns | columnList }}
+            <span class="muted">→ {{ key.referencedColumns | columnList }}</span>
+          </td>
+          <td class="mono muted">{{ key.name }}</td>
+        }
+        <td class="mono muted">{{ key.onUpdate | referentialAction }}</td>
+        <td class="mono muted">{{ key.onDelete | referentialAction }}</td>
+      </tr>
+    }
+  </tbody>
+</table>

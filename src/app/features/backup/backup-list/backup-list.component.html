@@ -1,0 +1,22 @@
+<ul class="list" role="radiogroup" aria-label="Backups">
+  @for (choice of choices(); track choice.path) {
+    <li>
+      <label class="row" [title]="choice.path">
+        <input
+          type="radio"
+          [name]="groupName"
+          [value]="choice.path"
+          [checked]="choice.path === selected()"
+          [disabled]="disabled()"
+          (change)="selected.set(choice.path)"
+        />
+        <span class="text">
+          <span class="title">{{ choice.title }}</span>
+          <span class="details">{{ choice.details }}</span>
+        </span>
+      </label>
+    </li>
+  } @empty {
+    <li class="empty">No backups of this connection yet. Choose a file instead.</li>
+  }
+</ul>

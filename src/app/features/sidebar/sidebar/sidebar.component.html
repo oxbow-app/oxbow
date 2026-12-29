@@ -1,0 +1,158 @@
+@let below = dividerBelow();
+
+<app-sidebar-section
+  class="section"
+  data-section="tables"
+  [attr.data-expanded]="collapsed().tables ? null : ''"
+  heading="Tables"
+  [count]="browser.tablesState() === 'loading' ? undefined : browser.tableCount()"
+  [total]="filtering() ? browser.tableTotal() : undefined"
+  [collapsed]="collapsed().tables"
+  (toggled)="toggle('tables')"
+  (headerContextMenu)="refreshMenu($event)"
+>
+  <button
+    sectionActions
+    oxIconButton
+    class="section-action"
+    label="Open Diagram"
+    [disabled]="diagramSchema() === null"
+    (click)="openSchemaDiagram()"
+  >
+    <svg lucideWorkflow aria-hidden="true"></svg>
+  </button>
+  <button
+    sectionActions
+    oxIconButton
+    class="section-action"
+    label="Import Data…"
+    [disabled]="diagramSchema() === null || !imports.available()"
+    (click)="importData()"
+  >
+    <svg lucideImport aria-hidden="true"></svg>
+  </button>
+  <button
+    sectionActions
+    oxIconButton
+    class="section-action"
+    label="Refresh Schema"
+    [disabled]="browser.isRefreshing()"
+    (click)="browser.refresh()"
+  >
+    <svg lucideRefreshCw aria-hidden="true"></svg>
+  </button>
+  <button
+    sectionActions
+    oxIconButton
+    class="section-action"
+    label="New Table…"
+    (click)="newTable()"
+  >
+    <svg lucidePlus aria-hidden="true"></svg>
+  </button>
+  <app-schema-tree
+    group="tables"
+    (openTable)="openTable.emit($event)"
+    (openStructure)="openStructure.emit($event)"
+    (openDiagram)="openDiagram.emit($event)"
+  />
+</app-sidebar-section>
+
+@if (below.tables; as next) {
+  <div
+    class="divider"
+    appSectionDivider
+    above="tables"
+    [below]="next"
+    [labels]="labels.tables + ' and ' + labels[next]"
+    (resized)="setWeights($event)"
+    (reset)="resetWeights()"
+  ></div>
+}
+
+<app-sidebar-section
+  class="section"
+  data-section="views"
+  [attr.data-expanded]="collapsed().views ? null : ''"
+  heading="Views"
+  [count]="browser.viewsState() === 'loading' ? undefined : browser.viewCount()"
+  [total]="filtering() ? browser.viewTotal() : undefined"
+  [collapsed]="collapsed().views"
+  (toggled)="toggle('views')"
+  (headerContextMenu)="refreshMenu($event)"
+>
+  <button sectionActions oxIconButton class="section-action" label="New View…" (click)="newView()">
+    <svg lucidePlus aria-hidden="true"></svg>
+  </button>
+  <app-schema-tree
+    group="views"
+    (openTable)="openTable.emit($event)"
+    (openStructure)="openStructure.emit($event)"
+    (openDiagram)="openDiagram.emit($event)"
+  />
+</app-sidebar-section>
+
+@if (below.views; as next) {
+  <div
+    class="divider"
+    appSectionDivider
+    above="views"
+    [below]="next"
+    [labels]="labels.views + ' and ' + labels[next]"
+    (resized)="setWeights($event)"
+    (reset)="resetWeights()"
+  ></div>
+}
+
+@if (objects.visible()) {
+  <app-sidebar-section
+    class="section"
+    data-section="objects"
+    [attr.data-expanded]="collapsed().objects ? null : ''"
+    heading="Objects"
+    [count]="objects.count()"
+    [collapsed]="collapsed().objects"
+    (toggled)="toggle('objects')"
+    (headerContextMenu)="refreshMenu($event)"
+  >
+    <app-schema-objects-tree />
+  </app-sidebar-section>
+
+  @if (below.objects; as next) {
+    <div
+      class="divider"
+      appSectionDivider
+      above="objects"
+      [below]="next"
+      [labels]="labels.objects + ' and ' + labels[next]"
+      (resized)="setWeights($event)"
+      (reset)="resetWeights()"
+    ></div>
+  }
+}
+
+<app-sidebar-section
+  class="section"
+  data-section="queries"
+  [attr.data-expanded]="collapsed().queries ? null : ''"
+  heading="Queries"
+  [count]="saved.isLoading() ? undefined : visibleQueries().length"
+  [total]="filtering() ? saved.queries().length : undefined"
+  [collapsed]="collapsed().queries"
+  (toggled)="toggle('queries')"
+>
+  <app-query-sort-menu sectionActions />
+  <button
+    sectionActions
+    oxIconButton
+    class="section-action"
+    label="New Folder"
+    (click)="newFolder()"
+  >
+    <svg lucideFolderPlus aria-hidden="true"></svg>
+  </button>
+  <button sectionActions oxIconButton class="section-action" label="New Query" (click)="newQuery()">
+    <svg lucidePlus aria-hidden="true"></svg>
+  </button>
+  <app-saved-query-list [queries]="visibleQueries()" [filterText]="filter().trim()" />
+</app-sidebar-section>

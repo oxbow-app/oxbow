@@ -1,0 +1,112 @@
+<aside class="sidebar" aria-label="Sidebar" [class.menu-button]="hasMenuButton">
+  <div class="titlebar" data-tauri-drag-region>
+    @if (hasMenuButton) {
+      <ox-app-menu-button class="app-menu" />
+    }
+  </div>
+  @if (sessionState.connection(); as connection) {
+    <header class="connection" [attr.data-tauri-drag-region]="hasMenuButton ? '' : null">
+      <svg lucideDatabase class="database" aria-hidden="true"></svg>
+      <button
+        type="button"
+        class="identity"
+        aria-haspopup="menu"
+        aria-label="Switch connection"
+        title="Switch connection"
+        (click)="openConnectionMenu($event)"
+        (contextmenu)="openConnectionMenu($event)"
+      >
+        <strong>{{ connection.name }}</strong>
+        <small>{{ connection.engine | engineLabel }}</small>
+        <svg lucideChevronDown class="chevron" [strokeWidth]="2" aria-hidden="true"></svg>
+      </button>
+      <button oxIconButton label="Disconnect" (click)="lastConnection.disconnect()">
+        <svg lucideUnplug aria-hidden="true"></svg>
+      </button>
+    </header>
+    <div class="connection-extra">
+      @if (switchError(); as error) {
+        <ox-error-message class="switch-error" [error]="error" />
+      }
+      @if (switchHostKey(); as hostKey) {
+        <app-host-key-prompt
+          class="switch-host-key"
+          [hostKey]="hostKey"
+          actionLabel="Trust and Connect"
+          [disabled]="sessionState.connectingId() !== null"
+          (trusted)="switchAgain()"
+        />
+      }
+      @if (switchesDatabase()) {
+        <app-database-switcher class="database-switcher" />
+      }
+    </div>
+  }
+  <ox-search-field class="search" label="Search" shortcut="Mod+F" [(value)]="sidebarFilter" />
+  <div class="sidebar-body">
+    <ng-content select="[shellSidebar]" />
+  </div>
+  <div
+    class="sidebar-resize"
+    oxWidthHandle
+    [width]="shownSidebarWidth()"
+    (widthChange)="sidebarWidth.set($event)"
+    [min]="sidebarLimits.min"
+    [max]="sidebarMax()"
+    [initial]="sidebarLimits.initial"
+    [liveTarget]="hostElement"
+  ></div>
+</aside>
+
+<div class="main" ngTabs>
+  <app-tab-bar
+    [tabs]="tabs.tabs()"
+    [activeId]="tabs.activeId()"
+    [editedIds]="editedIds()"
+    (selected)="tabs.select($event)"
+    (closed)="tabs.requestClose($event)"
+    (created)="newQuery.emit()"
+    (agentRequested)="tabs.openAgent()"
+    (moved)="tabs.move($event.id, $event.to)"
+    (renamed)="renameQuery.emit($event)"
+  />
+  @if (hasToolbar()) {
+    <div class="toolbar" role="toolbar" aria-label="Tab toolbar">
+      <ng-content select="[shellToolbar]" />
+    </div>
+  }
+  <main class="content">
+    @for (tab of tabs.tabs(); track tab.id) {
+      <section class="panel" ngTabPanel [value]="tab.id" [preserveContent]="true">
+        <ng-template ngTabContent>
+          @if (tabContent(); as content) {
+            <ng-container
+              [ngTemplateOutlet]="content.template"
+              [ngTemplateOutletContext]="{ $implicit: tab }"
+            />
+          }
+        </ng-template>
+      </section>
+    } @empty {
+      <ng-content select="[shellEmpty]" />
+    }
+  </main>
+  <app-status-bar>
+    <div statusStart class="status-start">
+      <ng-content select="[shellStatus]" />
+    </div>
+    <div statusEnd class="status-end">
+      <ng-content select="[shellStatusEnd]" />
+    </div>
+  </app-status-bar>
+</div>
+
+@if (discardPrompt(); as prompt) {
+  <ox-confirm-sheet
+    [heading]="prompt.heading"
+    [message]="prompt.message"
+    confirmLabel="Discard"
+    (confirmed)="tabs.confirmClose()"
+    (cancelled)="tabs.cancelClose()"
+  />
+}

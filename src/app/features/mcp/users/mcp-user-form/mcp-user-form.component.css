@@ -1,0 +1,31 @@
+.form {
+  display: grid;
+  grid-template-columns: var(--size-form-label) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding-block: var(--space-2);
+}
+
+.label {
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+.message,
+.hint,
+.actions {
+  grid-column: 2;
+}
+
+.hint {
+  margin: 0;
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}

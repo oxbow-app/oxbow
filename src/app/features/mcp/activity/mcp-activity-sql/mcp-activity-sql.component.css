@@ -1,0 +1,21 @@
+:host {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* In the box's corner, over the SQL: shown while the pointer is on the box or the button has focus. */
+.copy {
+  position: absolute;
+  inset-block-start: var(--space-1);
+  inset-inline-end: var(--space-1);
+  background: var(--color-bg-content);
+  opacity: 0;
+}
+
+:host(:hover) .copy,
+.copy:focus-visible {
+  opacity: 1;
+}

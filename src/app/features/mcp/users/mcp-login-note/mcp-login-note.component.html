@@ -1,0 +1,23 @@
+@if (privileges.isLoading()) {
+  <p class="line checking">Checking what the agents’ login can do…</p>
+} @else if (privileges.error()) {
+  <p class="line checking">Couldn’t check what the agents’ login can do.</p>
+} @else if (note(); as note) {
+  <p class="line" [attr.data-tone]="note.tone">
+    @switch (note.tone) {
+      @case ('safe') {
+        <svg lucideCircleCheck aria-hidden="true"></svg>
+      }
+      @case ('warning') {
+        <svg lucideTriangleAlert aria-hidden="true"></svg>
+      }
+      @default {
+        <svg lucideInfo aria-hidden="true"></svg>
+      }
+    }
+    <span
+      >Agents log in as <code>{{ note.user }}</code
+      >, {{ note.text }}</span
+    >
+  </p>
+}

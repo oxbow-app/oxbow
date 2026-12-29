@@ -1,0 +1,44 @@
+/*
+ * The one rule for every surface that hangs from an element (popovers, menus): CSS anchor positioning, the
+ * surface's own height cap with internal scrolling (never the available height), a margin from the window
+ * edges, and a flip to the other side when it would overflow. The component sets `anchor-name` on the
+ * trigger and `position-anchor` on the surface (unique per instance), then picks a side class:
+ *
+ *   ox-anchored ox-below-start | ox-below-end | ox-above-start | ox-above-end
+ *
+ * Component CSS adds only the look (background, padding, width) and may override `max-block-size` or
+ * `overflow` when the surface scrolls somewhere inside instead.
+ */
+.ox-anchored {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  margin: var(--space-1) 0;
+  max-block-size: min(var(--size-popover-max-height), 100dvh - 2 * var(--space-2));
+  max-inline-size: calc(100vw - 2 * var(--space-2));
+  overflow-y: auto;
+  position-try-fallbacks:
+    flip-block,
+    flip-inline,
+    flip-block flip-inline;
+}
+
+.ox-below-start {
+  top: anchor(bottom);
+  left: anchor(left);
+}
+
+.ox-below-end {
+  top: anchor(bottom);
+  right: anchor(right);
+}
+
+.ox-above-start {
+  bottom: anchor(top);
+  left: anchor(left);
+}
+
+.ox-above-end {
+  bottom: anchor(top);
+  right: anchor(right);
+}

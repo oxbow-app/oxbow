@@ -1,0 +1,27 @@
+@switch (state().conflict) {
+  @case ('changed') {
+    <p class="text" role="status">
+      <svg lucideFileWarning class="icon" aria-hidden="true"></svg>
+      <span>This file changed on disk. Reload it, or overwrite it with your edits.</span>
+    </p>
+    <div class="actions">
+      <button oxButton (click)="reload.emit()">Reload</button>
+      <button oxButton (click)="overwrite.emit()">Overwrite</button>
+    </div>
+  }
+  @case ('deleted') {
+    <p class="text" role="status">
+      <svg lucideFileWarning class="icon" aria-hidden="true"></svg>
+      <span>This file was moved or deleted. Save writes it back.</span>
+    </p>
+    <div class="actions">
+      <button oxButton (click)="overwrite.emit()">Save</button>
+    </div>
+  }
+  @default {
+    <p class="text error" role="alert">
+      <svg lucideFileWarning class="icon" aria-hidden="true"></svg>
+      <span>{{ state().error }}</span>
+    </p>
+  }
+}

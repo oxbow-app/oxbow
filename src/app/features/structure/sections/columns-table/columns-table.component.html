@@ -1,0 +1,53 @@
+<table>
+  <thead>
+    <tr>
+      <th class="icon-cell" scope="col" aria-label="Key"></th>
+      <th scope="col">Name</th>
+      <th scope="col">Type</th>
+      <th scope="col">Null</th>
+      <th scope="col">Default</th>
+      @if (showExtra()) {
+        <th scope="col">Extra</th>
+      }
+      @if (showComment()) {
+        <th scope="col">Comment</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (column of columns(); track column.name) {
+      <tr>
+        <td class="icon-cell">
+          @if (column.isPrimaryKey) {
+            <svg
+              lucideKeyRound
+              class="icon key"
+              [strokeWidth]="1.75"
+              aria-label="Primary key"
+            ></svg>
+          }
+        </td>
+        <td class="mono name">{{ column.name }}</td>
+        <td class="mono type">{{ column.dataType }}</td>
+        <td class="mono muted">
+          @if (!column.nullable) {
+            NOT NULL
+          }
+        </td>
+        <td class="mono soft">
+          @if (column.default; as value) {
+            {{ value }}
+          } @else {
+            <span class="faint">—</span>
+          }
+        </td>
+        @if (showExtra()) {
+          <td class="mono muted soft">{{ column | columnExtra }}</td>
+        }
+        @if (showComment()) {
+          <td class="wrap muted">{{ column.comment }}</td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

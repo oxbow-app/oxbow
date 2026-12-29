@@ -1,0 +1,80 @@
+:host {
+  position: relative;
+  display: grid;
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+/* SQL an agent left: whose it is and what it does, above the editor (the table tab's proposal banner). */
+.agent-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-border);
+  background: var(--color-bg-chrome);
+}
+
+.agent-text {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.agent-icon {
+  flex: none;
+  inline-size: var(--size-icon);
+  block-size: var(--size-icon);
+  color: var(--color-icon);
+}
+
+.editor,
+.results {
+  min-block-size: 0;
+}
+
+/*
+ * A hairline-thick border with a taller invisible hit area: the padding is the grab zone, the background
+ * only paints the 1px line in the middle.
+ */
+.handle {
+  position: relative;
+  z-index: 1;
+  block-size: var(--border-width);
+  margin-block: calc(-1 * var(--space-1));
+  padding-block: var(--space-1);
+  background: var(--color-border) content-box;
+  cursor: row-resize;
+  touch-action: none;
+}
+
+.handle:hover,
+.handle:active {
+  background-color: var(--color-border-strong);
+}
+
+.handle:focus-visible {
+  outline: none;
+  background-color: var(--color-accent);
+}
+
+/* The autosave failed: a quiet line in the bottom corner, so typing is never interrupted. */
+.save-error {
+  position: absolute;
+  inset-block-end: var(--space-2);
+  inset-inline-end: var(--space-3);
+  z-index: 2;
+  max-inline-size: 50%;
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-chrome);
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+  pointer-events: none;
+}

@@ -1,0 +1,53 @@
+[
+  {
+    "kind": "backupWriteFailed",
+    "message": "No space left on device"
+  },
+  {
+    "kind": "backupStopped"
+  },
+  {
+    "kind": "backupUnreadableRows",
+    "table": "public.orders"
+  },
+  {
+    "kind": "backupListFailed",
+    "message": "Permission denied"
+  },
+  {
+    "kind": "restoreFileUnreadable",
+    "message": "No such file or directory"
+  },
+  {
+    "kind": "restoreFileNotText"
+  },
+  {
+    "kind": "restoreIntoReadOnly"
+  },
+  {
+    "database": "shop",
+    "kind": "restoreIntoNotEmpty",
+    "relations": 12
+  },
+  {
+    "database": "shop",
+    "kind": "restoreNotConfirmed"
+  },
+  {
+    "applied": ["CREATE TABLE `customers`", "INSERT INTO `customers` (3 statements)"],
+    "error": {
+      "code": "1050",
+      "kind": "query",
+      "message": "Table 'orders' already exists"
+    },
+    "excerpt": "CREATE TABLE `orders`",
+    "kind": "restoreFailed",
+    "rolledBack": false,
+    "statement": 41
+  },
+  {
+    "applied": [],
+    "kind": "restoreStopped",
+    "rolledBack": true
+  }
+]

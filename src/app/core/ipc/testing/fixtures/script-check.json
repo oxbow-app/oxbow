@@ -1,0 +1,120 @@
+[
+  {
+    "columnsNeeded": [
+      {
+        "schema": "public",
+        "table": "customers"
+      }
+    ],
+    "diagnostics": [
+      {
+        "problem": {
+          "kind": "unterminatedString"
+        },
+        "span": {
+          "end": 12,
+          "start": 7
+        }
+      },
+      {
+        "problem": {
+          "kind": "unterminatedQuotedName"
+        },
+        "span": {
+          "end": 12,
+          "start": 7
+        }
+      },
+      {
+        "problem": {
+          "kind": "unterminatedComment"
+        },
+        "span": {
+          "end": 12,
+          "start": 7
+        }
+      },
+      {
+        "problem": {
+          "kind": "unclosedParenthesis"
+        },
+        "span": {
+          "end": 12,
+          "start": 7
+        }
+      },
+      {
+        "problem": {
+          "kind": "unopenedParenthesis"
+        },
+        "span": {
+          "end": 12,
+          "start": 7
+        }
+      },
+      {
+        "problem": {
+          "kind": "unknownStatement",
+          "word": "SELEC"
+        },
+        "span": {
+          "end": 12,
+          "start": 7
+        }
+      },
+      {
+        "problem": {
+          "kind": "unknownSchema",
+          "schema": "sale"
+        },
+        "span": {
+          "end": 12,
+          "start": 7
+        }
+      },
+      {
+        "problem": {
+          "kind": "unknownTable",
+          "schema": "sales",
+          "table": "invoice"
+        },
+        "span": {
+          "end": 12,
+          "start": 7
+        }
+      },
+      {
+        "problem": {
+          "kind": "unknownTable",
+          "schema": null,
+          "table": "ordrs"
+        },
+        "span": {
+          "end": 12,
+          "start": 7
+        }
+      },
+      {
+        "problem": {
+          "column": "totl",
+          "kind": "unknownColumn",
+          "tables": ["o", "c"]
+        },
+        "span": {
+          "end": 12,
+          "start": 7
+        }
+      },
+      {
+        "problem": {
+          "kind": "unknownQualifier",
+          "name": "x"
+        },
+        "span": {
+          "end": 12,
+          "start": 7
+        }
+      }
+    ]
+  }
+]

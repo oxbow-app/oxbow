@@ -1,0 +1,168 @@
+:host {
+  display: grid;
+  gap: var(--space-5);
+}
+
+h4 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-strong);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+p {
+  margin: 0;
+}
+
+/* The level, what it means, and what it allows, one tile each for seeing, reading and changing. */
+.access {
+  display: grid;
+}
+
+.summary {
+  margin-block: var(--space-3);
+  color: var(--color-text);
+  text-wrap: pretty;
+}
+
+.effects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--size-access-effect-min), 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.effect {
+  display: grid;
+  align-content: start;
+  gap: var(--space-half);
+  padding: var(--space-2);
+  border: var(--border-hairline) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-control);
+}
+
+.effect-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-strong);
+  font-weight: var(--weight-semibold);
+}
+
+/* Green allowed, amber waits for you, red denied: a dot of the tone before the title. */
+.dot {
+  flex: none;
+  inline-size: var(--size-status-dot);
+  block-size: var(--size-status-dot);
+  border-radius: 50%;
+  background: var(--color-danger);
+}
+
+.effect[data-tone='allowed'] .dot {
+  background: var(--color-success);
+}
+
+.effect[data-tone='waits'] .dot {
+  background: var(--color-warning);
+}
+
+/* A grouped box, as in System Settings: a hairline between its rows. */
+.group {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+/* A label on the left and its control on the right, on one line however long the label's description. */
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-block-size: var(--size-control);
+  padding: var(--space-3);
+}
+
+.setting + .setting {
+  border-block-start: var(--border-hairline) solid var(--color-border);
+}
+
+/* The controls keep their size; the label's description wraps instead. */
+.setting > :is(select, input, button, .actions) {
+  flex: none;
+}
+
+.setting label {
+  color: var(--color-text-strong);
+}
+
+.setting-text {
+  display: grid;
+  gap: var(--space-half);
+  min-inline-size: 0;
+}
+
+/* Login: the note can be long, so the buttons wrap below it when the pane is narrow. */
+.setting.login {
+  flex-wrap: wrap;
+}
+
+.description {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-wrap: pretty;
+}
+
+.warning,
+.mcp-user,
+.hidden-summary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.warning {
+  color: var(--color-warning);
+}
+
+.warning.danger {
+  color: var(--color-danger);
+}
+
+.mcp-user {
+  color: var(--color-text-muted);
+}
+
+.hidden-summary {
+  align-items: center;
+  min-inline-size: 0;
+}
+
+:is(.warning, .mcp-user, .hidden-summary) svg {
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+code {
+  color: var(--color-text);
+  font-family: var(--font-mono);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.sheet-error {
+  margin-block-end: var(--space-3);
+}
+
+/* The note lines up under the title, past the dot, which has the same room on either side. */
+.effect > .description {
+  padding-inline-start: calc(var(--size-status-dot) + var(--space-2));
+}

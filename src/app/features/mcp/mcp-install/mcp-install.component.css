@@ -1,0 +1,114 @@
+:host {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* A grouped list, as in System Settings: one bordered box, a hairline between rows. */
+.apps {
+  margin: 0;
+  padding: 0;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  list-style: none;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: var(--size-agent-logo) var(--size-mcp-app-name) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: var(--size-mcp-app-row);
+  padding-inline: var(--space-3) var(--space-2);
+}
+
+.app + .app {
+  border-block-start: var(--border-hairline) solid var(--color-border);
+}
+
+.name {
+  display: grid;
+  min-inline-size: 0;
+  color: var(--color-text-strong);
+}
+
+/* Another Claude Code account: its folder under the app's name. */
+.folder {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.more {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.state {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.state svg {
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+.state[data-registration='registered'] {
+  color: var(--color-success);
+}
+
+.state[data-registration='outOfDate'] {
+  color: var(--color-warning);
+}
+
+.note {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+
+/* Add, Remove and Repair keep one width, so the buttons line up down the list. */
+.action {
+  min-inline-size: var(--size-mcp-app-action);
+  justify-content: center;
+}
+
+.copy-error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+}
+
+.logo {
+  inline-size: var(--size-agent-logo);
+  block-size: var(--size-agent-logo);
+  object-fit: contain;
+}
+
+.logo.mono {
+  background: var(--color-text-strong);
+  mask: var(--logo) center / contain no-repeat;
+  -webkit-mask: var(--logo) center / contain no-repeat;
+}

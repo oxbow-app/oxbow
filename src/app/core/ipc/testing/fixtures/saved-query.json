@@ -1,0 +1,10 @@
+[
+  {
+    "connectionId": "c1",
+    "folderId": "f18f2b",
+    "id": "q18f2a",
+    "name": "Late shipments",
+    "sql": "select * from shipments where late",
+    "updatedAtMs": 1761120000000
+  }
+]

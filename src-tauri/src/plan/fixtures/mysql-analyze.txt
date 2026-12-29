@@ -1,0 +1,6 @@
+-> Nested loop inner join  (cost=8889 rows=39329) (actual time=11.5..11.9 rows=800 loops=1)
+    -> Sort: o.total DESC  (cost=3973 rows=39329) (actual time=11.4..11.5 rows=800 loops=1)
+        -> Filter: (o.`status` = 'refunded')  (cost=3973 rows=39329) (actual time=1.13..7.91 rows=800 loops=1)
+            -> Table scan on o  (cost=3973 rows=39329) (actual time=0.495..5.21 rows=40000 loops=1)
+    -> Single-row index lookup on c using PRIMARY (id=o.customer_id)  (cost=0.25 rows=1) (actual time=445e-6..466e-6 rows=1 loops=800)
+

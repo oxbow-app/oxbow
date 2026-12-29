@@ -1,0 +1,226 @@
+:host {
+  block-size: var(--size-grid-row);
+}
+
+th,
+td {
+  block-size: var(--size-grid-row);
+  box-sizing: border-box;
+  padding: 0 var(--space-2);
+  border-inline-end: var(--border-width) solid var(--color-border);
+  border-block-end: var(--border-width) solid var(--color-border);
+  background: var(--color-bg-content);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+}
+
+td.hidden {
+  display: none;
+}
+
+/* Pinned columns stick after the row numbers; the others scroll under them. */
+td.pinned {
+  position: sticky;
+  z-index: 1;
+}
+
+td.last-pinned {
+  border-inline-end-color: var(--color-border-strong);
+}
+
+/*
+ * A foreign key cell: the peek button sits over the end of the value, in the cell's own background, on the row
+ * under the pointer and on the active cell. A pinned cell is already positioned (sticky).
+ */
+td.link:not(.pinned) {
+  position: relative;
+}
+
+.peek {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--size-grid-row);
+  padding: 0;
+  border: 0;
+  background: inherit;
+  color: var(--color-icon);
+  cursor: default;
+}
+
+.peek:hover {
+  color: var(--color-accent);
+}
+
+.peek svg {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+:host(:hover) .peek,
+td.active .peek {
+  display: flex;
+}
+
+td.filler {
+  padding: 0;
+  border-inline-end: 0;
+}
+
+td:focus,
+td:focus-visible {
+  outline: none;
+}
+
+.row-header {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+}
+
+.row-number {
+  background: var(--color-bg-chrome);
+  color: var(--color-text-faint);
+  font: var(--weight-regular) var(--text-sm) / 1 var(--font-ui);
+  text-align: start;
+}
+
+.row-number.selected {
+  color: var(--color-text-strong);
+  background: var(--color-bg-selected);
+}
+
+/* Transposed grid: the column's label, styled like the normal grid's header row. */
+.field.selected {
+  background: var(--color-bg-selected);
+}
+
+/* The column finder's matches, and the one it is on, marked as in the normal grid's header row. */
+:host(.find-match) .field {
+  background: var(--color-bg-find-match);
+}
+
+:host(.find-current) .field {
+  box-shadow: inset calc(-2 * var(--border-width)) 0 0 var(--color-accent);
+}
+
+/* Every value is left-aligned, numbers too, as the user asked; the tone only colours it. */
+td[data-tone='number'] {
+  color: var(--syntax-number);
+}
+
+td[data-tone='bool'] {
+  color: var(--syntax-keyword);
+}
+
+td[data-tone='uuid'] {
+  color: var(--syntax-type);
+}
+
+td[data-tone='null'],
+td[data-tone='default'] {
+  color: var(--syntax-null);
+  font-style: italic;
+}
+
+td[data-tone='bytes'],
+td[data-tone='other'] {
+  color: var(--color-text-muted);
+}
+
+/* Selection: accent tint while the grid has focus in a key window, neutral gray otherwise. */
+td[aria-selected='true'] {
+  background: var(--color-selection-unfocused);
+}
+
+/* `div.grid` is the grid's scroller: the tabs also name the grid element `grid`, and focus in its column finder
+   must not count. */
+:host-context(div.grid:focus-within) td[aria-selected='true'] {
+  background: var(--color-accent-soft);
+}
+
+:host-context(html[data-window-inactive]) td[aria-selected='true'] {
+  background: var(--color-selection-unfocused);
+}
+
+/* Pending edit states. */
+td.edited {
+  background: var(--color-edited-bg);
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-edited-border);
+}
+
+:host(.deleted) td,
+:host(.inserted) td,
+td[data-state='deleted'],
+td[data-state='inserted'] {
+  --mark: var(--color-deleted-border);
+  --mark-bg: var(--color-deleted-bg);
+}
+
+:host(.inserted) td,
+td[data-state='inserted'] {
+  --mark: var(--color-inserted-border);
+  --mark-bg: var(--color-inserted-bg);
+}
+
+/*
+ * A deleted or inserted row: a line above and one below that run unbroken across the row. They are backgrounds
+ * repeated under the column borders (an inset shadow would stop at each one), and the column border is drawn short,
+ * between the two lines, in place of the real one.
+ */
+:host(.deleted) td,
+:host(.inserted) td {
+  border-inline-end-color: transparent;
+  background:
+    linear-gradient(var(--mark) 0 0) top / 100% var(--border-width) repeat-x,
+    linear-gradient(var(--mark) 0 0) bottom / 100% var(--border-width) repeat-x,
+    linear-gradient(var(--color-border) 0 0) right calc(-1 * var(--border-width)) top
+      var(--border-width) / var(--border-width) calc(100% - 2 * var(--border-width)) no-repeat,
+    var(--mark-bg);
+}
+
+:host(.deleted) td {
+  text-decoration: line-through;
+  text-decoration-color: var(--color-deleted-border);
+}
+
+:host(.inserted) .row-number {
+  color: var(--color-inserted-border);
+}
+
+/* Transposed grid: a record is a column, so its delete and insert lines run down the cells, past the row borders. */
+td[data-state='deleted'],
+td[data-state='inserted'] {
+  border-block-end-color: transparent;
+  background:
+    linear-gradient(var(--mark) 0 0) left / var(--border-width) 100% repeat-y,
+    linear-gradient(var(--mark) 0 0) right / var(--border-width) 100% repeat-y,
+    linear-gradient(var(--color-border) 0 0) left var(--border-width) bottom
+      calc(-1 * var(--border-width)) / calc(100% - 2 * var(--border-width)) var(--border-width)
+      no-repeat,
+    var(--mark-bg);
+}
+
+td[data-state='deleted'] {
+  text-decoration: line-through;
+  text-decoration-color: var(--color-deleted-border);
+}
+
+/* The active cell: an accent outline while the grid has focus in a key window. */
+:host-context(div.grid:focus-within) td.active {
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-selection-focused);
+}
+
+:host-context(html[data-window-inactive]) td.active {
+  box-shadow: none;
+}
+
+:host-context(html[data-window-inactive]) td.active.edited {
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-edited-border);
+}

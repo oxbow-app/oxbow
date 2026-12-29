@@ -1,0 +1,8 @@
+<!-- One menu per result: the chosen format and rows belong to that result, not to whichever tab is active. -->
+@for (target of targets(); track target.run) {
+  <app-export-menu [target]="target" />
+} @empty {
+  <button oxIconButton label="Export…" disabled>
+    <svg lucideDownload aria-hidden="true"></svg>
+  </button>
+}

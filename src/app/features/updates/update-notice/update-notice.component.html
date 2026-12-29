@@ -1,0 +1,73 @@
+@let state = updates.state();
+@if (state.kind !== 'idle') {
+  <section class="notice" role="status" aria-live="polite" aria-label="Software Update">
+    @switch (state.kind) {
+      @case ('checking') {
+        <p class="title">Checking for Updates…</p>
+      }
+      @case ('upToDate') {
+        <p class="title">Oxbow is up to date.</p>
+        <p class="detail">You have the newest version.</p>
+        <div class="actions">
+          <button oxButton (click)="updates.dismiss()">OK</button>
+        </div>
+      }
+      @case ('available') {
+        <p class="title">Oxbow {{ state.update.version }} is available.</p>
+        <p class="detail">You have {{ state.update.currentVersion }}.</p>
+        @if (state.update.notes; as notes) {
+          <p class="notes">{{ notes }}</p>
+        }
+        @if (isMac) {
+          <ng-container *ngTemplateOutlet="keychainNote" />
+        }
+        <div class="actions">
+          <button oxButton (click)="updates.dismiss()">Later</button>
+          <button oxButton variant="primary" (click)="updates.install()">
+            Install and Restart
+          </button>
+        </div>
+      }
+      @case ('downloading') {
+        <p class="title">Downloading Oxbow {{ state.update.version }}…</p>
+        <progress
+          class="progress"
+          max="100"
+          aria-label="Download progress"
+          [attr.value]="percent()"
+        ></progress>
+        @if (percent() !== null) {
+          <p class="detail">{{ percent() }}%</p>
+        }
+      }
+      @case ('ready') {
+        <p class="title">Oxbow {{ state.update.version }} is ready to install.</p>
+        <p class="detail">It installs when Oxbow restarts.</p>
+        @if (isMac) {
+          <ng-container *ngTemplateOutlet="keychainNote" />
+        }
+        <div class="actions">
+          <button oxButton (click)="updates.dismiss()">Later</button>
+          <button oxButton variant="primary" (click)="updates.install()">Restart to Update</button>
+        </div>
+      }
+      @case ('installing') {
+        <p class="title">Installing Oxbow {{ state.update.version }}…</p>
+      }
+      @case ('failed') {
+        <ox-error-message [error]="state.error" />
+        <div class="actions">
+          <button oxButton (click)="updates.dismiss()">Close</button>
+          <button oxButton variant="primary" (click)="updates.retry()">Try Again</button>
+        </div>
+      }
+    }
+  </section>
+}
+
+<ng-template #keychainNote>
+  <p class="detail">
+    After it restarts, macOS asks once for your Mac password so Oxbow can keep reading your saved
+    passwords. Choose Always Allow.
+  </p>
+</ng-template>

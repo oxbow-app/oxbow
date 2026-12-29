@@ -1,0 +1,77 @@
+@if (loadError(); as error) {
+  <div class="state">
+    <ox-error-message [error]="error" />
+    <button oxButton (click)="views.reload(tab().id)">Try Again</button>
+  </div>
+} @else if (structure(); as structure) {
+  @if (structure.comment; as comment) {
+    <p class="comment">{{ comment }}</p>
+  }
+  <app-structure-section
+    heading="Columns"
+    [count]="structure.columns.length"
+    emptyText="No columns."
+  >
+    <app-columns-table [columns]="structure.columns" />
+  </app-structure-section>
+
+  @if (isView()) {
+    @if (viewDefinition(); as definition) {
+      <app-ddl-block heading="Definition" [sql]="definition" [engine]="engine()" />
+    }
+    @if (structure.indexes.length > 0) {
+      <app-structure-section heading="Indexes" [count]="structure.indexes.length">
+        <app-indexes-table [indexes]="structure.indexes" />
+      </app-structure-section>
+    }
+    @if (structure.triggers.length > 0) {
+      <app-structure-section heading="Triggers" [count]="structure.triggers.length">
+        <app-triggers-table [triggers]="structure.triggers" [table]="tab().table" />
+      </app-structure-section>
+    }
+  } @else {
+    <app-structure-section
+      heading="Foreign Keys"
+      [count]="structure.foreignKeys.length"
+      emptyText="No foreign keys."
+    >
+      <app-keys-table direction="outgoing" [keys]="structure.foreignKeys" />
+    </app-structure-section>
+    <app-structure-section
+      heading="Referenced By"
+      [count]="structure.referencedBy.length"
+      emptyText="No foreign keys point to this table."
+    >
+      <app-keys-table direction="incoming" [keys]="structure.referencedBy" />
+    </app-structure-section>
+    <app-structure-section
+      heading="Indexes"
+      [count]="structure.indexes.length"
+      emptyText="No indexes."
+    >
+      <app-indexes-table [indexes]="structure.indexes" />
+    </app-structure-section>
+    <!-- The primary key and unique constraints are already in Indexes (key icon, Unique); only checks are left. -->
+    <app-structure-section
+      heading="Checks"
+      [count]="constraints().length"
+      emptyText="No check constraints."
+    >
+      <app-constraints-table [constraints]="constraints()" />
+    </app-structure-section>
+    <app-structure-section
+      heading="Triggers"
+      [count]="structure.triggers.length"
+      emptyText="No triggers."
+    >
+      <app-triggers-table [triggers]="structure.triggers" [table]="tab().table" />
+    </app-structure-section>
+  }
+
+  <app-ddl-block heading="DDL" [sql]="structure.ddl" [engine]="engine()" />
+} @else {
+  <p class="state note" role="status">
+    <svg lucideLoaderCircle class="spinner" aria-hidden="true"></svg>
+    Loading the structure of {{ tab().table.table }}…
+  </p>
+}

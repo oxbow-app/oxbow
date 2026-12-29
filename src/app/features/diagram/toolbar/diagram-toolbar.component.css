@@ -1,0 +1,106 @@
+:host {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+/* Only the schema name and the filter give way; buttons and the zoom keep their size. */
+:host > * {
+  flex-shrink: 0;
+}
+
+.path {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--space-1);
+  /* Keeps a few characters of the schema name readable. */
+  min-inline-size: calc(var(--size-icon-sm) + 6ch);
+  white-space: nowrap;
+}
+
+.kind {
+  flex: none;
+  color: var(--color-kind-schema);
+}
+
+.schema {
+  overflow: hidden;
+  color: var(--color-text-strong);
+  font-weight: var(--weight-semibold);
+  text-overflow: ellipsis;
+}
+
+.filter {
+  display: flex;
+  /* Shrinks before the schema name, down to a width that still fits a table name. */
+  flex: 0 1 12rem;
+  /* Wide enough for the whole "Table name" placeholder, never narrower. */
+  min-inline-size: 7.5rem;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-icon);
+}
+
+.icon {
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+.pressed {
+  background: var(--color-bg-selected);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.zoom {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.zoom-level {
+  min-inline-size: var(--size-icon);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/*
+ * A narrowing toolbar gives way in order, like the query and table toolbars: the schema name is cut first (above,
+ * never under a few characters), the filter shrinks to its placeholder, then the buttons drop their words, keeping
+ * the icon and the tooltip, and the controls sit closer. The window keeps enough room for this compact form (the
+ * sidebar gives way), so nothing has to scroll.
+ */
+@container window-toolbar (inline-size < 62rem) {
+  :host {
+    gap: var(--space-2);
+  }
+
+  /* Alone in sight, the icon is centered again (the selector outweighs the button's own optical rule). */
+  button > svg:first-child:not(:last-child) {
+    margin-inline-start: 0;
+  }
+
+  .label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* The export sheet opens as a modal dialog; out of the flex row, it takes no gap and moves no button. */
+app-diagram-export-sheet {
+  position: absolute;
+}

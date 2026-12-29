@@ -1,0 +1,91 @@
+<section class="section" [attr.aria-labelledby]="id + '-title'">
+  <div class="section-head">
+    <h3 class="section-title" [id]="id + '-title'">Foreign Keys</h3>
+    <button
+      oxIconButton
+      label="Add Foreign Key"
+      [disabled]="locked() || adding()"
+      (click)="startAdding()"
+    >
+      <svg lucidePlus aria-hidden="true"></svg>
+    </button>
+  </div>
+  @if (keys().length === 0 && !adding()) {
+    <p class="empty">No foreign keys.</p>
+  }
+  <ul class="rows">
+    @for (entry of keys(); track entry.key.name) {
+      <li class="row" [attr.data-mark]="entry.mark">
+        <span class="row-text" [title]="entry.key.name">
+          <span class="row-name">{{ entry.key.columns.join(', ') }}</span>
+          <span class="row-detail">
+            → {{ entry.key.referencedTable }} ({{ entry.key.referencedColumns.join(', ') }})
+          </span>
+        </span>
+        <button
+          oxIconButton
+          [label]="'Drop Foreign Key ' + entry.key.name"
+          [disabled]="locked() || entry.mark === 'dropped'"
+          (click)="drop(entry.key.name)"
+        >
+          <svg lucideTrash2 aria-hidden="true"></svg>
+        </button>
+      </li>
+    }
+  </ul>
+  @if (adding()) {
+    <form
+      class="form"
+      novalidate
+      aria-label="Add Foreign Key"
+      (submit)="add($event)"
+      (keydown.escape)="adding.set(false)"
+    >
+      <label class="label" [for]="id + '-column'">Column</label>
+      <select oxPopupButton [id]="id + '-column'" [formField]="form.column">
+        <option value="" disabled>Choose…</option>
+        @for (column of table().columns; track column.name) {
+          <option [value]="column.name">{{ column.name }}</option>
+        }
+      </select>
+      <ox-field-error class="full" [field]="form.column" />
+      <label class="label" [for]="id + '-table'">References</label>
+      <select
+        oxPopupButton
+        [id]="id + '-table'"
+        [formField]="form.referencedTable"
+        (change)="pickTable($event)"
+      >
+        <option value="" disabled>Choose…</option>
+        @for (target of targets(); track target.name) {
+          <option [value]="target.name">{{ target.name }}</option>
+        }
+      </select>
+      <ox-field-error class="full" [field]="form.referencedTable" />
+      <label class="label" [for]="id + '-target-column'">Column</label>
+      <select oxPopupButton [id]="id + '-target-column'" [formField]="form.referencedColumn">
+        <option value="" disabled>Choose…</option>
+        @for (column of targetColumns(); track column.name) {
+          <option [value]="column.name">{{ column.name }}</option>
+        }
+      </select>
+      <ox-field-error class="full" [field]="form.referencedColumn" />
+      <label class="label" [for]="id + '-on-delete'">On Delete</label>
+      <select oxPopupButton [id]="id + '-on-delete'" [formField]="form.onDelete">
+        @for (action of actions; track action.value) {
+          <option [value]="action.value">{{ action.label }}</option>
+        }
+      </select>
+      <label class="label" [for]="id + '-on-update'">On Update</label>
+      <select oxPopupButton [id]="id + '-on-update'" [formField]="form.onUpdate">
+        @for (action of actions; track action.value) {
+          <option [value]="action.value">{{ action.label }}</option>
+        }
+      </select>
+      <div class="actions">
+        <button oxButton oxKeepFocus (click)="adding.set(false)">Cancel</button>
+        <button oxButton variant="primary" type="submit">Add</button>
+      </div>
+    </form>
+  }
+</section>

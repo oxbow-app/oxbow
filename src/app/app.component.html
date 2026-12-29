@@ -1,0 +1,118 @@
+@if (settingsWindow) {
+  @defer (on immediate) {
+    <app-settings-window />
+  }
+} @else if (sessionState.inWorkspace()) {
+  <!-- The workspace (tree, tabs, editor wiring) loads after the start screen paints. At startup it shows the
+       connection of last time while its session opens: the saved queries and their tabs are usable at once. -->
+  @defer (on immediate) {
+    <app-window-shell
+      [(sidebarFilter)]="schemaFilter"
+      (newQuery)="newQuery()"
+      (renameQuery)="renameQuery($event)"
+    >
+      <app-sidebar
+        shellSidebar
+        [sessionId]="sessionState.sessionId()"
+        [filter]="schemaFilter()"
+        (openTable)="openTable($event)"
+        (openStructure)="openStructure($event)"
+        (openDiagram)="tabs.openDiagram($event)"
+      />
+
+      @if (activeQueryTab(); as tab) {
+        <app-query-toolbar shellToolbar [tab]="tab" />
+      }
+      @if (activeTableTab(); as tab) {
+        <app-table-toolbar shellToolbar [tab]="tab" />
+      }
+      @if (activeDiagramTab(); as tab) {
+        <app-diagram-toolbar shellToolbar [tab]="tab" />
+      }
+      @if (activeDefinitionTab(); as tab) {
+        <app-definition-toolbar shellToolbar [tab]="tab" />
+      }
+
+      <app-result-status shellStatus />
+      <app-selection-summary shellStatusEnd />
+      <app-status-export shellStatusEnd />
+
+      <ng-template shellTabContent let-tab>
+        @if (tab.kind === 'query') {
+          <app-query-tab [tab]="tab" />
+        } @else if (!sessionState.connected()) {
+          <!-- The other tabs read the database, so they wait for the session. -->
+          <app-tab-connecting />
+        } @else {
+          @switch (tab.kind) {
+            @case ('table') {
+              <app-table-tab [tab]="tab" />
+            }
+            @case ('diagram') {
+              <app-diagram-tab [tab]="tab" />
+            }
+            @case ('definition') {
+              <app-definition-tab [tab]="tab" />
+            }
+            @case ('agent') {
+              @if (sessionState.connection(); as connection) {
+                <app-agent-connection [connectionId]="connection.id" />
+              }
+            }
+            @case ('server') {
+              @if (tab.page === 'processes') {
+                <app-processes-tab [tabId]="tab.id" />
+              } @else {
+                <app-users-tab />
+              }
+            }
+            @case ('search') {
+              <app-data-search-tab />
+            }
+          }
+        }
+      </ng-template>
+      <app-no-tabs shellEmpty (newQuery)="newQuery()" />
+    </app-window-shell>
+  }
+  @if (openAnything.showing()) {
+    @defer (on immediate) {
+      <app-open-anything-palette />
+    }
+  }
+  @if (imports.request(); as request) {
+    @defer (on immediate) {
+      <app-import-sheet [request]="request" />
+    }
+  }
+  @if (sessionState.sessionId(); as sessionId) {
+    @if (sessionState.connection(); as connection) {
+      @switch (backups.showing()) {
+        @case ('backup') {
+          @defer (on immediate) {
+            <app-backup-sheet [sessionId]="sessionId" [engine]="connection.engine" />
+          }
+        }
+        @case ('restore') {
+          @defer (on immediate) {
+            <app-restore-sheet [sessionId]="sessionId" [connection]="connection" />
+          }
+        }
+      }
+    }
+  }
+} @else if (lastConnection.reopening()) {
+  <app-startup-connecting />
+} @else {
+  <app-connections-home />
+}
+
+@if (!settingsWindow) {
+  <!-- Agent proposals for a connection or database other than the window's; see AgentProposalsService. -->
+  <app-waiting-proposals />
+  <!-- A new version of Oxbow; see UpdatesService. -->
+  <app-update-notice />
+  @if (keyboardShortcuts.showing()) {
+    <app-keyboard-shortcuts-sheet (dismissed)="keyboardShortcuts.showing.set(false)" />
+  }
+}

@@ -1,0 +1,38 @@
+:host {
+  display: block;
+  min-inline-size: 0;
+  font-size: var(--text-sm);
+}
+
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.select {
+  inline-size: 100%;
+  color: var(--color-text-muted);
+  text-overflow: ellipsis;
+}
+
+.select:hover:not(:disabled) {
+  color: var(--color-text);
+}
+
+.system {
+  color: var(--color-text-muted);
+}
+
+.chevrons {
+  position: absolute;
+  inset-inline-end: var(--space-1);
+  color: var(--color-icon);
+  pointer-events: none;
+}
+
+.error {
+  margin: var(--space-1) var(--space-2) 0;
+  color: var(--color-danger);
+}

@@ -1,0 +1,18 @@
+<ox-sheet [heading]="heading()" (dismissed)="cancelled.emit()">
+  <form class="form" novalidate [attr.aria-label]="heading()" (submit)="confirm($event)">
+    <label class="label" for="group-name-sheet-name">Name</label>
+    <input id="group-name-sheet-name" oxTextField [formField]="form.name" />
+    <ox-field-error class="field-error" [field]="form.name" />
+    @if (error(); as error) {
+      <p class="error" role="alert">{{ error }}</p>
+    }
+    <div sheetActions>
+      <button oxButton oxKeepFocus type="button" [disabled]="busy()" (click)="cancelled.emit()">
+        Cancel
+      </button>
+      <button oxButton variant="primary" type="submit" [disabled]="busy()">
+        {{ confirmLabel() }}
+      </button>
+    </div>
+  </form>
+</ox-sheet>

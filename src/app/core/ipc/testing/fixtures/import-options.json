@@ -1,0 +1,42 @@
+[
+  {
+    "emptyAsNull": true,
+    "encoding": null,
+    "format": null,
+    "headerRow": true,
+    "separator": null,
+    "sheet": null
+  },
+  {
+    "emptyAsNull": false,
+    "encoding": "windows1252",
+    "format": "excel",
+    "headerRow": false,
+    "separator": "semicolon",
+    "sheet": "People"
+  },
+  {
+    "emptyAsNull": true,
+    "encoding": "utf16",
+    "format": "tsv",
+    "headerRow": true,
+    "separator": "tab",
+    "sheet": null
+  },
+  {
+    "emptyAsNull": true,
+    "encoding": null,
+    "format": "json",
+    "headerRow": true,
+    "separator": "pipe",
+    "sheet": null
+  },
+  {
+    "emptyAsNull": true,
+    "encoding": "utf8",
+    "format": "csv",
+    "headerRow": true,
+    "separator": "comma",
+    "sheet": null
+  }
+]

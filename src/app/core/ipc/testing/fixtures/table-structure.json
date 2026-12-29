@@ -1,0 +1,407 @@
+[
+  {
+    "checks": [
+      {
+        "expression": "price > 0::numeric",
+        "name": "orders_price_check"
+      }
+    ],
+    "columns": [
+      {
+        "collation": null,
+        "comment": null,
+        "dataType": "integer",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "isPrimaryKey": true,
+        "name": "tenant_id",
+        "nullable": false,
+        "onUpdate": null
+      },
+      {
+        "collation": null,
+        "comment": null,
+        "dataType": "bigint",
+        "default": null,
+        "generated": null,
+        "identity": "byDefault",
+        "isPrimaryKey": true,
+        "name": "id",
+        "nullable": false,
+        "onUpdate": null
+      },
+      {
+        "collation": "C",
+        "comment": null,
+        "dataType": "character varying(40)",
+        "default": "'new'::character varying",
+        "generated": null,
+        "identity": null,
+        "isPrimaryKey": false,
+        "name": "code",
+        "nullable": false,
+        "onUpdate": null
+      },
+      {
+        "collation": null,
+        "comment": "Unit price",
+        "dataType": "numeric(10,2)",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "isPrimaryKey": false,
+        "name": "price",
+        "nullable": false,
+        "onUpdate": null
+      },
+      {
+        "collation": null,
+        "comment": null,
+        "dataType": "numeric(12,2)",
+        "default": null,
+        "generated": {
+          "expression": "price * 2::numeric",
+          "stored": true
+        },
+        "identity": null,
+        "isPrimaryKey": false,
+        "name": "total",
+        "nullable": true,
+        "onUpdate": null
+      },
+      {
+        "collation": null,
+        "comment": null,
+        "dataType": "timestamp(3)",
+        "default": "CURRENT_TIMESTAMP(3)",
+        "generated": null,
+        "identity": null,
+        "isPrimaryKey": false,
+        "name": "updated_at",
+        "nullable": true,
+        "onUpdate": "CURRENT_TIMESTAMP(3)"
+      }
+    ],
+    "comment": "Customer orders",
+    "ddl": "CREATE TABLE public.orders (\n    tenant_id integer NOT NULL\n);",
+    "foreignKeys": [
+      {
+        "columns": ["tenant_id"],
+        "name": "orders_tenant_id_fkey",
+        "onDelete": "restrict",
+        "onUpdate": "cascade",
+        "referencedColumns": ["id"],
+        "referencedSchema": "public",
+        "referencedTable": "tenants",
+        "schema": "public",
+        "table": "orders"
+      }
+    ],
+    "indexes": [
+      {
+        "columns": ["tenant_id", "code"],
+        "method": "btree",
+        "name": "orders_code_key",
+        "predicate": null,
+        "primary": false,
+        "unique": true
+      },
+      {
+        "columns": ["created_at DESC"],
+        "method": "btree",
+        "name": "orders_open_idx",
+        "predicate": "status = 'open'::text",
+        "primary": false,
+        "unique": false
+      },
+      {
+        "columns": ["tenant_id", "id"],
+        "method": "btree",
+        "name": "orders_pkey",
+        "predicate": null,
+        "primary": true,
+        "unique": true
+      }
+    ],
+    "kind": "table",
+    "name": "orders",
+    "primaryKey": {
+      "columns": ["tenant_id", "id"],
+      "name": "orders_pkey"
+    },
+    "referencedBy": [
+      {
+        "columns": ["tenant_id", "order_id"],
+        "name": "order_lines_order_fkey",
+        "onDelete": "setNull",
+        "onUpdate": "noAction",
+        "referencedColumns": ["tenant_id", "id"],
+        "referencedSchema": "public",
+        "referencedTable": "orders",
+        "schema": "public",
+        "table": "order_lines"
+      }
+    ],
+    "schema": "public",
+    "triggers": [
+      {
+        "definition": "CREATE TRIGGER orders_touch BEFORE INSERT OR UPDATE ON public.orders FOR EACH ROW EXECUTE FUNCTION public.touch()",
+        "events": ["insert", "update"],
+        "forEachRow": true,
+        "name": "orders_touch",
+        "timing": "before"
+      }
+    ],
+    "uniques": [
+      {
+        "columns": ["tenant_id", "code"],
+        "name": "orders_code_key"
+      }
+    ],
+    "viewDefinition": null
+  },
+  {
+    "checks": [
+      {
+        "expression": "price > 0::numeric",
+        "name": "orders_price_check"
+      }
+    ],
+    "columns": [
+      {
+        "collation": null,
+        "comment": null,
+        "dataType": "integer",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "isPrimaryKey": true,
+        "name": "tenant_id",
+        "nullable": false,
+        "onUpdate": null
+      },
+      {
+        "collation": null,
+        "comment": null,
+        "dataType": "bigint",
+        "default": null,
+        "generated": null,
+        "identity": "autoIncrement",
+        "isPrimaryKey": true,
+        "name": "id",
+        "nullable": false,
+        "onUpdate": null
+      },
+      {
+        "collation": "C",
+        "comment": null,
+        "dataType": "character varying(40)",
+        "default": "'new'::character varying",
+        "generated": null,
+        "identity": null,
+        "isPrimaryKey": false,
+        "name": "code",
+        "nullable": false,
+        "onUpdate": null
+      },
+      {
+        "collation": null,
+        "comment": "Unit price",
+        "dataType": "numeric(10,2)",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "isPrimaryKey": false,
+        "name": "price",
+        "nullable": false,
+        "onUpdate": null
+      },
+      {
+        "collation": null,
+        "comment": null,
+        "dataType": "numeric(12,2)",
+        "default": null,
+        "generated": {
+          "expression": "(`price` * 2)",
+          "stored": false
+        },
+        "identity": null,
+        "isPrimaryKey": false,
+        "name": "total",
+        "nullable": true,
+        "onUpdate": null
+      },
+      {
+        "collation": null,
+        "comment": null,
+        "dataType": "timestamp(3)",
+        "default": "CURRENT_TIMESTAMP(3)",
+        "generated": null,
+        "identity": null,
+        "isPrimaryKey": false,
+        "name": "updated_at",
+        "nullable": true,
+        "onUpdate": "CURRENT_TIMESTAMP(3)"
+      }
+    ],
+    "comment": "Customer orders",
+    "ddl": "CREATE TABLE public.orders (\n    tenant_id integer NOT NULL\n);",
+    "foreignKeys": [
+      {
+        "columns": ["tenant_id"],
+        "name": "orders_tenant_id_fkey",
+        "onDelete": "setDefault",
+        "onUpdate": "cascade",
+        "referencedColumns": ["id"],
+        "referencedSchema": "public",
+        "referencedTable": "tenants",
+        "schema": "public",
+        "table": "orders"
+      }
+    ],
+    "indexes": [
+      {
+        "columns": ["tenant_id", "code"],
+        "method": "btree",
+        "name": "orders_code_key",
+        "predicate": null,
+        "primary": false,
+        "unique": true
+      },
+      {
+        "columns": ["created_at DESC"],
+        "method": "btree",
+        "name": "orders_open_idx",
+        "predicate": "status = 'open'::text",
+        "primary": false,
+        "unique": false
+      },
+      {
+        "columns": ["tenant_id", "id"],
+        "method": "btree",
+        "name": "orders_pkey",
+        "predicate": null,
+        "primary": true,
+        "unique": true
+      }
+    ],
+    "kind": "table",
+    "name": "orders",
+    "primaryKey": {
+      "columns": ["tenant_id", "id"],
+      "name": "orders_pkey"
+    },
+    "referencedBy": [
+      {
+        "columns": ["tenant_id", "order_id"],
+        "name": "order_lines_order_fkey",
+        "onDelete": "setNull",
+        "onUpdate": "noAction",
+        "referencedColumns": ["tenant_id", "id"],
+        "referencedSchema": "public",
+        "referencedTable": "orders",
+        "schema": "public",
+        "table": "order_lines"
+      }
+    ],
+    "schema": "public",
+    "triggers": [
+      {
+        "definition": "CREATE TRIGGER orders_touch BEFORE INSERT OR UPDATE ON public.orders FOR EACH ROW EXECUTE FUNCTION public.touch()",
+        "events": ["delete"],
+        "forEachRow": true,
+        "name": "orders_touch",
+        "timing": "after"
+      },
+      {
+        "definition": "CREATE TRIGGER orders_audit AFTER TRUNCATE ON public.orders FOR EACH STATEMENT EXECUTE FUNCTION public.audit()",
+        "events": ["truncate"],
+        "forEachRow": false,
+        "name": "orders_audit",
+        "timing": "after"
+      }
+    ],
+    "uniques": [
+      {
+        "columns": ["tenant_id", "code"],
+        "name": "orders_code_key"
+      }
+    ],
+    "viewDefinition": null
+  },
+  {
+    "checks": [],
+    "columns": [
+      {
+        "collation": null,
+        "comment": null,
+        "dataType": "bigint",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "isPrimaryKey": false,
+        "name": "id",
+        "nullable": true,
+        "onUpdate": null
+      }
+    ],
+    "comment": null,
+    "ddl": "CREATE VIEW public.open_orders AS\nSELECT id\n   FROM orders\n  WHERE status = 'open'::text;",
+    "foreignKeys": [],
+    "indexes": [],
+    "kind": "view",
+    "name": "open_orders",
+    "primaryKey": null,
+    "referencedBy": [],
+    "schema": "public",
+    "triggers": [
+      {
+        "definition": "CREATE TRIGGER open_orders_insert INSTEAD OF INSERT ON public.open_orders FOR EACH ROW EXECUTE FUNCTION public.insert_order()",
+        "events": ["insert"],
+        "forEachRow": true,
+        "name": "open_orders_insert",
+        "timing": "insteadOf"
+      }
+    ],
+    "uniques": [],
+    "viewDefinition": " SELECT id\n   FROM orders\n  WHERE status = 'open'::text;"
+  },
+  {
+    "checks": [],
+    "columns": [
+      {
+        "collation": null,
+        "comment": null,
+        "dataType": "bigint",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "isPrimaryKey": false,
+        "name": "id",
+        "nullable": true,
+        "onUpdate": null
+      }
+    ],
+    "comment": null,
+    "ddl": "CREATE VIEW public.open_orders AS\nSELECT id\n   FROM orders\n  WHERE status = 'open'::text;",
+    "foreignKeys": [],
+    "indexes": [],
+    "kind": "materializedView",
+    "name": "open_orders",
+    "primaryKey": null,
+    "referencedBy": [],
+    "schema": "public",
+    "triggers": [
+      {
+        "definition": "CREATE TRIGGER open_orders_insert INSTEAD OF INSERT ON public.open_orders FOR EACH ROW EXECUTE FUNCTION public.insert_order()",
+        "events": ["insert"],
+        "forEachRow": true,
+        "name": "open_orders_insert",
+        "timing": "insteadOf"
+      }
+    ],
+    "uniques": [],
+    "viewDefinition": " SELECT id\n   FROM orders\n  WHERE status = 'open'::text;"
+  }
+]

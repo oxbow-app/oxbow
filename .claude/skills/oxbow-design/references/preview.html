@@ -1,0 +1,591 @@
+<title>Oxbow Design Language</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a reference sheet — one realistic app window first, then the parts it is built from. */
+:root {
+  color-scheme: light;
+  --color-bg-content: #ffffff;
+  --color-bg-chrome: #f4f6f7;
+  --color-bg-hover: #e9edef;
+  --color-bg-selected: #e1e7ea;
+  --color-bg-control: #eef1f2;
+  --color-bg-input: #ffffff;
+  --color-bg-popover: #ffffff;
+  --color-border: #dfe4e7;
+  --color-border-strong: #c9d0d5;
+  --color-text: #1d2327;
+  --color-text-strong: #0b0f12;
+  --color-text-muted: #66717a;
+  --color-text-faint: #9aa4ab;
+  --color-icon: #7d878e;
+  --color-accent: #0e7f8a;
+  --color-accent-hover: #0b6d77;
+  --color-accent-text: #0b6d77;
+  --color-on-accent: #ffffff;
+  --color-accent-soft: rgb(14 127 138 / 0.1);
+  --color-focus-ring: rgb(14 127 138 / 0.45);
+  --color-kind-table: #2f6fd6;
+  --color-kind-view: #7a5ad8;
+  --color-kind-query: #c2410c;
+  --color-kind-schema: #0e7f8a;
+  --color-edited-bg: rgb(217 119 6 / 0.12);
+  --color-edited-border: #d97706;
+  --color-deleted-bg: rgb(220 38 38 / 0.09);
+  --color-deleted-border: #dc2626;
+  --color-inserted-bg: rgb(22 163 74 / 0.1);
+  --color-inserted-border: #16a34a;
+  --color-success: #16a34a;
+  --color-warning: #b45309;
+  --color-danger: #dc2626;
+  --syntax-keyword: #0a7480;
+  --syntax-function: #3b5bdb;
+  --syntax-string: #946200;
+  --syntax-number: #b4502a;
+  --syntax-type: #2f7d3d;
+  --syntax-comment: #7d878e;
+  --syntax-operator: #66717a;
+  --syntax-null: #9aa4ab;
+  --gutter-text: #a7b0b6;
+  --gutter-text-active: #1d2327;
+  --color-selection-focused: var(--color-accent);
+  --color-selection-unfocused: #dcdfe2;
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-lg: 15px;
+  --leading-ui: 1.35;
+  --leading-code: 22px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --size-row: 28px;
+  --size-grid-row: 30px;
+  --size-control: 26px;
+  --size-icon: 16px;
+  --size-icon-sm: 14px;
+  --size-titlebar: 38px;
+  --size-tabbar: 38px;
+  --size-toolbar: 44px;
+  --size-statusbar: 30px;
+  --size-sidebar: 280px;
+  --size-sidebar-min: 220px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --border-width: 1px;
+  --border-hairline: 0.5px;
+  --shadow-control: 0 0.5px 1px rgb(15 23 30 / 0.12);
+  --shadow-popover: 0 0 0 0.5px rgb(15 23 30 / 0.12), 0 8px 24px rgb(15 23 30 / 0.14);
+  --duration-fast: 120ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg-content: #111416;
+    --color-bg-chrome: #161a1d;
+    --color-bg-hover: #1d2226;
+    --color-bg-selected: #232a2f;
+    --color-bg-control: #22282c;
+    --color-bg-input: #14181b;
+    --color-bg-popover: #1b2024;
+    --color-border: #252b30;
+    --color-border-strong: #343c42;
+    --color-text: #d5dadd;
+    --color-text-strong: #f4f7f8;
+    --color-text-muted: #8b959c;
+    --color-text-faint: #58626a;
+    --color-icon: #7b858c;
+    --color-accent: #117d88;
+    --color-accent-hover: #138a96;
+    --color-accent-text: #4cc6d1;
+    --color-accent-soft: rgb(76 198 209 / 0.14);
+    --color-focus-ring: rgb(76 198 209 / 0.5);
+    --color-kind-table: #6c9ef0;
+    --color-kind-view: #a58df0;
+    --color-kind-query: #f08a5d;
+    --color-kind-schema: #4cc6d1;
+    --color-edited-bg: rgb(245 176 66 / 0.14);
+    --color-edited-border: #e3a13d;
+    --color-deleted-bg: rgb(240 98 98 / 0.13);
+    --color-deleted-border: #e06363;
+    --color-inserted-bg: rgb(95 184 107 / 0.13);
+    --color-inserted-border: #5fb86b;
+    --color-success: #5fb86b;
+    --color-warning: #e3a13d;
+    --color-danger: #e06363;
+    --syntax-keyword: #5cc8d2;
+    --syntax-function: #9fb7ff;
+    --syntax-string: #d6b16a;
+    --syntax-number: #e08f6a;
+    --syntax-type: #8fd19e;
+    --syntax-comment: #6b767e;
+    --syntax-operator: #8b959c;
+    --syntax-null: #58626a;
+    --gutter-text: #4f585f;
+    --gutter-text-active: #b9c1c6;
+    --color-selection-unfocused: #2c3237;
+    --shadow-control: 0 0.5px 1px rgb(0 0 0 / 0.4);
+    --shadow-popover: 0 0 0 0.5px rgb(255 255 255 / 0.08), 0 8px 24px rgb(0 0 0 / 0.5);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg-content: #111416;
+  --color-bg-chrome: #161a1d;
+  --color-bg-hover: #1d2226;
+  --color-bg-selected: #232a2f;
+  --color-bg-control: #22282c;
+  --color-bg-input: #14181b;
+  --color-bg-popover: #1b2024;
+  --color-border: #252b30;
+  --color-border-strong: #343c42;
+  --color-text: #d5dadd;
+  --color-text-strong: #f4f7f8;
+  --color-text-muted: #8b959c;
+  --color-text-faint: #58626a;
+  --color-icon: #7b858c;
+  --color-accent: #117d88;
+  --color-accent-hover: #138a96;
+  --color-accent-text: #4cc6d1;
+  --color-accent-soft: rgb(76 198 209 / 0.14);
+  --color-focus-ring: rgb(76 198 209 / 0.5);
+  --color-kind-table: #6c9ef0;
+  --color-kind-view: #a58df0;
+  --color-kind-query: #f08a5d;
+  --color-kind-schema: #4cc6d1;
+  --color-edited-bg: rgb(245 176 66 / 0.14);
+  --color-edited-border: #e3a13d;
+  --color-deleted-bg: rgb(240 98 98 / 0.13);
+  --color-deleted-border: #e06363;
+  --color-inserted-bg: rgb(95 184 107 / 0.13);
+  --color-inserted-border: #5fb86b;
+  --color-success: #5fb86b;
+  --color-warning: #e3a13d;
+  --color-danger: #e06363;
+  --syntax-keyword: #5cc8d2;
+  --syntax-function: #9fb7ff;
+  --syntax-string: #d6b16a;
+  --syntax-number: #e08f6a;
+  --syntax-type: #8fd19e;
+  --syntax-comment: #6b767e;
+  --syntax-operator: #8b959c;
+  --syntax-null: #58626a;
+  --gutter-text: #4f585f;
+  --gutter-text-active: #b9c1c6;
+  --color-selection-unfocused: #2c3237;
+  --shadow-control: 0 0.5px 1px rgb(0 0 0 / 0.4);
+  --shadow-popover: 0 0 0 0.5px rgb(255 255 255 / 0.08), 0 8px 24px rgb(0 0 0 / 0.5);
+}
+
+body {
+  background: var(--color-bg-chrome);
+  color: var(--color-text);
+  font: var(--text-md)/var(--leading-ui) var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+.page { max-width: 1180px; margin: 0 auto; display: grid; gap: 48px; }
+.mono { font-family: var(--font-mono); }
+.num { font-variant-numeric: tabular-nums; }
+svg.i { inline-size: var(--size-icon); block-size: var(--size-icon); flex: none; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+svg.i.sm { inline-size: var(--size-icon-sm); block-size: var(--size-icon-sm); }
+
+/* Page header */
+.masthead { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.masthead svg { inline-size: 44px; block-size: 44px; }
+.masthead h1 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; color: var(--color-text-strong); text-wrap: balance; }
+.masthead p { margin: 2px 0 0; color: var(--color-text-muted); max-width: 62ch; }
+section > h2 { margin: 0 0 6px; font-size: var(--text-lg); font-weight: 600; color: var(--color-text-strong); text-wrap: balance; }
+section > p.lede { margin: 0 0 16px; color: var(--color-text-muted); max-width: 70ch; }
+.note { font-size: var(--text-sm); color: var(--color-text-faint); margin-top: 10px; }
+
+/* Window */
+.scroller { overflow-x: auto; padding: 4px 4px 28px; margin: -4px; }
+.window {
+  inline-size: 1120px; block-size: 680px;
+  display: grid; grid-template-columns: var(--size-sidebar) 1fr;
+  border-radius: 12px; overflow: hidden;
+  background: var(--color-bg-content);
+  box-shadow: 0 0 0 0.5px var(--color-border-strong), 0 24px 60px rgb(0 0 0 / 0.18);
+}
+.sidebar { background: var(--color-bg-chrome); border-right: var(--border-width) solid var(--color-border); display: grid; grid-template-rows: var(--size-titlebar) auto auto 1fr auto; min-height: 0; }
+.traffic { display: flex; gap: 8px; align-items: center; padding-left: 14px; }
+.traffic span { inline-size: 12px; block-size: 12px; border-radius: 50%; background: #ff5f57; box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.15); }
+.traffic span:nth-child(2) { background: #febc2e; }
+.traffic span:nth-child(3) { background: #28c840; }
+.conn { display: flex; align-items: center; gap: 8px; padding: 0 12px 8px 14px; }
+.conn .db { color: var(--color-kind-schema); }
+.conn strong { color: var(--color-text-strong); font-weight: 600; }
+.conn small { color: var(--color-text-muted); font-size: var(--text-sm); }
+.conn .spacer { flex: 1; }
+.iconbtn { inline-size: var(--size-control); block-size: var(--size-control); display: inline-grid; place-items: center; border-radius: var(--radius-sm); color: var(--color-icon); border: 0; background: none; padding: 0; }
+.iconbtn:hover { background: var(--color-bg-hover); }
+.search { margin: 0 12px 10px; display: flex; align-items: center; gap: 6px; block-size: var(--size-control); padding: 0 8px; border-radius: var(--radius-md); background: var(--color-bg-input); border: var(--border-hairline) solid var(--color-border-strong); color: var(--color-text-faint); }
+.search kbd { margin-left: auto; font: inherit; font-size: var(--text-xs); }
+.tree { overflow: hidden; padding: 0 8px; display: grid; align-content: start; }
+.group { display: flex; align-items: center; gap: 6px; block-size: var(--size-row); padding: 0 8px 0 6px; font-size: var(--text-sm); font-weight: 500; color: var(--color-text-muted); }
+.group .count { font-variant-numeric: tabular-nums; color: var(--color-text-faint); font-weight: 400; }
+.group .spacer { flex: 1; }
+.row { display: flex; align-items: center; gap: 8px; block-size: var(--size-row); padding: 0 8px 0 22px; border-radius: var(--radius-md); white-space: nowrap; }
+.row:hover { background: var(--color-bg-hover); }
+.row.sel { background: var(--color-selection-unfocused); }
+.row .t { color: var(--color-kind-table); }
+.row .v { color: var(--color-kind-view); }
+.row .q { color: var(--color-kind-query); }
+.sidefoot { display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 14px; block-size: var(--size-statusbar); border-top: var(--border-width) solid var(--color-border); color: var(--color-text-muted); font-size: var(--text-sm); }
+
+.main { display: grid; grid-template-rows: var(--size-tabbar) var(--size-toolbar) 210px 1fr var(--size-statusbar); min-width: 0; position: relative; }
+.tabs { display: flex; background: var(--color-bg-chrome); border-bottom: var(--border-width) solid var(--color-border); }
+.tab { display: flex; align-items: center; gap: 8px; padding: 0 10px 0 14px; max-inline-size: 200px; border-right: var(--border-width) solid var(--color-border); color: var(--color-text-muted); }
+.tab.on { background: var(--color-bg-content); color: var(--color-text-strong); font-weight: 600; margin-bottom: -1px; }
+.tab .x { visibility: hidden; color: var(--color-icon); }
+.tab.on .x { visibility: visible; }
+.tab .q { color: var(--color-kind-query); }
+.tab .t { color: var(--color-kind-table); }
+.tab .s { color: var(--color-kind-schema); }
+.toolbar { display: flex; align-items: center; gap: 6px; padding: 0 12px; }
+.toolbar .spacer { flex: 1; }
+.crumb { color: var(--color-text-muted); font-size: var(--text-sm); display: flex; gap: 6px; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 6px; block-size: var(--size-control); padding: 0 10px; border-radius: var(--radius-md); font: inherit; color: var(--color-text); background: var(--color-bg-input); border: var(--border-hairline) solid var(--color-border-strong); box-shadow: var(--shadow-control); white-space: nowrap; }
+.btn.icon { padding: 0; inline-size: 30px; justify-content: center; color: var(--color-icon); }
+.btn.primary { background: var(--color-accent); color: var(--color-on-accent); border-color: transparent; font-weight: 500; }
+.btn.primary:hover { background: var(--color-accent-hover); }
+.btn.destructive { color: var(--color-danger); font-weight: 500; }
+.sheet .msg { margin: 0; color: var(--color-text); }
+.btn kbd { font: inherit; font-size: var(--text-xs); opacity: 0.75; }
+.btn.toggle-on { background: var(--color-accent-soft); color: var(--color-accent-text); border-color: transparent; box-shadow: none; }
+:root[data-theme="dark"] .btn:not(.primary):not(.toggle-on) { background: var(--color-bg-control); box-shadow: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn:not(.primary):not(.toggle-on) { background: var(--color-bg-control); box-shadow: none; } }
+
+.editor { display: grid; grid-template-columns: 44px 1fr; font: var(--text-md)/var(--leading-code) var(--font-mono); border-bottom: var(--border-width) solid var(--color-border); padding-top: 6px; overflow: hidden; }
+.gutter { text-align: right; padding-right: 12px; color: var(--gutter-text); font-variant-numeric: tabular-nums; }
+.gutter .cur { color: var(--gutter-text-active); }
+.code { white-space: pre; color: var(--color-text); }
+.code .ln.cur { background: var(--color-bg-hover); }
+.k { color: var(--syntax-keyword); } .f { color: var(--syntax-function); } .s { color: var(--syntax-string); }
+.n { color: var(--syntax-number); } .c { color: var(--syntax-comment); font-style: italic; } .o { color: var(--syntax-operator); } .ty { color: var(--syntax-type); }
+
+.grid { overflow: hidden; position: relative; }
+table { border-collapse: separate; border-spacing: 0; font: var(--text-md)/1 var(--font-mono); inline-size: 100%; table-layout: fixed; }
+th, td { block-size: var(--size-grid-row); padding: 0 8px; border-right: var(--border-width) solid var(--color-border); border-bottom: var(--border-width) solid var(--color-border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+th { font: 600 var(--text-md)/1 var(--font-ui); color: var(--color-text-strong); background: var(--color-bg-content); }
+th span.type { font-weight: 400; font-size: var(--text-sm); color: var(--color-text-faint); margin-left: 4px; }
+th .key { color: var(--color-edited-border); vertical-align: -3px; margin-right: 4px; }
+td.rn, th.rn { color: var(--color-text-faint); text-align: right; font-variant-numeric: tabular-nums; inline-size: 44px; font-family: var(--font-ui); font-size: var(--text-sm); }
+td { font-variant-numeric: tabular-nums; }
+td.id { color: var(--syntax-type); }
+td.money { color: var(--syntax-number); text-align: right; }
+td.null { color: var(--syntax-null); font-style: italic; }
+td.enum { color: var(--syntax-keyword); }
+td.edited { background: var(--color-edited-bg); box-shadow: inset 0 0 0 1px var(--color-edited-border); }
+tr.deleted td:not(.rn) { background: var(--color-deleted-bg); box-shadow: inset 0 1px 0 var(--color-deleted-border), inset 0 -1px 0 var(--color-deleted-border); text-decoration: line-through; text-decoration-color: var(--color-deleted-border); }
+tr.inserted td:not(.rn) { background: var(--color-inserted-bg); box-shadow: inset 0 1px 0 var(--color-inserted-border), inset 0 -1px 0 var(--color-inserted-border); }
+tr.selrow td { background: var(--color-accent-soft); }
+td.selcell { box-shadow: inset 0 0 0 1.5px var(--color-accent); }
+
+.pending { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 12px; border-radius: var(--radius-lg); background: var(--color-bg-popover); box-shadow: var(--shadow-popover); white-space: nowrap; }
+.pending b { font-weight: 600; color: var(--color-text-strong); margin-right: 6px; }
+.status { display: flex; align-items: center; gap: 14px; padding: 0 12px; background: var(--color-bg-chrome); border-top: var(--border-width) solid var(--color-border); color: var(--color-text-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.status .spacer { flex: 1; }
+.status span { display: inline-flex; align-items: center; gap: 5px; }
+
+/* Token swatches */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.sw { display: grid; grid-template-rows: 56px auto; border-radius: var(--radius-lg); overflow: hidden; background: var(--color-bg-content); box-shadow: 0 0 0 0.5px var(--color-border-strong); min-width: 0; }
+.sw i { display: block; }
+.sw div { padding: 8px 10px; display: grid; gap: 2px; }
+.sw b { font-weight: 600; font-size: var(--text-sm); color: var(--color-text-strong); }
+.sw code { font: var(--text-xs)/1.3 var(--font-mono); color: var(--color-text-muted); overflow-wrap: anywhere; }
+.groupname { margin: 20px 0 8px; font-size: var(--text-sm); font-weight: 500; color: var(--color-text-muted); }
+
+/* Components */
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.panel { background: var(--color-bg-content); border-radius: var(--radius-lg); box-shadow: 0 0 0 0.5px var(--color-border-strong); padding: 16px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+.panel h3 { margin: 0; font-size: var(--text-md); font-weight: 600; color: var(--color-text-strong); }
+.line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seg { display: inline-flex; padding: 2px; border-radius: var(--radius-md); background: var(--color-bg-control); gap: 2px; }
+.seg span { padding: 0 12px; block-size: 22px; display: inline-grid; place-items: center; border-radius: var(--radius-sm); color: var(--color-text-muted); }
+.seg span.on { background: var(--color-bg-input); color: var(--color-text-strong); box-shadow: var(--shadow-control), 0 0 0 0.5px var(--color-border-strong); font-weight: 500; }
+.switch { inline-size: 32px; block-size: 18px; border-radius: 9px; background: var(--color-border-strong); position: relative; flex: none; }
+.switch::after { content: ""; position: absolute; inset: 2px auto 2px 2px; inline-size: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.25); }
+.switch.on { background: var(--color-accent); }
+.switch.on::after { inset: 2px 2px 2px auto; }
+.popup { justify-content: space-between; min-inline-size: 150px; }
+.field { display: flex; align-items: center; block-size: var(--size-control); padding: 0 8px; border-radius: var(--radius-md); background: var(--color-bg-input); border: var(--border-hairline) solid var(--color-border-strong); color: var(--color-text); min-width: 0; }
+.field.focus { box-shadow: 0 0 0 3px var(--color-focus-ring); border-color: var(--color-accent); }
+.list { display: grid; gap: 2px; }
+.list .row { padding-left: 10px; }
+.list.focused .row.sel { background: var(--color-selection-focused); color: var(--color-on-accent); }
+.list.focused .row.sel svg { color: var(--color-on-accent); }
+.typescale { display: grid; gap: 8px; }
+.typescale div { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.typescale small { color: var(--color-text-faint); font-size: var(--text-xs); inline-size: 150px; font-family: var(--font-mono); }
+
+/* Sheet */
+.sheetwrap { position: relative; border-radius: var(--radius-lg); overflow: hidden; background: var(--color-bg-content); box-shadow: 0 0 0 0.5px var(--color-border-strong); padding: 0 16px 24px; display: grid; justify-items: center; }
+.sheetwrap .titlebar { position: absolute; inset: 0 0 auto; block-size: var(--size-titlebar); background: var(--color-bg-chrome); border-bottom: var(--border-width) solid var(--color-border); }
+.sheet { position: relative; margin-top: calc(var(--size-titlebar) + 32px); inline-size: min(360px, 100%); background: var(--color-bg-popover); border-radius: var(--radius-lg); box-shadow: var(--shadow-popover); padding: 16px; display: grid; gap: 12px; }
+.sheet h3 { margin: 0; font-size: var(--text-md); font-weight: 600; color: var(--color-text-strong); }
+.form { display: grid; grid-template-columns: 96px 1fr; gap: 8px 12px; align-items: center; }
+.form label { text-align: right; color: var(--color-text-muted); }
+.form .pair { display: grid; grid-template-columns: 1fr 72px; gap: 8px; min-width: 0; }
+.err { grid-column: 2; margin-top: -4px; color: var(--color-danger); font-size: var(--text-sm); }
+.actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.actions .left { margin-right: auto; }
+@media (max-width: 480px) { .form { grid-template-columns: 1fr; } .form label { text-align: left; } .err { grid-column: 1; } }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol>
+  <symbol id="i-view" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-query" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M10 13l-2 2 2 2M14 17l2-2-2-2"/></symbol>
+  <symbol id="i-schema" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect x="13" y="13" width="8" height="8" rx="2"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M8 16H3v5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-first" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></symbol>
+  <symbol id="i-last" viewBox="0 0 24 24"><path d="m13 17 5-5-5-5M6 17l5-5-5-5"/></symbol>
+  <symbol id="i-updown" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l4 2"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="m15 4 5 5L9 20H4v-5zM13 6l5 5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+  <symbol id="i-columns" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/></symbol>
+  <symbol id="i-rows" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+</svg>
+
+<main class="page">
+  <header class="masthead">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <rect width="48" height="48" rx="11" fill="var(--color-accent)"/>
+      <path d="M12 14c0 14 6 22 12 22s12-8 12-22" fill="none" stroke="var(--color-on-accent)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M17 14c0 9 3 15 7 15s7-6 7-15" fill="none" stroke="var(--color-on-accent)" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>Oxbow</h1>
+      <p>The design language for a desktop database client: dense, quiet and at home on its platform. Built from the tokens in <span class="mono">src/styles/tokens.css</span>; switch your system or viewer theme to see the light and dark variants.</p>
+    </div>
+  </header>
+
+  <section>
+    <h2>The main window</h2>
+    <p class="lede">A query tab with pending edits. Chrome (sidebar, tabs, status bar) sits on the darker neutral; content sits on the lighter one. Teal appears only where you act or where focus is. Example data.</p>
+    <div class="scroller">
+      <div class="window" role="img" aria-label="Mock of the Oxbow main window">
+        <aside class="sidebar">
+          <div class="traffic"><span></span><span></span><span></span></div>
+          <div class="conn">
+            <svg class="i db"><use href="#i-db"/></svg>
+            <div><strong>shop_dev</strong> <small>PostgreSQL 17</small></div>
+            <span class="spacer"></span>
+            <button class="iconbtn" aria-label="Refresh"><svg class="i"><use href="#i-refresh"/></svg></button>
+          </div>
+          <div class="search"><svg class="i sm"><use href="#i-search"/></svg>Filter tables<kbd>⌘F</kbd></div>
+          <div class="tree">
+            <div class="group"><svg class="i sm"><use href="#i-chevron"/></svg>Tables <span class="count">8</span><span class="spacer"></span><svg class="i sm"><use href="#i-plus"/></svg></div>
+            <div class="row"><svg class="i t"><use href="#i-table"/></svg>categories</div>
+            <div class="row"><svg class="i t"><use href="#i-table"/></svg>customers</div>
+            <div class="row"><svg class="i t"><use href="#i-table"/></svg>invoices</div>
+            <div class="row"><svg class="i t"><use href="#i-table"/></svg>order_items</div>
+            <div class="row sel"><svg class="i t"><use href="#i-table"/></svg>orders</div>
+            <div class="row"><svg class="i t"><use href="#i-table"/></svg>payments</div>
+            <div class="row"><svg class="i t"><use href="#i-table"/></svg>products</div>
+            <div class="row"><svg class="i t"><use href="#i-table"/></svg>shipments</div>
+            <div class="group"><svg class="i sm"><use href="#i-chevron"/></svg>Views <span class="count">2</span></div>
+            <div class="row"><svg class="i v"><use href="#i-view"/></svg>monthly_revenue</div>
+            <div class="row"><svg class="i v"><use href="#i-view"/></svg>open_orders</div>
+            <div class="group"><svg class="i sm"><use href="#i-chevron"/></svg>Queries <span class="count">3</span><span class="spacer"></span><svg class="i sm"><use href="#i-plus"/></svg></div>
+            <div class="row"><svg class="i q"><use href="#i-query"/></svg>Late shipments</div>
+            <div class="row"><svg class="i q"><use href="#i-query"/></svg>Top customers</div>
+            <div class="row"><svg class="i q"><use href="#i-query"/></svg>Refund audit</div>
+          </div>
+          <div class="sidefoot">Help &amp; Feedback<button class="iconbtn" aria-label="Settings"><svg class="i"><use href="#i-settings"/></svg></button></div>
+        </aside>
+
+        <div class="main">
+          <nav class="tabs">
+            <div class="tab"><svg class="i t"><use href="#i-table"/></svg>orders</div>
+            <div class="tab on"><svg class="i q"><use href="#i-query"/></svg>Late shipments<svg class="i sm x"><use href="#i-x"/></svg></div>
+            <div class="tab"><svg class="i s"><use href="#i-schema"/></svg>Schema</div>
+          </nav>
+          <div class="toolbar">
+            <span class="crumb">shop_dev <span>›</span> public</span>
+            <span class="spacer"></span>
+            <button class="btn icon" aria-label="History"><svg class="i"><use href="#i-history"/></svg></button>
+            <button class="btn icon" aria-label="Format SQL"><svg class="i"><use href="#i-wand"/></svg></button>
+            <button class="btn toggle-on icon" aria-label="Split view"><svg class="i"><use href="#i-columns"/></svg></button>
+            <button class="btn primary"><svg class="i sm" style="fill:currentColor;stroke:none"><use href="#i-play"/></svg>Run <kbd>⌘↵</kbd></button>
+          </div>
+          <div class="editor">
+            <div class="gutter"><div>1</div><div>2</div><div>3</div><div>4</div><div class="cur">5</div><div>6</div><div>7</div><div>8</div><div>9</div></div>
+            <div class="code"><div class="ln"><span class="c">-- Orders paid more than 5 days ago that have not shipped</span></div><div class="ln"><span class="k">SELECT</span> o.id, c.name <span class="k">AS</span> customer, o.total, o.status, o.created_at</div><div class="ln"><span class="k">FROM</span> orders o</div><div class="ln"><span class="k">JOIN</span> customers c <span class="k">ON</span> c.id <span class="o">=</span> o.customer_id</div><div class="ln cur"><span class="k">WHERE</span> o.status <span class="o">=</span> <span class="s">'paid'</span></div><div class="ln">  <span class="k">AND</span> o.created_at <span class="o">&lt;</span> <span class="f">now</span>() <span class="o">-</span> <span class="k">interval</span> <span class="s">'5 days'</span></div><div class="ln">  <span class="k">AND</span> o.shipped_at <span class="k">IS NULL</span></div><div class="ln"><span class="k">ORDER BY</span> o.created_at</div><div class="ln"><span class="k">LIMIT</span> <span class="n">100</span>;</div></div>
+          </div>
+          <div class="grid">
+            <table>
+              <colgroup><col style="width:44px"><col style="width:170px"><col style="width:170px"><col style="width:110px"><col style="width:120px"><col></colgroup>
+              <thead><tr><th class="rn">#</th><th><svg class="i sm key"><use href="#i-key"/></svg>id<span class="type">uuid</span></th><th>customer<span class="type">text</span></th><th>total<span class="type">numeric</span></th><th>status<span class="type">order_status</span></th><th>created_at<span class="type">timestamptz</span></th></tr></thead>
+              <tbody>
+                <tr><td class="rn">1</td><td class="id">0b9e4c2a-71d3-4f…</td><td>Lucía Fernández</td><td class="money">184.90</td><td class="enum">paid</td><td>2026-10-02 09:14:07+00</td></tr>
+                <tr><td class="rn">2</td><td class="id">1f3a77d0-0c2e-4b…</td><td class="edited">Mateo Rojas Díaz</td><td class="money">42.00</td><td class="enum">paid</td><td>2026-10-03 16:48:51+00</td></tr>
+                <tr><td class="rn">3</td><td class="id">2c81be95-9a40-41…</td><td>Valentina Soto</td><td class="money">1,260.35</td><td class="enum">paid</td><td>2026-10-05 11:02:33+00</td></tr>
+                <tr class="deleted"><td class="rn">4</td><td class="id">3e07d1f6-5b8c-4e…</td><td>Test Customer</td><td class="money">0.00</td><td class="enum">paid</td><td>2026-10-06 08:00:00+00</td></tr>
+                <tr><td class="rn">5</td><td class="id">4a6cf0b2-e215-49…</td><td>Joaquín Pérez</td><td class="money">96.50</td><td class="enum">paid</td><td class="null">NULL</td></tr>
+                <tr class="selrow"><td class="rn">6</td><td class="id">5d92a8e1-3f6b-40…</td><td>Camila Muñoz</td><td class="money">310.00</td><td class="enum">paid</td><td class="selcell">2026-10-09 19:27:12+00</td></tr>
+                <tr><td class="rn">7</td><td class="id">6b15e3c7-8d09-4a…</td><td>Benjamín Araya</td><td class="money">58.75</td><td class="enum">paid</td><td>2026-10-10 07:41:58+00</td></tr>
+                <tr class="inserted"><td class="rn">+</td><td class="id">default</td><td>Isidora Vega</td><td class="money">120.00</td><td class="enum">paid</td><td>now()</td></tr>
+              </tbody>
+            </table>
+            <div class="pending"><b>3 changes</b>
+              <button class="btn"><svg class="i sm"><use href="#i-eye"/></svg>Preview SQL</button>
+              <button class="btn"><svg class="i sm"><use href="#i-undo"/></svg>Discard</button>
+              <button class="btn primary"><svg class="i sm"><use href="#i-check"/></svg>Commit</button>
+            </div>
+          </div>
+          <footer class="status">
+            <span><svg class="i sm"><use href="#i-rows"/></svg>7 rows</span>
+            <span><svg class="i sm"><use href="#i-columns"/></svg>5 cols</span>
+            <span class="spacer"></span>
+            <span><svg class="i sm"><use href="#i-first"/></svg><svg class="i sm"><use href="#i-left"/></svg> 1–100 <svg class="i sm"><use href="#i-right"/></svg><svg class="i sm"><use href="#i-last"/></svg></span>
+            <span class="spacer"></span>
+            <span><svg class="i sm"><use href="#i-clock"/></svg>42 ms</span>
+            <span>Ran just now</span>
+            <span><svg class="i sm"><use href="#i-download"/></svg></span>
+          </footer>
+        </div>
+      </div>
+    </div>
+    <p class="note">Grid edit states: amber cell = edited, red row = marked for delete, green row = new. Teal outline = selected cell.</p>
+  </section>
+
+  <section>
+    <h2>Tokens</h2>
+    <p class="lede">Near-neutral grays with a faint teal bias. Every surface is opaque: no glass, no blur, no vibrancy.</p>
+    <div class="groupname">Surfaces and text</div>
+    <div class="swatches" id="sw-surface"></div>
+    <div class="groupname">Accent, kinds and states</div>
+    <div class="swatches" id="sw-accent"></div>
+    <div class="groupname">Syntax and typed values</div>
+    <div class="swatches" id="sw-syntax"></div>
+  </section>
+
+  <section>
+    <h2>Controls and type</h2>
+    <p class="lede">Native-feeling controls: hairline borders, a soft shadow in light mode, 6px corners. Selection is teal while a list has focus and gray when it does not.</p>
+    <div class="cols">
+      <div class="panel">
+        <h3>Buttons</h3>
+        <div class="line"><button class="btn primary">Connect</button><button class="btn">Test Connection</button><button class="btn icon" aria-label="Refresh"><svg class="i"><use href="#i-refresh"/></svg></button><button class="btn toggle-on icon" aria-label="Split view"><svg class="i"><use href="#i-columns"/></svg></button></div>
+        <h3>Segmented control and switch</h3>
+        <div class="line"><span class="seg"><span class="on">PostgreSQL</span><span>MySQL</span></span><span class="switch on" role="img" aria-label="Switch on"></span><span class="switch" role="img" aria-label="Switch off"></span></div>
+        <h3>Popup button and field</h3>
+        <div class="line"><button class="btn popup">require <svg class="i sm"><use href="#i-updown"/></svg></button><span class="field focus mono">5432</span></div>
+      </div>
+      <div class="panel">
+        <h3>Selection follows focus</h3>
+        <div class="line" style="align-items:start">
+          <div class="list focused" style="flex:1;min-width:120px">
+            <div class="row"><svg class="i t" style="color:var(--color-kind-table)"><use href="#i-table"/></svg>customers</div>
+            <div class="row sel"><svg class="i"><use href="#i-table"/></svg>orders</div>
+            <div class="row"><svg class="i t" style="color:var(--color-kind-table)"><use href="#i-table"/></svg>payments</div>
+            <small class="note">List focused</small>
+          </div>
+          <div class="list" style="flex:1;min-width:120px">
+            <div class="row"><svg class="i" style="color:var(--color-kind-table)"><use href="#i-table"/></svg>customers</div>
+            <div class="row sel"><svg class="i" style="color:var(--color-kind-table)"><use href="#i-table"/></svg>orders</div>
+            <div class="row"><svg class="i" style="color:var(--color-kind-table)"><use href="#i-table"/></svg>payments</div>
+            <small class="note">Window inactive</small>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Type scale</h3>
+        <div class="typescale">
+          <div><small>15 / 600 · dialogs</small><span style="font-size:15px;font-weight:600;color:var(--color-text-strong)">New Connection</span></div>
+          <div><small>13 / 600 · strong</small><span style="font-weight:600;color:var(--color-text-strong)">shop_dev</span></div>
+          <div><small>13 / 400 · UI</small><span>Late shipments</span></div>
+          <div><small>12 / 500 · section</small><span style="font-size:12px;font-weight:500;color:var(--color-text-muted)">Tables</span></div>
+          <div><small>12 / 400 · hint</small><span style="font-size:12px;color:var(--color-text-faint)">timestamptz</span></div>
+          <div><small>13 / 22 · mono</small><span class="mono"><span class="k">SELECT</span> <span class="n">42</span>;</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Dialogs</h2>
+    <p class="lede">Window-level dialogs are centered in the window and appear without animation. They say what will happen in a sentence, and the action that cannot be undone is the destructive button.</p>
+    <div class="sheetwrap">
+      <div class="titlebar"></div>
+      <div class="sheet" role="img" aria-label="Confirmation dialog">
+        <h3>Drop 1 table?</h3>
+        <p class="msg">The data in it is deleted and can’t be recovered.</p>
+        <div class="actions"><button class="btn">Cancel</button><button class="btn destructive">Drop Table</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const groups = {
+    'sw-surface': [
+      ['Content', '--color-bg-content'], ['Chrome', '--color-bg-chrome'], ['Hover', '--color-bg-hover'],
+      ['Selected (unfocused)', '--color-selection-unfocused'], ['Control', '--color-bg-control'], ['Border', '--color-border'],
+      ['Text', '--color-text'], ['Text strong', '--color-text-strong'], ['Text muted', '--color-text-muted'], ['Text faint', '--color-text-faint']
+    ],
+    'sw-accent': [
+      ['Accent', '--color-accent'], ['Accent text', '--color-accent-text'], ['Accent soft', '--color-accent-soft'],
+      ['Table', '--color-kind-table'], ['View', '--color-kind-view'], ['Saved query', '--color-kind-query'],
+      ['Edited', '--color-edited-border'], ['Deleted', '--color-deleted-border'], ['Inserted', '--color-inserted-border']
+    ],
+    'sw-syntax': [
+      ['Keyword', '--syntax-keyword'], ['Function', '--syntax-function'], ['String', '--syntax-string'],
+      ['Number', '--syntax-number'], ['Type, ids', '--syntax-type'], ['Comment', '--syntax-comment'], ['NULL', '--syntax-null']
+    ]
+  };
+  const style = getComputedStyle(document.documentElement);
+  function render() {
+    for (const [id, items] of Object.entries(groups)) {
+      const host = document.getElementById(id);
+      host.replaceChildren(...items.map(([label, token]) => {
+        const card = document.createElement('div');
+        card.className = 'sw';
+        const chip = document.createElement('i');
+        chip.style.background = `var(${token})`;
+        const meta = document.createElement('div');
+        const name = document.createElement('b');
+        name.textContent = label;
+        const code = document.createElement('code');
+        code.textContent = `${token} ${getComputedStyle(document.documentElement).getPropertyValue(token).trim()}`;
+        meta.append(name, code);
+        card.append(chip, meta);
+        return card;
+      }));
+    }
+  }
+  render();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+</script>

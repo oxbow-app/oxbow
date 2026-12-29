@@ -1,0 +1,106 @@
+<header class="bar">
+  <p class="count">
+    @if (processes.hasValue()) {
+      {{ list().length }} {{ list().length === 1 ? 'session' : 'sessions' }}
+    } @else if (processes.isLoading()) {
+      Reading the server’s sessions…
+    }
+  </p>
+  <label class="refresh">
+    <input
+      type="checkbox"
+      oxSwitch
+      [checked]="autoRefresh()"
+      (change)="autoRefresh.set(!autoRefresh())"
+    />
+    Refresh Every 3 Seconds
+  </label>
+  <button
+    oxIconButton
+    label="Refresh"
+    [disabled]="adminSession.value() === undefined"
+    (click)="processes.reload()"
+  >
+    <svg lucideRefreshCw aria-hidden="true"></svg>
+  </button>
+</header>
+
+@if (readOnly()) {
+  <p class="note">
+    This connection is read only, so sessions can be watched but not cancelled or killed.
+  </p>
+}
+@if (!seesAll()) {
+  <p class="note">
+    This login sees only its own sessions in full. Others need a privilege to monitor the server.
+  </p>
+}
+@if (loadError(); as error) {
+  <ox-error-message class="load-error" [error]="error" />
+}
+
+<div class="scroller">
+  <table class="processes">
+    <thead>
+      <tr>
+        <th scope="col">ID</th>
+        <th scope="col">User</th>
+        <th scope="col">Database</th>
+        <th scope="col">Client</th>
+        <th scope="col">State</th>
+        <th scope="col">Time</th>
+        <th scope="col" class="query-head">Query</th>
+        <th scope="col"><span class="hidden-label">Actions</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (process of list(); track process.id) {
+        <tr>
+          <td class="number">{{ process.id }}</td>
+          <td>{{ process.user }}</td>
+          <td>{{ process.database }}</td>
+          <td class="mono" [title]="process.application ?? ''">{{ process.client }}</td>
+          <td>{{ process.state }}</td>
+          <td class="number">{{ process.seconds | elapsed }}</td>
+          <td class="mono query" [title]="process.query ?? ''">{{ process.query }}</td>
+          <td class="actions">
+            <button
+              oxIconButton
+              [label]="readOnly() ? 'Cancel Query (read-only connection)' : 'Cancel Query'"
+              [disabled]="readOnly()"
+              (click)="ask({ process, action: 'cancelQuery' })"
+            >
+              <svg lucideCircleStop aria-hidden="true"></svg>
+            </button>
+            <button
+              oxIconButton
+              [label]="readOnly() ? 'Kill Session (read-only connection)' : 'Kill Session'"
+              [disabled]="readOnly()"
+              (click)="ask({ process, action: 'killSession' })"
+            >
+              <svg lucideOctagonX aria-hidden="true"></svg>
+            </button>
+          </td>
+        </tr>
+      } @empty {
+        @if (processes.hasValue()) {
+          <tr>
+            <td class="empty" colspan="8">No other sessions are connected.</td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (prompt(); as prompt) {
+  <ox-confirm-sheet
+    [heading]="prompt.heading"
+    [message]="prompt.message"
+    [confirmLabel]="prompt.confirmLabel"
+    [busy]="busy()"
+    [error]="stopError()"
+    (confirmed)="confirmStop()"
+    (cancelled)="stopping.set(null)"
+  />
+}

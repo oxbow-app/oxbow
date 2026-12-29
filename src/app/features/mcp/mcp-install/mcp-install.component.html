@@ -1,0 +1,124 @@
+<ul class="apps" aria-label="Agent apps">
+  @for (row of rows(); track row.key) {
+    <li class="app">
+      <!-- One-color logos are a mask painted in the text color, so they follow the theme; the rest keep theirs. -->
+      @if (monoLogos.has(row.client)) {
+        <span
+          class="logo mono"
+          aria-hidden="true"
+          [style.--logo]="'url(' + logoOf(row.client) + ')'"
+        ></span>
+      } @else {
+        <img class="logo" alt="" [src]="logoOf(row.client)" />
+      }
+      <span class="name">
+        {{ row.name }}
+        @if (row.folderName; as folderName) {
+          <span class="folder" [title]="row.folder">{{ folderName }}</span>
+        }
+      </span>
+      <span class="state" [attr.data-registration]="row.registration">
+        @switch (row.registration) {
+          @case ('registered') {
+            <svg lucideCircleCheck aria-hidden="true"></svg>
+            Added
+          }
+          @case ('outOfDate') {
+            <svg lucideTriangleAlert aria-hidden="true"></svg>
+            Points to an old copy of Oxbow
+          }
+          @default {
+            Not added
+          }
+        }
+        @if (row.note; as note) {
+          <span class="note">· {{ note }}</span>
+        }
+      </span>
+      <span class="actions">
+        @if (row.command !== null) {
+          <!-- Only the icon changes, so the row's buttons stay put; the label tells screen readers. -->
+          <button
+            oxIconButton
+            [label]="copied() === row.key ? 'Copied' : 'Copy the Terminal Command'"
+            [disabled]="copying()"
+            (click)="copyCommand(row)"
+          >
+            @if (copied() === row.key) {
+              <svg lucideCheck aria-hidden="true"></svg>
+            } @else {
+              <svg lucideCopy aria-hidden="true"></svg>
+            }
+          </button>
+        }
+        @if (row.folder !== null && row.registration === 'notRegistered') {
+          <button
+            oxIconButton
+            label="Forget This Folder"
+            [disabled]="working() !== null"
+            (click)="remove(row)"
+          >
+            <svg lucideX aria-hidden="true"></svg>
+          </button>
+        }
+        @switch (row.registration) {
+          @case ('registered') {
+            <button
+              oxButton
+              class="action"
+              [attr.aria-label]="'Remove Oxbow from ' + row.label"
+              [disabled]="working() !== null"
+              (click)="remove(row)"
+            >
+              Remove
+            </button>
+          }
+          @case ('outOfDate') {
+            <button
+              oxButton
+              class="action"
+              [attr.aria-label]="'Repair Oxbow in ' + row.label"
+              [disabled]="working() !== null"
+              (click)="add(row)"
+            >
+              Repair
+            </button>
+          }
+          @default {
+            <button
+              oxButton
+              class="action"
+              [attr.aria-label]="'Add Oxbow to ' + row.label"
+              [disabled]="working() !== null"
+              (click)="add(row)"
+            >
+              Add
+            </button>
+          }
+        }
+      </span>
+    </li>
+  }
+</ul>
+<div class="more">
+  <button
+    #addAccount
+    oxButton
+    aria-haspopup="menu"
+    [disabled]="working() !== null"
+    (click)="chooseAccountClient()"
+  >
+    Add Another Account…
+  </button>
+  <p class="hint">
+    For a Claude Code, Codex or Gemini CLI account kept in its own folder: choose the folder its
+    CLAUDE_CONFIG_DIR, CODEX_HOME or GEMINI_CLI_HOME points to.
+  </p>
+</div>
+@if (error(); as error) {
+  <ox-error-message [error]="error" />
+}
+
+@if (copyError(); as message) {
+  <p class="copy-error" role="alert">{{ message }}</p>
+}

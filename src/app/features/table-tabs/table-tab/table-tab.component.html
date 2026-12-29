@@ -1,0 +1,122 @@
+@if (session(); as session) {
+  @if (
+    session.saveError() !== null ||
+    reviewNotice() !== null ||
+    queuedNotice() !== null ||
+    problemOverGrid() !== null
+  ) {
+    <div class="notices">
+      @if (session.saveError(); as error) {
+        <div class="banner">
+          <ox-error-message [error]="error" />
+          <button oxIconButton label="Dismiss" (click)="session.dismissSaveError()">
+            <svg lucideX aria-hidden="true"></svg>
+          </button>
+        </div>
+      }
+      @if (problemOverGrid(); as problem) {
+        <div class="banner" role="alert">
+          @if (problem === 'failed' && loadError(); as error) {
+            <ox-error-message [error]="error" />
+          } @else {
+            <p class="note">Loading the table was cancelled.</p>
+          }
+          <ng-container [ngTemplateOutlet]="recovery" />
+        </div>
+      }
+      @if (reviewNotice(); as notice) {
+        <div class="banner proposal" role="status">
+          <p class="proposal-text">
+            <svg lucideBot class="proposal-icon" aria-hidden="true"></svg>
+            <span>{{ notice }}</span>
+          </p>
+          @if (reviewDismissable()) {
+            <button oxIconButton label="Dismiss Proposal" (click)="session.endReview()">
+              <svg lucideX aria-hidden="true"></svg>
+            </button>
+          }
+        </div>
+      }
+      @if (queuedNotice(); as queued) {
+        <div class="banner proposal" role="status">
+          <p class="proposal-text">
+            <svg lucideBot class="proposal-icon" aria-hidden="true"></svg>
+            <span>{{ queued.text }}</span>
+          </p>
+          <div class="actions">
+            <button oxButton [disabled]="!queued.canReview" (click)="session.reviewNext()">
+              Review
+            </button>
+            <button oxIconButton label="Dismiss Proposal" (click)="session.dropProposal(queued.id)">
+              <svg lucideX aria-hidden="true"></svg>
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+  @if (session.shown(); as shown) {
+    @defer (on immediate) {
+      <app-results-grid
+        #grid
+        class="grid"
+        [class.refreshing]="session.refreshing()"
+        [attr.aria-busy]="session.refreshing()"
+        [columns]="shown.run.columns()"
+        [rows]="shown.run.rows()"
+        [loading]="session.refreshing() || shown.run.status() === 'running'"
+        [editable]="shown.run.editable()"
+        [keyColumns]="shown.run.keyColumns()"
+        [rowOffset]="shown.run.pageOffset()"
+        [oxExportSelection]="shown.run"
+        [saving]="session.saving()"
+        [sqlPreview]="sqlPreview()"
+        [engine]="engine()"
+        [(transposed)]="session.transposed"
+        [(columnLayout)]="session.columnLayout"
+        [(findingColumn)]="session.findingColumn"
+        [references]="references()"
+        (openRows)="referencedRows.open($event)"
+        [sort]="session.sort()"
+        (sortChange)="session.sortBy($event)"
+        (save)="save(session, $event)"
+      />
+    } @loading (minimum 150ms) {
+      <p class="state note" role="status">Loading table…</p>
+    }
+  } @else if (session.run(); as run) {
+    @switch (run.status()) {
+      @case ('failed') {
+        <div class="state">
+          @if (loadError(); as error) {
+            <ox-error-message [error]="error" />
+          }
+          <ng-container [ngTemplateOutlet]="recovery" />
+        </div>
+      }
+      @case ('cancelled') {
+        <div class="state">
+          <p class="note">Loading the table was cancelled.</p>
+          <ng-container [ngTemplateOutlet]="recovery" />
+        </div>
+      }
+      @default {
+        <p class="state note" role="status">
+          <svg lucideLoaderCircle class="spinner" aria-hidden="true"></svg>
+          Loading {{ session.table.table }}…
+        </p>
+      }
+    }
+  }
+  <ng-template #recovery>
+    <div class="actions">
+      @if (session.filter() !== null) {
+        <button oxButton (click)="session.filterBy(null)">Clear Filter</button>
+      }
+      <button oxButton (click)="session.refresh()">Try Again</button>
+    </div>
+  </ng-template>
+}
+@if (structureOpened()) {
+  <app-table-structure class="structure" [tab]="tab()" />
+}

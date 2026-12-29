@@ -1,0 +1,106 @@
+/* A list of found connections: the wide sheet. The dialog inherits the custom property from this host. */
+:host {
+  --size-sheet: var(--size-sheet-wide);
+}
+
+.message {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.busy {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.spinner {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  color: var(--color-icon);
+  animation: spin calc(8 * var(--duration-fast)) linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-block-size: var(--size-import-connections-list);
+  overflow-y: auto;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-content);
+}
+
+.source-name {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.note {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.connections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Two lines of text (name, then engine and address), so it gets room above and below them. */
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--size-row);
+  padding-block: var(--space-1);
+}
+
+.row input {
+  flex: none;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.name,
+.details {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name {
+  color: var(--color-text-strong);
+}
+
+.details {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.tag {
+  flex: none;
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+}

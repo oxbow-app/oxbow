@@ -1,0 +1,58 @@
+<div class="field">
+  <select
+    oxPopupButton
+    flat
+    class="select"
+    aria-label="Database"
+    [disabled]="disabled()"
+    (change)="choose($event)"
+  >
+    @if (all().length === 0) {
+      <option selected>{{ placeholder() }}</option>
+    }
+    @for (db of regular(); track db.name) {
+      <option [value]="db.name" [selected]="db.isCurrent">{{ db.name }}</option>
+    }
+    @if (system().length > 0) {
+      <optgroup label="System">
+        @for (db of system(); track db.name) {
+          <option class="system" [value]="db.name" [selected]="db.isCurrent">{{ db.name }}</option>
+        }
+      </optgroup>
+    }
+    <hr />
+    <option data-action="new">New Database…</option>
+    <option data-action="drop">Drop Database…</option>
+  </select>
+  <svg
+    lucideChevronsUpDown
+    class="chevrons"
+    [size]="14"
+    [strokeWidth]="1.75"
+    aria-hidden="true"
+  ></svg>
+</div>
+@if (error(); as message) {
+  <p class="error" role="alert">{{ message }}</p>
+}
+@if (sessionState.sessionId(); as sessionId) {
+  @switch (managing()) {
+    @case ('new') {
+      <app-new-database-sheet
+        [sessionId]="sessionId"
+        [readOnly]="sessionState.readOnly()"
+        (created)="changed()"
+        (cancelled)="managing.set(null)"
+      />
+    }
+    @case ('drop') {
+      <app-drop-database-sheet
+        [sessionId]="sessionId"
+        [databases]="all()"
+        [readOnly]="sessionState.readOnly()"
+        (dropped)="changed()"
+        (cancelled)="managing.set(null)"
+      />
+    }
+  }
+}

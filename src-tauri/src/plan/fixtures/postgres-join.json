@@ -1,0 +1,68 @@
+[
+  {
+    "Plan": {
+      "Node Type": "Sort",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 853.97,
+      "Total Cost": 855.98,
+      "Plan Rows": 805,
+      "Plan Width": 17,
+      "Sort Key": ["o.total DESC"],
+      "Plans": [
+        {
+          "Node Type": "Hash Join",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Join Type": "Inner",
+          "Startup Cost": 58.00,
+          "Total Cost": 815.11,
+          "Plan Rows": 805,
+          "Plan Width": 17,
+          "Inner Unique": true,
+          "Hash Cond": "(o.customer_id = c.id)",
+          "Plans": [
+            {
+              "Node Type": "Seq Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "plan_orders",
+              "Alias": "o",
+              "Startup Cost": 0.00,
+              "Total Cost": 755.00,
+              "Plan Rows": 805,
+              "Plan Width": 8,
+              "Filter": "(status = 'refunded'::text)"
+            },
+            {
+              "Node Type": "Hash",
+              "Parent Relationship": "Inner",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 33.00,
+              "Total Cost": 33.00,
+              "Plan Rows": 2000,
+              "Plan Width": 17,
+              "Plans": [
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Relation Name": "plan_customers",
+                  "Alias": "c",
+                  "Startup Cost": 0.00,
+                  "Total Cost": 33.00,
+                  "Plan Rows": 2000,
+                  "Plan Width": 17
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

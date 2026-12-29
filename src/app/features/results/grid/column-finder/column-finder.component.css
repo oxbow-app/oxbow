@@ -1,0 +1,58 @@
+/* Floats over the grid's top-end corner, just below the header row, like a browser's find bar. */
+:host {
+  position: absolute;
+  inset-block-start: calc(var(--size-grid-row) + var(--space-1));
+  inset-inline-end: var(--space-3);
+  z-index: 6;
+  max-inline-size: calc(100% - 2 * var(--space-3));
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  inline-size: var(--size-sheet-compact);
+  max-inline-size: 100%;
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-popover);
+  color: var(--color-text);
+  box-shadow: var(--shadow-popover);
+  font: var(--weight-regular) var(--text-md) / 1 var(--font-ui);
+}
+
+.icon {
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  color: var(--color-icon);
+}
+
+input {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: var(--size-control);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  appearance: none;
+}
+
+input:focus-visible {
+  outline: none;
+}
+
+input::placeholder {
+  color: var(--color-text-faint);
+}
+
+.status {
+  flex: none;
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

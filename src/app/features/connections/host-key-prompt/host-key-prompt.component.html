@@ -1,0 +1,11 @@
+<span class="title">
+  Oxbow hasn’t connected to the SSH server {{ server() }} before. Trust it only if this fingerprint
+  matches the one its administrator gives you.
+</span>
+<span class="fingerprint">{{ hostKey().algorithm }} {{ hostKey().fingerprint }}</span>
+@if (trustErrorDescription(); as error) {
+  <ox-error-message [error]="error" />
+}
+<button oxButton class="trust" [disabled]="disabled() || trusting()" (click)="trust()">
+  {{ actionLabel() }}
+</button>

@@ -1,0 +1,32 @@
+[
+  {
+    "changes": "off",
+    "editor": false,
+    "queries": "off",
+    "schema": false
+  },
+  {
+    "changes": "off",
+    "editor": false,
+    "queries": "readOnly",
+    "schema": true
+  },
+  {
+    "changes": "off",
+    "editor": false,
+    "queries": "readWrite",
+    "schema": true
+  },
+  {
+    "changes": "reviewInOxbow",
+    "editor": false,
+    "queries": "readOnly",
+    "schema": true
+  },
+  {
+    "changes": "off",
+    "editor": true,
+    "queries": "off",
+    "schema": true
+  }
+]

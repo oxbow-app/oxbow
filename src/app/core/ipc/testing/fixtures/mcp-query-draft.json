@@ -1,0 +1,17 @@
+[
+  {
+    "client": "claude-code",
+    "connectionId": "c1",
+    "connectionName": "Bookshop",
+    "database": "shop",
+    "id": "1729700000000-2",
+    "sql": "ALTER TABLE books ADD isbn text;\nSELECT count(*) FROM books;",
+    "summary": {
+      "other": 0,
+      "reads": 1,
+      "schemaChanges": 1,
+      "writes": 0
+    },
+    "title": "Add books.isbn"
+  }
+]
