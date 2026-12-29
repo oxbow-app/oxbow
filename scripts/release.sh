@@ -236,12 +236,11 @@ $hashes
 
 Next:
 $notes_step
-2. Commit the version:
+2. Commit the version, tag it and push both, so the release is published on this commit:
    git commit -am "chore(release): $version"
+   git tag v$version && git push origin HEAD v$version
 3. Publish. Not as a pre-release: releases/latest/download ignores those, and both the website button and
    the updater would miss it.
    gh release create v$version $assets \\
-     --repo $RELEASES_REPO --title "Oxbow $version (beta)" $notes_arg
-4. Tag the commit here too:
-   git tag v$version && git push origin main v$version
+     --repo $RELEASES_REPO --verify-tag --title "Oxbow $version (beta)" $notes_arg
 EOF
