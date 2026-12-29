@@ -27,7 +27,7 @@ pub fn highlight(root: &mut PlanNode, analyzed: bool, own_costs: bool) {
     let most_expensive = most_expensive(&own);
     for_each(root, &mut |node| {
         let part = own.get(node.id as usize).copied().unwrap_or(0.0);
-        node.share = (total > 0.0).then(|| part / total);
+        node.share = (total > 0.0).then_some(part / total);
         if most_expensive == Some(node.id) {
             node.flags.push(PlanFlag::MostExpensive);
         }
