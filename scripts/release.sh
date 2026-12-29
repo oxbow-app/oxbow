@@ -109,6 +109,12 @@ sed -i '' -E "1,/^version = /s/^version = \".*\"/version = \"$version\"/" src-ta
 # Cargo.lock follows the new version.
 cargo metadata --manifest-path src-tauri/Cargo.toml --format-version 1 >/dev/null
 
+# Rust and C keep the source paths of what they compile in the binary, for panic messages and assertions. Short
+# names replace this machine's folders. Cargo splits these flags on \x1f, not on spaces.
+cargo_home="${CARGO_HOME:-$HOME/.cargo}"
+export CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=$cargo_home=/cargo"$'\x1f'"--remap-path-prefix=$root=/oxbow"
+export CFLAGS="${CFLAGS:-} -ffile-prefix-map=$cargo_home=/cargo -ffile-prefix-map=$root=/oxbow"
+
 echo "== Build"
 npm run tauri build -- --bundles app,dmg
 
@@ -118,6 +124,12 @@ if ! codesign -d -r- "$bundle/macos/Oxbow.app" 2>&1 | grep -q "certificate leaf"
   echo "Oxbow.app is not signed with \"$APPLE_SIGNING_IDENTITY\"" >&2
   exit 1
 fi
+for binary in "$bundle/macos/Oxbow.app/Contents/MacOS/"*; do
+  if grep -qaF "$HOME/" "$binary"; then
+    echo "$binary contains paths of this machine ($HOME)" >&2
+    exit 1
+  fi
+done
 out="dist/release/v$version"
 rm -rf "$out"
 mkdir -p "$out"
@@ -143,8 +155,11 @@ if $with_windows; then
   ssh "$windows_host" "cd C:\src\oxbow-release; tar -xf source.tar; Remove-Item source.tar;
     Set-Content -Encoding ascii no-updater-artifacts.json '{\"bundle\":{\"createUpdaterArtifacts\":false}}';
     npm.cmd ci; if (\$LASTEXITCODE) { exit \$LASTEXITCODE };
+    \$env:CARGO_ENCODED_RUSTFLAGS = '--remap-path-prefix=' + \$env:USERPROFILE + '\.cargo=/cargo';
     npm.cmd run tauri build -- --target $WINDOWS_TARGET --bundles nsis --config no-updater-artifacts.json;
-    exit \$LASTEXITCODE"
+    if (\$LASTEXITCODE) { exit \$LASTEXITCODE };
+    if (Select-String -Quiet -SimpleMatch \$env:USERPROFILE src-tauri/target/$WINDOWS_TARGET/release/*.exe) {
+      [Console]::Error.WriteLine('the Windows build contains paths of the machine it ran on'); exit 1 }"
   scp -q "$windows_host:C:/src/oxbow-release/src-tauri/target/$WINDOWS_TARGET/release/bundle/nsis/Oxbow_${version}_x64-setup.exe" \
     "$out/$WINDOWS_SETUP_NAME"
   npx tauri signer sign --app-version "$version" "$out/$WINDOWS_SETUP_NAME" >/dev/null
