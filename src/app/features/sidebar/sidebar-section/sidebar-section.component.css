@@ -76,8 +76,11 @@
 .body {
   flex: 1;
   min-block-size: 0;
-  padding: 0 var(--space-2) var(--space-1);
-  overflow-y: auto;
+  /* The scrollbar's track takes the place of the end padding, so a selected row leaves about the same room on both
+     sides. `scroll` keeps the track when the list fits, where only its transparent background shows: WebKit does not
+     reserve it with `scrollbar-gutter`. */
+  padding: 0 0 var(--space-1) var(--space-2);
+  overflow-y: scroll;
   overscroll-behavior: contain;
 }
 

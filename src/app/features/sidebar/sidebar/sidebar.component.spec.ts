@@ -325,7 +325,7 @@ describe('SidebarComponent', () => {
       for (const id of ['tables', 'views', 'queries']) {
         const body = section(fixture, id).querySelector<HTMLElement>('.body')!;
         expect(body.querySelector('[role="tree"], ul')).not.toBeNull();
-        expect(getComputedStyle(body).overflowY).toBe('auto');
+        expect(getComputedStyle(body).overflowY).toBe('scroll');
       }
     });
 
