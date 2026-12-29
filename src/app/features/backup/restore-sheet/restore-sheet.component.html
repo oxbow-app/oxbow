@@ -1,0 +1,103 @@
+<ox-sheet heading="Restore" (dismissed)="dismiss()">
+  @if (readOnlyError(); as error) {
+    <ox-error-message [error]="error" />
+    <div sheetActions>
+      <button oxButton variant="primary" (click)="dismiss()">Close</button>
+    </div>
+  } @else if (summary(); as summary) {
+    <p class="done" role="status">{{ doneText() }}</p>
+    <div sheetActions>
+      @if (canOpen()) {
+        <button oxButton class="leading" (click)="open(summary.database)">
+          Open {{ summary.database }}
+        </button>
+      }
+      <button oxButton variant="primary" (click)="dismiss()">Done</button>
+    </div>
+  } @else {
+    <form class="body" novalidate aria-label="Restore" (submit)="restore($event)">
+      <app-backup-list [choices]="choices()" [disabled]="running()" [(selected)]="path" />
+      @if (listError(); as error) {
+        <ox-error-message [error]="error" />
+      }
+
+      <div class="form">
+        @if (traits().createsDatabases) {
+          <span class="label">Restore Into</span>
+          <ox-segmented-control
+            class="destination"
+            label="Restore into"
+            [segments]="destinations"
+            [formField]="form.destination"
+          />
+        }
+        @if (draft().destination === 'new') {
+          <label class="label" for="restore-new-database">Name</label>
+          <input id="restore-new-database" oxTextField mono [formField]="form.newDatabase" />
+          <span class="label"></span>
+          <ox-field-error [field]="form.newDatabase" />
+        } @else {
+          <span class="label">Database</span>
+          <span class="value">{{ currentName() }}</span>
+          <span class="label"></span>
+          <p class="hint">
+            It must be empty: Oxbow restores only into a database with no tables or views.
+          </p>
+        }
+
+        @if (confirms()) {
+          <label class="label" for="restore-confirmation">Confirm</label>
+          <input
+            id="restore-confirmation"
+            oxTextField
+            mono
+            [placeholder]="target()"
+            [formField]="form.confirmation"
+          />
+          <span class="label"></span>
+          <p class="hint">This connection is protected. Type {{ target() }} to restore into it.</p>
+          <span class="label"></span>
+          <ox-field-error [field]="form.confirmation" />
+        }
+      </div>
+
+      @if (partialNote(); as note) {
+        <p class="hint">{{ note }}</p>
+      }
+      @if (runError(); as error) {
+        <ox-error-message [error]="error" />
+      }
+      @if (applied().length > 0) {
+        <p class="hint">Already in the database:</p>
+        <ul class="applied">
+          @for (line of applied(); track $index) {
+            <li>{{ line }}</li>
+          }
+        </ul>
+      }
+      @if (running()) {
+        <progress
+          oxProgressBar
+          max="1"
+          aria-label="Restore progress"
+          [attr.value]="progressValue()"
+        ></progress>
+      }
+
+      <div sheetActions>
+        <button oxButton class="leading" [disabled]="running()" (click)="chooseFile()">
+          Choose File…
+        </button>
+        @if (running()) {
+          <span class="progress" role="status">{{ progressText() }}</span>
+          <button oxButton [disabled]="stopping()" (click)="stop()">Stop</button>
+        } @else {
+          <button oxButton oxKeepFocus (click)="dismiss()">Cancel</button>
+        }
+        <button oxButton variant="primary" type="submit" [disabled]="running() || path() === null">
+          Restore
+        </button>
+      </div>
+    </form>
+  }
+</ox-sheet>

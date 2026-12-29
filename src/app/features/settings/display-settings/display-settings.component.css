@@ -1,0 +1,5 @@
+/* Two blocks of the General pane, which spaces them (settings-blocks.css draws them). */
+:host {
+  display: grid;
+  gap: var(--space-5);
+}

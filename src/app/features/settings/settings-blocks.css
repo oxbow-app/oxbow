@@ -1,0 +1,72 @@
+/*
+ * The blocks of Settings › General, shared by its parts (General, Display, Workspace): a title over a grouped box,
+ * as in System Settings, with one row per setting, its label and note on the left and its control on the right,
+ * a hairline between rows. The same look as a connection's page in Settings › Agents.
+ */
+p {
+  margin: 0;
+}
+
+.block {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.block-title {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.group {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-block-size: var(--size-control);
+  padding: var(--space-3);
+}
+
+.row + .row {
+  border-block-start: var(--border-hairline) solid var(--color-border);
+}
+
+/* The control keeps its size; the note wraps instead. */
+.row > :is(select, input, button, ox-segmented-control) {
+  flex: none;
+}
+
+/* A text with a row of buttons under it (About). */
+.row.stack {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.text {
+  display: grid;
+  gap: var(--space-half);
+  min-inline-size: 0;
+}
+
+.label {
+  color: var(--color-text-strong);
+}
+
+.hint {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-wrap: pretty;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

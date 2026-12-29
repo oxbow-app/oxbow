@@ -1,0 +1,33 @@
+[
+  {
+    "elapsedMs": 12,
+    "messages": [
+      {
+        "code": "00000",
+        "detail": null,
+        "hint": null,
+        "message": "hi 1",
+        "severity": "NOTICE"
+      },
+      {
+        "code": "01000",
+        "detail": "some detail",
+        "hint": "some hint",
+        "message": "careful",
+        "severity": "WARNING"
+      }
+    ],
+    "rowsAffected": null,
+    "rowsReturned": 500,
+    "stoppedEarly": false,
+    "timeZone": "America/Argentina/Buenos_Aires"
+  },
+  {
+    "elapsedMs": 1,
+    "messages": [],
+    "rowsAffected": 3,
+    "rowsReturned": 0,
+    "stoppedEarly": true,
+    "timeZone": null
+  }
+]

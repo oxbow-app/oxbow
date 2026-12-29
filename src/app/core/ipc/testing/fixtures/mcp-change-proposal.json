@@ -1,0 +1,62 @@
+[
+  {
+    "changes": [
+      {
+        "defaults": [],
+        "key": [
+          [
+            "id",
+            {
+              "type": "int",
+              "value": 1
+            }
+          ]
+        ],
+        "kind": "update",
+        "set": [
+          [
+            "title",
+            {
+              "type": "text",
+              "value": "Dune"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "insert",
+        "values": [
+          [
+            "title",
+            {
+              "type": "text",
+              "value": "Emma"
+            }
+          ]
+        ]
+      },
+      {
+        "key": [
+          [
+            "id",
+            {
+              "type": "int",
+              "value": 7
+            }
+          ]
+        ],
+        "kind": "delete"
+      }
+    ],
+    "client": "claude-code",
+    "connectionId": "c1",
+    "connectionName": "Bookshop",
+    "database": "shop",
+    "filter": "\"id\" IN (1, 7)",
+    "id": "1729700000000-1",
+    "table": {
+      "schema": "public",
+      "table": "books"
+    }
+  }
+]

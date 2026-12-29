@@ -1,0 +1,88 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+/* A collapsed section is only its header. */
+.section {
+  flex: none;
+}
+
+/*
+ * An expanded section takes its weight's share of the free height (basis 0), never less than its header and
+ * a row. By default Tables gets most of it and Queries keeps a block of its own at the bottom. No
+ * `max-block-size: max-content` cap: WebKit resolved it to almost nothing for these scrolling flex items.
+ */
+.section[data-expanded] {
+  flex: 1 1 0;
+  min-block-size: var(--size-sidebar-section-min);
+}
+
+.section[data-section='tables'][data-expanded] {
+  flex-grow: var(--grow-tables, 3);
+}
+
+.section[data-section='views'][data-expanded] {
+  flex-grow: var(--grow-views, 1);
+}
+
+.section[data-section='objects'][data-expanded] {
+  flex-grow: var(--grow-objects, 1.5);
+}
+
+.section[data-section='queries'][data-expanded] {
+  flex-grow: var(--grow-queries, 1.5);
+}
+
+/* With everything collapsed, the headers stay at the top. */
+.section:last-of-type {
+  margin-block-end: auto;
+}
+
+.section-action {
+  inline-size: calc(var(--size-icon) + var(--space-2));
+  block-size: calc(var(--size-icon) + var(--space-2));
+}
+
+.section-action svg {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+/* The hit area straddles the boundary between two sections. */
+.divider {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  block-size: 0;
+}
+
+.divider::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(-1 * var(--size-section-divider-hit) / 2);
+  block-size: var(--size-section-divider-hit);
+  cursor: row-resize;
+}
+
+/* A hairline always marks where sections meet; it strengthens while the divider is hovered or focused. */
+.divider::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.divider:hover::after,
+.divider:focus-visible::after {
+  border-block-start-color: var(--color-border-strong);
+}
+
+.divider:focus-visible {
+  outline: none;
+}

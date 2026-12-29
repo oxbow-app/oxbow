@@ -1,0 +1,92 @@
+@let current = result();
+@switch (current.status) {
+  @case ('running') {
+    <p class="state" role="status">
+      <svg lucideLoaderCircle class="spinner" aria-hidden="true"></svg>
+      {{ current.analyze ? 'Running the statement to measure it…' : 'Reading the plan…' }}
+    </p>
+  }
+  @case ('cancelled') {
+    <p class="state" role="status">
+      <svg lucideCircleSlash aria-hidden="true"></svg>
+      The plan was cancelled.
+    </p>
+  }
+  @case ('failed') {
+    @if (current.error; as error) {
+      <div class="state failed">
+        <ox-error-message [error]="error" />
+      </div>
+    }
+  }
+  @case ('succeeded') {
+    @if (plan(); as plan) {
+      <header class="bar">
+        @if (summary(); as summary) {
+          <p class="summary">
+            <strong class="title">{{ summary.title }}</strong>
+            @for (fact of summary.facts; track fact) {
+              <span class="fact">{{ fact }}</span>
+            }
+          </p>
+        }
+        <div class="actions">
+          @if (canAnalyze()) {
+            <button
+              oxButton
+              title="Runs the statement to measure its real rows and times"
+              [disabled]="busy()"
+              (click)="analyze.emit()"
+            >
+              {{ plan.analyzed ? 'Explain Analyze Again' : 'Explain Analyze' }}
+            </button>
+          }
+          @if (plan.root !== null) {
+            <ox-segmented-control
+              label="Show the Plan As"
+              [segments]="layouts"
+              [(value)]="layout"
+            />
+          }
+          <button oxIconButton [label]="copied() ? 'Copied' : 'Copy Plan'" (click)="copy()">
+            @if (copied()) {
+              <svg lucideCheck aria-hidden="true"></svg>
+            } @else {
+              <svg lucideCopy aria-hidden="true"></svg>
+            }
+          </button>
+        </div>
+      </header>
+      <div class="body">
+        @if (note(); as note) {
+          <p class="note">{{ note }}</p>
+        }
+        @if (suggestions().length > 0) {
+          <ul class="suggestions" aria-label="Suggested indexes">
+            @for (suggestion of suggestions(); track suggestion.statement) {
+              <li class="suggestion">
+                <svg lucideLightbulb class="suggestion-icon" aria-hidden="true"></svg>
+                <div class="suggestion-body">
+                  <p class="suggestion-text">{{ suggestion.text }}</p>
+                  <code class="statement">{{ suggestion.statement }}</code>
+                </div>
+                <button
+                  oxButton
+                  title="Opens the statement in a new query tab. Oxbow never runs it for you."
+                  (click)="openInEditor(suggestion.statement)"
+                >
+                  Open in Editor
+                </button>
+              </li>
+            }
+          </ul>
+        }
+        @if (showsTree() && plan.root; as root) {
+          <app-plan-tree [root]="root" [analyzed]="plan.analyzed" />
+        } @else {
+          <pre class="raw" tabindex="0" aria-label="Plan as text">{{ plan.raw }}</pre>
+        }
+      </div>
+    }
+  }
+}

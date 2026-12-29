@@ -1,0 +1,13 @@
+/* The blocks of General, one under another (settings-blocks.css draws each). */
+:host {
+  display: grid;
+  gap: var(--space-5);
+  max-inline-size: var(--size-settings-pane);
+}
+
+h2 {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}

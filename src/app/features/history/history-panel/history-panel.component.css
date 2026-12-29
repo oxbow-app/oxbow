@@ -1,0 +1,143 @@
+:host {
+  display: block;
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  /* Always the popover's full height, the same cap as \`ox-anchored\`: the list loads fresh on every open, and a
+     height that followed it jumped from the short Loading line to the full list each time. */
+  block-size: min(var(--size-popover-max-height), 100dvh - 2 * var(--space-2));
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-block-end: var(--border-hairline) solid var(--color-border);
+}
+
+.header ox-search-field {
+  flex: 1;
+}
+
+.body {
+  overflow-y: auto;
+  padding: var(--space-1);
+}
+
+.state {
+  margin: 0;
+  padding: var(--space-4) var(--space-3);
+  color: var(--color-text-faint);
+  text-align: center;
+}
+
+ox-error-message.state {
+  display: grid;
+  gap: var(--space-1);
+  text-align: start;
+}
+
+.heading {
+  margin: 0;
+  padding: var(--space-2) var(--space-2) var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.row {
+  position: relative;
+
+  &:not(:hover, :focus-within) .remove {
+    visibility: hidden;
+  }
+}
+
+.remove {
+  position: absolute;
+  inset-block-start: var(--space-half);
+  inset-inline-end: var(--space-half);
+}
+
+.entry {
+  display: grid;
+  gap: var(--space-half);
+  inline-size: 100%;
+  box-sizing: border-box;
+  padding: var(--space-1) var(--space-2);
+  /* Room for the delete button, so it never covers the statement. */
+  padding-inline-end: calc(var(--space-2) + var(--size-control));
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: start;
+  cursor: default;
+
+  &:hover {
+    background: var(--color-bg-hover);
+  }
+
+  &:focus-visible {
+    outline: none;
+    background: var(--color-selection-focused);
+    color: var(--color-on-accent);
+
+    .meta,
+    .status {
+      color: inherit;
+    }
+  }
+}
+
+.sql {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: var(--leading-ui);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.status {
+  flex: none;
+}
+
+.success {
+  color: var(--color-success);
+}
+
+.danger {
+  color: var(--color-danger);
+}
+
+.connection {
+  overflow: hidden;
+  min-inline-size: 0;
+  margin-inline-start: auto;
+  text-overflow: ellipsis;
+}
+
+.footer {
+  padding: var(--space-1) var(--space-3);
+  border-block-start: var(--border-hairline) solid var(--color-border);
+  color: var(--color-text-faint);
+  font-size: var(--text-xs);
+}

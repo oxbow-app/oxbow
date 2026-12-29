@@ -1,0 +1,73 @@
+:host {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+/* The grid or the state fills the second row whether or not a banner sits above it. */
+:host > :not(.banner) {
+  grid-row: 2;
+}
+
+/* Why saving the grid's edits failed, above the grid, as in a table tab. */
+.banner {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-border);
+  background: var(--color-bg-chrome);
+}
+
+.grid {
+  min-block-size: 0;
+}
+
+.state {
+  display: flex;
+  align-items: center;
+  align-self: start;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.state svg {
+  color: var(--color-icon);
+}
+
+.state .success {
+  color: var(--color-success);
+}
+
+.outcome {
+  color: var(--color-text);
+}
+
+.elapsed {
+  color: var(--color-text-faint);
+}
+
+.failed {
+  align-items: start;
+}
+
+.spinner {
+  animation: spin calc(8 * var(--duration-fast)) linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

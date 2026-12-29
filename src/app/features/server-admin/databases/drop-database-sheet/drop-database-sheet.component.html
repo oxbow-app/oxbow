@@ -1,0 +1,48 @@
+<ox-sheet heading="Drop Database" (dismissed)="cancelled.emit()">
+  <form class="form" novalidate aria-label="Drop database" (submit)="drop($event)">
+    <label class="label" for="drop-database-name">Database</label>
+    <select id="drop-database-name" oxPopupButton [formField]="form.name">
+      <option value="" disabled>Choose a Database</option>
+      @for (name of droppable(); track name) {
+        <option [value]="name">{{ name }}</option>
+      }
+    </select>
+    <ox-field-error class="field-error" [field]="form.name" />
+
+    <label class="label" for="drop-database-confirmation">Type Its Name</label>
+    <input id="drop-database-confirmation" oxTextField mono [formField]="form.confirmation" />
+    <ox-field-error class="field-error" [field]="form.confirmation" />
+    <p class="hint">
+      Dropping deletes every table and row in it, and can’t be undone. The database in use can’t be
+      dropped.
+    </p>
+
+    <app-sql-preview
+      [statements]="state.statements()"
+      [loading]="state.previewLoading()"
+      [error]="state.previewError()"
+      hint="Choose a database to see the SQL."
+    />
+
+    @if (readOnly()) {
+      <p class="hint">This connection is read only, so it can’t drop databases.</p>
+    }
+    @if (state.applyError(); as error) {
+      <p class="error" role="alert">{{ error }}</p>
+    }
+    <div sheetActions>
+      <button
+        oxButton
+        oxKeepFocus
+        type="button"
+        [disabled]="state.busy()"
+        (click)="cancelled.emit()"
+      >
+        Cancel
+      </button>
+      <button oxButton variant="destructive" type="submit" [disabled]="readOnly() || state.busy()">
+        Drop Database
+      </button>
+    </div>
+  </form>
+</ox-sheet>

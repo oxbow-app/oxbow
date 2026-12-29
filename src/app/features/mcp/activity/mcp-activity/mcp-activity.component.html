@@ -1,0 +1,71 @@
+<section aria-labelledby="activity-title">
+  <div class="block-head">
+    <div class="title-row">
+      <header class="head">
+        <h2 id="activity-title">Activity</h2>
+        <p class="hint">
+          Every call an agent makes, with its SQL and its result. Never row data or passwords.
+        </p>
+      </header>
+      <div class="tools">
+        <button oxButton (click)="revealLog()">{{ showLogLabel }}</button>
+        <button
+          oxButton
+          [title]="clearTitle()"
+          [disabled]="allActivity().length === 0"
+          (click)="confirmingClear.set(true)"
+        >
+          Clear…
+        </button>
+      </div>
+    </div>
+    <div class="actions">
+      <ox-segmented-control label="Show" [segments]="outcomes" [(value)]="outcomeFilter" />
+      @if (connections().length > 0) {
+        <select
+          oxPopupButton
+          aria-label="Show activity of"
+          [value]="activityFilter()"
+          (change)="setActivityFilter($event)"
+        >
+          <option value="" [selected]="activityFilter() === ''">All connections</option>
+          @for (connection of connections(); track connection.id) {
+            <option [value]="connection.id" [selected]="activityFilter() === connection.id">
+              {{ connection.name }}
+            </option>
+          }
+        </select>
+      }
+    </div>
+  </div>
+  @if (!loaded()) {
+    <!-- Nothing yet: the list or the empty note appears once the log is read, in one step. -->
+  } @else if (activity().length === 0) {
+    <p class="empty">
+      @if (enabled()) {
+        <span class="empty-title">No activity yet</span>
+        @if (allActivity().length > 0) {
+          Nothing of this kind yet. Choose All to see the rest.
+        } @else if (activityFilter() === '') {
+          Tool calls from agents show up here as they happen.
+        } @else {
+          No tool call on this connection. Choose All connections to see the rest.
+        }
+      } @else {
+        <span class="empty-title">Agents are off</span>
+        Turn them on in Apps to let agents use the connections you share.
+      }
+    </p>
+  } @else {
+    <app-mcp-activity-list [items]="activity()" [ruled]="false" />
+  }
+  @if (confirmingClear()) {
+    <ox-confirm-sheet
+      heading="Clear the Activity?"
+      [message]="clearMessage()"
+      confirmLabel="Clear"
+      (confirmed)="clearActivity()"
+      (cancelled)="confirmingClear.set(false)"
+    />
+  }
+</section>

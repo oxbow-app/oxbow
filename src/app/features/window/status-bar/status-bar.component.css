@@ -1,0 +1,140 @@
+:host {
+  display: block;
+  min-inline-size: 0;
+  /* Lets the result status drop its least useful items as the bar narrows (see result-status). */
+  container: status-bar / inline-size;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  block-size: var(--size-statusbar);
+  padding: 0 var(--space-5) 0 var(--space-3);
+  border-top: var(--border-width) solid var(--color-border);
+  background: var(--color-bg-chrome);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Sized from its content, so a live agent call beside it shortens before the results pager does. When even
+   that is not enough, its end is clipped rather than running under the call. */
+.start {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  overflow-x: clip;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+/* Trimmed to its capitals ("UTC"), so centering lines them up with the clock instead of the line's box. */
+.zone-name {
+  text-box: trim-both cap alphabetic;
+}
+
+.read-only {
+  flex: none;
+}
+
+.read-only svg,
+.zone svg {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  color: var(--color-icon);
+}
+
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-5) var(--space-1) var(--space-3);
+  border-top: var(--border-width) solid var(--color-border);
+  background: var(--color-bg-chrome);
+  color: var(--color-warning);
+  font-size: var(--text-sm);
+}
+
+.notice svg {
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+.notice-text {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.spinner {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  color: var(--color-icon);
+  animation: spin calc(8 * var(--duration-fast)) linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+/* Fades in after --delay-busy; it takes its room right away, so the name beside it never moves. */
+.switching {
+  color: var(--color-accent-text);
+  opacity: 0;
+  animation: reveal 0s var(--delay-busy) forwards;
+}
+
+.switching-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@keyframes reveal {
+  to {
+    opacity: 1;
+  }
+}
+
+.lost {
+  gap: var(--space-2);
+  color: var(--color-danger);
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent-text);
+  font: inherit;
+  cursor: default;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}

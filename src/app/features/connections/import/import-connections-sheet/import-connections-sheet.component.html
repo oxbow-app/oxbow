@@ -1,0 +1,83 @@
+<ox-sheet heading="Import Connections" (dismissed)="closed.emit()">
+  @if (outcomeText(); as outcomeText) {
+    <p class="message" role="status">{{ outcomeText }}</p>
+    <div sheetActions>
+      <button oxButton variant="primary" (click)="closed.emit()">Done</button>
+    </div>
+  } @else {
+    @if (scanning()) {
+      <p class="message busy" role="status">
+        <svg lucideLoaderCircle class="spinner" aria-hidden="true"></svg>
+        Looking for connections…
+      </p>
+    } @else if (scanError(); as scanError) {
+      <ox-error-message [error]="scanError" />
+    } @else {
+      <p class="message">
+        Connections from other apps and client files on this computer. Each source becomes a folder.
+      </p>
+      <div class="list">
+        @for (section of listed(); track section.source) {
+          <section class="source" [attr.aria-label]="section.label">
+            <h3 class="source-name">{{ section.label }}</h3>
+            @for (note of section.notes; track note) {
+              <p class="note">{{ note }}</p>
+            }
+            @if (section.connections.length > 0) {
+              <ul class="connections">
+                @for (row of section.connections; track row.key) {
+                  <li>
+                    <label class="row">
+                      <input
+                        type="checkbox"
+                        [checked]="row.checked"
+                        [disabled]="importing()"
+                        (change)="toggle(row.key, $event)"
+                      />
+                      <span class="text">
+                        <span class="name">{{ row.config.name }}</span>
+                        <span class="details">
+                          {{ row.config.engine | engineLabel }} ·
+                          {{ row.config | connectionAddress }}
+                          @if (row.config.user !== '') {
+                            · {{ row.config.user }}
+                          }
+                        </span>
+                      </span>
+                      @for (tag of row.tags; track tag) {
+                        <span class="tag">{{ tag }}</span>
+                      }
+                    </label>
+                  </li>
+                }
+              </ul>
+            } @else if (section.notes.length === 0) {
+              <p class="note">No connections.</p>
+            }
+          </section>
+        } @empty {
+          <p class="note">No other database apps or client files were found on this computer.</p>
+        }
+      </div>
+      @if (absentNote(); as absentNote) {
+        <p class="note">{{ absentNote }}</p>
+      }
+    }
+    @if (importErrorDescription(); as importError) {
+      <ox-error-message [error]="importError" />
+    }
+    <div sheetActions>
+      <button oxButton [disabled]="importing()" (click)="closed.emit()">Cancel</button>
+      @if (foundAny()) {
+        <button
+          oxButton
+          variant="primary"
+          [disabled]="importing() || nothingSelected()"
+          (click)="import()"
+        >
+          {{ importLabel() }}
+        </button>
+      }
+    </div>
+  }
+</ox-sheet>

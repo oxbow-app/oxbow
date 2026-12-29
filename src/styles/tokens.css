@@ -1,0 +1,369 @@
+/*
+ * Oxbow design tokens. The single source of truth for color, type, spacing and sizes.
+ * Rules for using them: .claude/skills/oxbow-design/SKILL.md
+ *
+ * Every color token is light-dark(): the window follows the system appearance, and a manual choice sets
+ * `color-scheme` on :root (light | dark) to override it. Each mode has its own theme. The tokens a theme may change
+ * read a palette variable, `--light-*` on the light side and `--dark-*` on the dark side, so a theme is only a
+ * block of palette values: Mist and Graphite here on :root (the defaults), Paper under `data-light-theme` and Slate
+ * under `data-dark-theme` below. A light theme cannot touch the dark side, nor a dark theme the light side.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Mist, the default light theme: near-neutral grays in the macOS range with a faint teal bias. */
+  --light-bg-content: #ffffff;
+  --light-bg-chrome: #f4f6f7;
+  --light-bg-hover: #e9edef;
+  --light-bg-selected: #e1e7ea;
+  --light-bg-control: #eef1f2;
+  --light-segment-picked: #ffffff;
+  --light-bg-button: #ffffff;
+  --light-bg-input: #ffffff;
+  --light-bg-popover: #ffffff;
+  --light-border: #dfe4e7;
+  --light-border-strong: #c9d0d5;
+  --light-text: #1d2327;
+  --light-text-strong: #0b0f12;
+  --light-text-muted: #5f6a73;
+  --light-text-faint: #9aa4ab;
+  --light-icon: #7d878e;
+  --light-selection-unfocused: #dcdfe2;
+  --light-syntax-comment: #7d878e;
+  --light-syntax-operator: #66717a;
+  --light-syntax-null: #9aa4ab;
+  --light-gutter-text: #a7b0b6;
+  --light-gutter-text-active: #1d2327;
+
+  /* Graphite, the default dark theme: near-black and neutral, no tint. */
+  --dark-bg-content: #0b0c0d;
+  --dark-bg-chrome: #0f1112;
+  --dark-bg-hover: #17191b;
+  --dark-bg-selected: #1d2023;
+  --dark-bg-control: #1c1f21;
+  --dark-segment-picked: #383c40;
+  --dark-bg-button: #1c1f21;
+  --dark-bg-input: #0d0f10;
+  --dark-bg-popover: #16181a;
+  --dark-border: #232629;
+  --dark-border-strong: #303438;
+  --dark-text: #e4e6e8;
+  --dark-text-strong: #f5f6f7;
+  --dark-text-muted: #9ba0a5;
+  --dark-text-faint: #5d6267;
+  --dark-icon: #80868b;
+  --dark-selection-unfocused: #26292c;
+  /* The tints sit on a darker surface than Slate's, so they are a little stronger to stand out as much. */
+  --dark-accent-soft: rgb(76 198 209 / 0.16);
+  --dark-edited-bg: rgb(245 176 66 / 0.16);
+  --dark-deleted-bg: rgb(240 98 98 / 0.15);
+  --dark-inserted-bg: rgb(95 184 107 / 0.15);
+  --dark-syntax-comment: #6c7177;
+  --dark-syntax-operator: #8d9298;
+  --dark-syntax-null: #5d6267;
+  --dark-gutter-text: #50555a;
+  --dark-gutter-text-active: #b9bdc1;
+
+  /* Surfaces: opaque, no vibrancy or glass. */
+  --color-bg-content: light-dark(var(--light-bg-content), var(--dark-bg-content));
+  --color-bg-chrome: light-dark(var(--light-bg-chrome), var(--dark-bg-chrome));
+  --color-bg-hover: light-dark(var(--light-bg-hover), var(--dark-bg-hover));
+  --color-active-line: light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.04));
+  --color-bg-selected: light-dark(var(--light-bg-selected), var(--dark-bg-selected));
+  --color-bg-control: light-dark(var(--light-bg-control), var(--dark-bg-control));
+  /* The picked segment of a segmented control: raised off its track, a step lighter in dark as in light. */
+  --color-segment-picked: light-dark(var(--light-segment-picked), var(--dark-segment-picked));
+  --color-bg-button: light-dark(var(--light-bg-button), var(--dark-bg-button));
+  --color-bg-input: light-dark(var(--light-bg-input), var(--dark-bg-input));
+  --color-bg-popover: light-dark(var(--light-bg-popover), var(--dark-bg-popover));
+  /* Dims the window behind a floating panel (Open Anything) so it reads as on top of everything. */
+  --color-scrim: light-dark(rgb(15 23 30 / 0.18), rgb(0 0 0 / 0.42));
+  /* The knob of a switch stays white in both themes, like AppKit's. */
+  --color-switch-knob: #ffffff;
+  --color-border: light-dark(var(--light-border), var(--dark-border));
+  --color-border-strong: light-dark(var(--light-border-strong), var(--dark-border-strong));
+  --color-scrollbar-thumb: light-dark(rgb(0 0 0 / 0.28), rgb(255 255 255 / 0.26));
+  --color-scrollbar-thumb-hover: light-dark(rgb(0 0 0 / 0.45), rgb(255 255 255 / 0.42));
+
+  /* Text and icons */
+  --color-text: light-dark(var(--light-text), var(--dark-text));
+  --color-text-strong: light-dark(var(--light-text-strong), var(--dark-text-strong));
+  --color-text-muted: light-dark(var(--light-text-muted), var(--dark-text-muted));
+  --color-text-faint: light-dark(var(--light-text-faint), var(--dark-text-faint));
+  --color-icon: light-dark(var(--light-icon), var(--dark-icon));
+
+  /* Accent: river teal, the same in every theme. Used for primary actions, focus and selection only. */
+  --color-accent: light-dark(#0e7f8a, #117d88);
+  --color-accent-hover: light-dark(#0b6d77, #138a96);
+  --color-accent-text: light-dark(#0b6d77, #4cc6d1);
+  --color-on-accent: #ffffff;
+  --color-accent-soft: light-dark(rgb(14 127 138 / 0.1), var(--dark-accent-soft));
+  /* The column finder's matches: the soft accent made opaque, for sticky headers that cells scroll under. */
+  --color-bg-find-match: color-mix(in srgb, var(--color-accent) 12%, var(--color-bg-content));
+  --color-focus-ring: light-dark(rgb(14 127 138 / 0.45), rgb(76 198 209 / 0.5));
+
+  /* Object kinds (sidebar and tab icons) */
+  --color-kind-table: light-dark(#2f6fd6, #6c9ef0);
+  --color-kind-view: light-dark(#7a5ad8, #a58df0);
+  --color-kind-query: light-dark(#c2410c, #f08a5d);
+  --color-kind-schema: light-dark(#0e7f8a, #4cc6d1);
+
+  /* Pending-change states in the results grid */
+  --color-edited-bg: light-dark(rgb(217 119 6 / 0.12), var(--dark-edited-bg));
+  --color-edited-border: light-dark(#d97706, #e3a13d);
+  --color-deleted-bg: light-dark(rgb(220 38 38 / 0.09), var(--dark-deleted-bg));
+  --color-deleted-border: light-dark(#dc2626, #e06363);
+  --color-inserted-bg: light-dark(rgb(22 163 74 / 0.1), var(--dark-inserted-bg));
+  --color-inserted-border: light-dark(#16a34a, #5fb86b);
+
+  /* Status */
+  --color-success: light-dark(#16a34a, #5fb86b);
+  --color-warning: light-dark(#b45309, #e3a13d);
+  --color-danger: light-dark(#dc2626, #e06363);
+
+  /* The window's close button on Windows and Linux turns Windows' red on hover, in both themes. */
+  --color-window-close-hover: light-dark(#c42b1c, #c42b1c);
+  --color-on-window-close: light-dark(#ffffff, #ffffff);
+
+  /* SQL syntax and typed cell values */
+  --syntax-keyword: light-dark(#0a7480, #5cc8d2);
+  --syntax-function: light-dark(#3b5bdb, #9fb7ff);
+  --syntax-string: light-dark(#946200, #d6b16a);
+  --syntax-number: light-dark(#2f6fd1, #6ea8ff);
+  --syntax-type: light-dark(#2f7d3d, #8fd19e);
+  --syntax-comment: light-dark(var(--light-syntax-comment), var(--dark-syntax-comment));
+  --syntax-operator: light-dark(var(--light-syntax-operator), var(--dark-syntax-operator));
+  --syntax-null: light-dark(var(--light-syntax-null), var(--dark-syntax-null));
+  --gutter-text: light-dark(var(--light-gutter-text), var(--dark-gutter-text));
+  --gutter-text-active: light-dark(var(--light-gutter-text-active), var(--dark-gutter-text-active));
+
+  /* macOS list selection: accent while the list has focus, gray when it or the window does not */
+  --color-selection-focused: var(--color-accent);
+  --color-selection-unfocused: light-dark(
+    var(--light-selection-unfocused),
+    var(--dark-selection-unfocused)
+  );
+
+  /* Type */
+  --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+  /* The code font chosen in Settings > General, with its trailing comma, goes first (CodeFontService). */
+  --font-mono: var(--font-mono-chosen,) 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --leading-ui: 1.35;
+  --leading-code: 22px;
+  /* The SQL editor and the results grid, sized in Settings > General (CodeFontService sets them on the root). */
+  --text-editor: var(--text-md);
+  --leading-editor: calc(var(--text-editor) * 1.5 + 1px);
+  --text-grid: var(--text-sm);
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Spacing (4px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  /* Fixed sizes */
+  --size-row: 28px;
+  /* 30px at the default grid text size; grows with it. */
+  --size-grid-row: calc(var(--text-grid) + 17px);
+  --size-control: 26px;
+  --size-icon: 16px;
+  --size-icon-sm: 14px;
+  /* A 16px icon drawn taller than most (the trash), so beside the others it weighs the same: matched blurred, by ink. */
+  --size-icon-tall: 15px;
+  --size-titlebar: 38px;
+  --size-tabbar: 38px;
+  /* Window buttons on Windows and Linux (minimize, maximize, close): Windows' width, and its 10px glyphs. */
+  --size-window-control: 46px;
+  --size-window-control-icon: 10px;
+  --size-toolbar: 52px;
+  /* The query tab's Run bar, a little lower than the window toolbar above it. */
+  --size-editor-toolbar: 48px;
+  /* The strip of result tabs ("1. SELECT", Messages), a little taller than a row. */
+  --size-result-tabs: calc(var(--size-row) + 4px);
+  --size-statusbar: 30px;
+  --size-sidebar: 280px;
+  --size-sidebar-min: 240px;
+  /* Width of the invisible strip that grabs a pane edge for resizing. */
+  --size-resize-hit: 8px;
+  /* Overlay scrollbar: the track width and the transparent inset around its thumb. */
+  --size-scrollbar: 10px;
+  --size-scrollbar-inset: 2px;
+
+  /* Shape and motion */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --border-width: 1px;
+  --border-hairline: 0.5px;
+  --shadow-control: 0 0.5px 1px light-dark(rgb(15 23 30 / 0.12), rgb(0 0 0 / 0.4));
+  --shadow-switch-knob: 0 1px 2px rgb(0 0 0 / 0.25);
+  --shadow-popover:
+    0 0 0 0.5px light-dark(rgb(15 23 30 / 0.12), rgb(255 255 255 / 0.08)),
+    0 8px 24px light-dark(rgb(15 23 30 / 0.14), rgb(0 0 0 / 0.5));
+  --duration-fast: 120ms;
+  /* Rows sliding apart while a row is dragged, and the dragged row settling where it is dropped. */
+  --duration-move: 200ms;
+  /* How long a wait lasts before its busy indicators show, so quick switches do not flash. */
+  --delay-busy: 150ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Window shell, sheets and forms */
+  --space-half: 2px;
+  --size-focus-ring: 3px;
+  --size-tab-max: 200px;
+  /* Empty tab bar kept after the last tab however many are open: grabbing it moves the window. */
+  --size-tabbar-drag-area: 48px;
+  /* An expanded sidebar section never gets shorter than its header plus one row. */
+  --size-sidebar-section-min: 56px;
+  --size-section-divider-hit: 6px;
+  /* Window-level notices stay above everything inside the workspace: grid headers, menus, popovers. */
+  --z-window-notice: 20;
+  --size-sheet: 520px;
+  --size-sheet-compact: 360px;
+  /* A dialog that shows a script, wide enough for a typical line of SQL. */
+  --size-sheet-wide: 720px;
+  /* The scrolling text of a long sheet, such as the third-party licenses. */
+  --size-licenses-text: 60vh;
+  /* Fits "Copied" so the Copy button keeps its width when its label changes. */
+  --size-copy-button: 72px;
+  /* Fits "Saving…" so the Save button keeps its width while it reports progress. */
+  --size-save-button: 84px;
+  --size-popover-history: 460px;
+  --size-popover-max-height: 440px;
+  --size-start-column: 560px;
+  /* The connection form's width, beside the list of saved connections. */
+  --size-connections-form: 600px;
+  --size-form-label: 96px;
+  --size-port-field: 96px;
+  /* An AppKit switch: track and knob. */
+  --size-switch-width: 32px;
+  --size-switch-height: 18px;
+  --size-switch-knob: 14px;
+  --size-export-panel: 340px;
+  --size-export-label: 64px;
+  --size-cell-editor-min: 320px;
+  --size-cell-editor-max: 640px;
+  /* The cell editor's value views (JSON tree, image, hex dump): tall enough to read, short of the window. */
+  --size-value-view: 320px;
+  --size-pending-preview: 560px;
+  /* The diagram's inspector, beside the canvas: room for a column name and its type. */
+  --size-diagram-inspector: 300px;
+  /* Settings > Agents: the agent apps list (name column, row height, one width for Add, Remove and Repair). */
+  --size-mcp-app-name: 128px;
+  --size-mcp-app-row: 40px;
+  --size-mcp-app-action: 72px;
+  /* Settings: the sidebar of General, the agent apps, Activity and the connections, beside the page it opens. */
+  --size-settings-sidebar: 220px;
+  /* An agent app's logo in the Apps list, and the round mark of an Activity entry. */
+  --size-agent-logo: 20px;
+  --size-activity-mark: 24px;
+  /* The narrowest a tile of what a connection's access allows gets before the tiles stack. */
+  --size-access-effect-min: 150px;
+  /* The colored dot before what a connection's access allows: allowed, waits for you, denied. */
+  --size-status-dot: 8px;
+  /* The new-version notice in the main window, and its download bar. */
+  --size-update-notice: 360px;
+  --size-progress-bar: 4px;
+  /* The Import Data sheet: the most its table of columns grows before it scrolls, the narrowest and widest
+     a column of it gets, and the width of the Primary Key popup. */
+  --size-import-preview: 280px;
+  --size-import-column: 120px;
+  --size-import-cell: 180px;
+  --size-import-key: 140px;
+  /* The Import Connections sheet: the most its list of found connections grows before it scrolls. */
+  --size-import-connections-list: 360px;
+  /* The Restore sheet: the most its list of backups grows before it scrolls. */
+  --size-backup-list: 220px;
+  /* Open Anything: how far down the window its field sits, near the middle with room for the list below. */
+  --offset-palette: 32vh;
+  --size-sql-preview-max-height: 240px;
+  --size-hidden-list-max-height: 280px;
+  --size-sql-preview-copy-room: 76px;
+  /* Settings window: the pane's measure. */
+  --size-settings-pane: 760px;
+  /* The Plan tab: a step's share bar with its percentage, and one column of rows, cost or time. */
+  --size-plan-share: 132px;
+  --size-plan-percent: 36px;
+  --size-plan-number: 92px;
+  /* The most a suggested statement or a raw plan grows before it scrolls. */
+  --size-plan-statement-max-height: 96px;
+  --opacity-disabled: 0.5;
+  --opacity-inactive-icon: 0.6;
+  --opacity-hint: 0.75;
+}
+
+/*
+ * Full screen on macOS hides the traffic lights, so the strip kept for them shrinks to a margin, as in native
+ * apps (set by `WindowFullscreenDirective`, never on Windows and Linux, where the strip holds the window buttons).
+ */
+:root[data-window-fullscreen] {
+  --size-titlebar: var(--space-2);
+}
+
+/*
+ * Paper: warm off-white surfaces and warm grays, where Mist is white and cool. Text, borders and selection are at
+ * least as legible as Mist's; the fixed colors (accent, syntax, kinds) lose about 4% contrast on the off-white.
+ */
+:root[data-light-theme='paper'] {
+  --light-bg-content: #fcfaf6;
+  --light-bg-chrome: #f4f0e9;
+  --light-bg-hover: #ebe5db;
+  --light-bg-selected: #e4dccf;
+  --light-bg-control: #efeae2;
+  --light-segment-picked: #fffdfa;
+  --light-bg-button: #fffdfa;
+  --light-bg-input: #fffdfa;
+  --light-bg-popover: #fffdfa;
+  --light-border: #e0d8cb;
+  --light-border-strong: #c8beae;
+  --light-text: #1b1814;
+  --light-text-strong: #060504;
+  --light-text-muted: #655c53;
+  --light-text-faint: #9b9286;
+  --light-icon: #81786d;
+  --light-selection-unfocused: #ddd6cb;
+  --light-syntax-comment: #81786d;
+  --light-syntax-operator: #685f56;
+  --light-syntax-null: #9b9286;
+  --light-gutter-text: #a1988c;
+  --light-gutter-text-active: #1b1814;
+}
+
+/* Slate, the first dark theme: a little lighter than Graphite, with a faint teal bias. */
+:root[data-dark-theme='slate'] {
+  --dark-bg-content: #111416;
+  --dark-bg-chrome: #161a1d;
+  --dark-bg-hover: #1d2226;
+  --dark-bg-selected: #232a2f;
+  --dark-bg-control: #22282c;
+  --dark-segment-picked: #3a4147;
+  --dark-bg-button: #22282c;
+  --dark-bg-input: #14181b;
+  --dark-bg-popover: #1b2024;
+  --dark-border: #252b30;
+  --dark-border-strong: #343c42;
+  --dark-text: #e3e7ea;
+  --dark-text-strong: #f4f7f8;
+  --dark-text-muted: #9aa4ab;
+  --dark-text-faint: #58626a;
+  --dark-icon: #7b858c;
+  --dark-selection-unfocused: #2c3237;
+  --dark-accent-soft: rgb(76 198 209 / 0.14);
+  --dark-edited-bg: rgb(245 176 66 / 0.14);
+  --dark-deleted-bg: rgb(240 98 98 / 0.13);
+  --dark-inserted-bg: rgb(95 184 107 / 0.13);
+  --dark-syntax-comment: #6b767e;
+  --dark-syntax-operator: #8b959c;
+  --dark-syntax-null: #58626a;
+  --dark-gutter-text: #4f585f;
+  --dark-gutter-text-active: #b9c1c6;
+}

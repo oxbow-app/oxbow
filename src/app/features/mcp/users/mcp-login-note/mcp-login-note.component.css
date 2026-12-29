@@ -1,0 +1,28 @@
+.line {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-wrap: pretty;
+}
+
+/* As tall as one line of text, so the icon sits centred on the first line when the note wraps. */
+.line svg {
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: 1lh;
+}
+
+.line[data-tone='warning'] {
+  color: var(--color-warning);
+}
+
+.line[data-tone='safe'] svg {
+  color: var(--color-success);
+}
+
+code {
+  font-family: var(--font-mono);
+}

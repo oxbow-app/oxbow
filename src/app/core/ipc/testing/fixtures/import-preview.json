@@ -1,0 +1,141 @@
+[
+  {
+    "columns": [
+      {
+        "kind": "integer",
+        "name": "id",
+        "suggestedType": "integer"
+      },
+      {
+        "kind": "bigInteger",
+        "name": "big",
+        "suggestedType": "bigint"
+      },
+      {
+        "kind": "decimal",
+        "name": "price",
+        "suggestedType": "numeric"
+      },
+      {
+        "kind": "float",
+        "name": "ratio",
+        "suggestedType": "double precision"
+      },
+      {
+        "kind": "boolean",
+        "name": "active",
+        "suggestedType": "boolean"
+      },
+      {
+        "kind": "date",
+        "name": "born",
+        "suggestedType": "date"
+      },
+      {
+        "kind": "time",
+        "name": "opens",
+        "suggestedType": "time"
+      },
+      {
+        "kind": "timestamp",
+        "name": "seen",
+        "suggestedType": "timestamp"
+      },
+      {
+        "kind": "timestampTz",
+        "name": "paid",
+        "suggestedType": "timestamptz"
+      },
+      {
+        "kind": "json",
+        "name": "meta",
+        "suggestedType": "jsonb"
+      },
+      {
+        "kind": "text",
+        "name": "name",
+        "suggestedType": "text"
+      }
+    ],
+    "encoding": "utf8",
+    "format": "csv",
+    "moreRows": false,
+    "rows": [
+      [
+        {
+          "type": "text",
+          "value": "1"
+        },
+        {
+          "type": "text",
+          "value": "3000000000"
+        },
+        {
+          "type": "text",
+          "value": "19.99"
+        },
+        {
+          "type": "text",
+          "value": "1e-3"
+        },
+        {
+          "type": "text",
+          "value": "true"
+        },
+        {
+          "type": "text",
+          "value": "2026-10-21"
+        },
+        {
+          "type": "text",
+          "value": "09:30"
+        },
+        {
+          "type": "text",
+          "value": "2026-10-21 10:00:00"
+        },
+        {
+          "type": "text",
+          "value": "2026-10-21T10:00:00Z"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "type": "text",
+          "value": "Ada"
+        }
+      ]
+    ],
+    "sampledRows": 1,
+    "separator": "comma",
+    "sheet": null,
+    "sheets": [],
+    "typeChoices": ["text", "integer"]
+  },
+  {
+    "columns": [
+      {
+        "kind": "integer",
+        "name": "id",
+        "suggestedType": "int"
+      }
+    ],
+    "encoding": null,
+    "format": "excel",
+    "moreRows": true,
+    "rows": [
+      [
+        {
+          "type": "int",
+          "value": 1
+        }
+      ]
+    ],
+    "sampledRows": 1000,
+    "separator": null,
+    "sheet": "People",
+    "sheets": ["People", "Orders"],
+    "typeChoices": ["int", "text"]
+  }
+]

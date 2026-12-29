@@ -1,0 +1,93 @@
+<ox-sheet [heading]="heading()" (dismissed)="cancelled.emit()">
+  <form class="form" novalidate [attr.aria-label]="heading()" (submit)="grant($event)">
+    <label class="label" for="grant-scope">On</label>
+    <select id="grant-scope" oxPopupButton [value]="draft().scope" (change)="chooseScope($event)">
+      @for (scope of options().scopes; track scope.scope) {
+        <option [value]="scope.scope">{{ labels[scope.scope] }}</option>
+      }
+    </select>
+
+    @switch (draft().scope) {
+      @case ('database') {
+        <label class="label" for="grant-database">Database</label>
+        <select id="grant-database" oxPopupButton [formField]="form.database">
+          <option value="" disabled>Choose a Database</option>
+          @for (name of databaseNames(); track name) {
+            <option [value]="name">{{ name }}</option>
+          }
+        </select>
+        <ox-field-error class="field-error" [field]="form.database" />
+      }
+      @case ('global') {}
+      @default {
+        <label class="label" for="grant-schema">Schema</label>
+        <select id="grant-schema" oxPopupButton [formField]="form.schema">
+          @if (draft().scope === 'defaultTables') {
+            <option value="">All Schemas</option>
+          } @else {
+            <option value="" disabled>Choose a Schema</option>
+          }
+          @for (name of schemaNames(); track name) {
+            <option [value]="name">{{ name }}</option>
+          }
+        </select>
+        <ox-field-error class="field-error" [field]="form.schema" />
+      }
+    }
+
+    @if (draft().scope === 'table') {
+      <label class="label" for="grant-table">Table</label>
+      <select id="grant-table" oxPopupButton [formField]="form.table">
+        <option value="" disabled>Choose a Table</option>
+        @for (name of tableNames(); track name) {
+          <option [value]="name">{{ name }}</option>
+        }
+      </select>
+      <ox-field-error class="field-error" [field]="form.table" />
+    }
+
+    @if (draft().scope === 'defaultTables') {
+      <label class="label" for="grant-owner">Created By</label>
+      <input id="grant-owner" oxTextField mono [formField]="form.owner" />
+      <ox-field-error class="field-error" [field]="form.owner" />
+    }
+
+    <span class="label" id="grant-privileges">Privileges</span>
+    <fieldset class="choices" aria-labelledby="grant-privileges">
+      @for (choice of choices(); track choice.name) {
+        <label class="choice">
+          <input
+            type="checkbox"
+            [checked]="choice.chosen"
+            (change)="togglePrivilege(choice.name)"
+          />
+          {{ choice.name }}
+        </label>
+      }
+    </fieldset>
+    <ox-field-error class="field-error" [field]="form.privileges" />
+
+    <app-sql-preview
+      [statements]="state.statements()"
+      [loading]="state.previewLoading()"
+      [error]="state.previewError()"
+      hint="Choose where and which privileges to see the SQL."
+    />
+
+    @if (state.applyError(); as error) {
+      <p class="error" role="alert">{{ error }}</p>
+    }
+    <div sheetActions>
+      <button
+        oxButton
+        oxKeepFocus
+        type="button"
+        [disabled]="state.busy()"
+        (click)="cancelled.emit()"
+      >
+        Cancel
+      </button>
+      <button oxButton variant="primary" type="submit" [disabled]="state.busy()">Grant</button>
+    </div>
+  </form>
+</ox-sheet>

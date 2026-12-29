@@ -1,0 +1,22 @@
+:host {
+  display: flex;
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* Like a Finder rename: the field replaces the label in place, one row high. */
+.field {
+  flex: 1;
+  min-inline-size: 0;
+  box-sizing: border-box;
+  block-size: calc(var(--size-row) - var(--space-1));
+  margin-inline-start: calc(-1 * var(--space-1));
+  padding: 0 var(--space-1);
+  border: var(--border-hairline) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 0;
+  background: var(--color-bg-input);
+  color: var(--color-text);
+  font: inherit;
+}

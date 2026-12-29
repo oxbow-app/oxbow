@@ -1,0 +1,144 @@
+@let current = session();
+@if (current.pristine()) {
+  <p class="hint">
+    Run the statement under the cursor with <kbd [oxShortcutKeys]="'Mod+Enter'"></kbd>, or every
+    statement with <kbd [oxShortcutKeys]="'Mod+Shift+Enter'"></kbd>.
+  </p>
+} @else {
+  <div class="root" ngTabs>
+    <div class="bar">
+      <div
+        class="strip"
+        ngTabList
+        aria-label="Results"
+        selectionMode="explicit"
+        [selectedTab]="current.selectedId()"
+        (selectedTabChange)="select($event)"
+      >
+        <div #scroller class="scroller" role="presentation" (wheel)="scrollSideways($event)">
+          @for (result of current.results(); track result.id) {
+            <div
+              class="tab"
+              ngTab
+              [value]="result.id"
+              [class.active]="result.id === current.selectedId()"
+              (auxclick)="closeOnMiddleClick($event, result.id)"
+              (contextmenu)="onContextMenu($event, result)"
+              (keydown)="onTabKeydown($event, result)"
+              (keydown.delete)="current.closeResult(result.id)"
+              (keydown.backspace)="current.closeResult(result.id)"
+            >
+              <app-result-status-icon [status]="result.run.status()" />
+              {{ result.label }}
+              @if (result.run.status() !== 'running') {
+                <button
+                  oxIconButton
+                  class="close"
+                  tabindex="-1"
+                  [label]="'Close ' + result.label"
+                  (click)="close($event, result.id)"
+                >
+                  <svg lucideX aria-hidden="true"></svg>
+                </button>
+              }
+            </div>
+          }
+        </div>
+        @if (current.plan(); as plan) {
+          <div
+            class="tab plan"
+            ngTab
+            [value]="planId"
+            [class.active]="current.selectedId() === planId"
+            (auxclick)="closePlanOnMiddleClick($event)"
+            (keydown.delete)="current.closePlan()"
+            (keydown.backspace)="current.closePlan()"
+          >
+            <span class="slot">
+              @if (plan.status === 'failed') {
+                <svg lucideCircleX class="icon danger" aria-hidden="true"></svg>
+              } @else {
+                <svg lucideListTree class="icon" aria-hidden="true"></svg>
+              }
+            </span>
+            Plan
+            @if (plan.status !== 'running') {
+              <button
+                oxIconButton
+                class="close"
+                tabindex="-1"
+                label="Close Plan"
+                (click)="closePlan($event)"
+              >
+                <svg lucideX aria-hidden="true"></svg>
+              </button>
+            }
+          </div>
+        }
+        @if (current.messages().length > 0) {
+          <div
+            class="tab messages"
+            ngTab
+            [value]="messagesId"
+            [class.active]="current.selectedId() === messagesId"
+            (auxclick)="closeMessagesOnMiddleClick($event)"
+            (keydown.delete)="current.closeMessages()"
+            (keydown.backspace)="current.closeMessages()"
+          >
+            <span class="slot">
+              @if (failed()) {
+                <svg lucideCircleX class="icon danger" aria-hidden="true"></svg>
+              } @else {
+                <svg lucideMessageSquare class="icon" aria-hidden="true"></svg>
+              }
+            </span>
+            Messages
+            @if (!current.running()) {
+              <button
+                oxIconButton
+                class="close"
+                tabindex="-1"
+                label="Close Messages"
+                (click)="closeMessages($event)"
+              >
+                <svg lucideX aria-hidden="true"></svg>
+              </button>
+            }
+          </div>
+        }
+      </div>
+      @if (overflowing()) {
+        <app-result-list-menu
+          [results]="current.results()"
+          [selectedId]="current.selectedId()"
+          (chosen)="choose($event)"
+        />
+      }
+    </div>
+    @for (result of current.results(); track result.id) {
+      <section class="panel" ngTabPanel [value]="result.id" [preserveContent]="true">
+        <ng-template ngTabContent>
+          <app-statement-result [result]="result" [session]="current" />
+        </ng-template>
+      </section>
+    }
+    @if (current.plan(); as plan) {
+      <section class="panel" ngTabPanel [value]="planId" [preserveContent]="true">
+        <ng-template ngTabContent>
+          <app-plan-view
+            [result]="plan"
+            [busy]="current.running()"
+            (analyze)="current.analyzePlan()"
+          />
+        </ng-template>
+      </section>
+    }
+    @if (current.messages().length > 0) {
+      <section class="panel" ngTabPanel [value]="messagesId" [preserveContent]="true">
+        <ng-template ngTabContent>
+          <app-run-messages [messages]="current.messages()" />
+        </ng-template>
+      </section>
+    }
+  </div>
+}

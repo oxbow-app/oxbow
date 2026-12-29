@@ -1,0 +1,136 @@
+:host {
+  display: contents;
+}
+
+/*
+ * A floating layer hanging from the key's cell (`ox-anchored`: flip and height cap). The header stays in view
+ * while the fields scroll.
+ */
+.surface {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  inline-size: var(--size-cell-editor-min);
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-popover);
+  box-shadow: var(--shadow-popover);
+  color: var(--color-text);
+  font: var(--weight-regular) var(--text-md) / var(--leading-ui) var(--font-ui);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  padding-inline-start: var(--space-1);
+}
+
+.kind {
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  color: var(--color-kind-table);
+}
+
+.name {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  color: var(--color-text-strong);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.header button svg {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+.note {
+  margin: 0;
+  padding: 0 var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  column-gap: var(--space-3);
+  min-block-size: 0;
+  margin: 0;
+  overflow-y: auto;
+}
+
+/* Each field spans both columns so name and value line up across rows. */
+.field {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  padding: var(--space-half) var(--space-1);
+  border-radius: var(--radius-sm);
+}
+
+.field.key {
+  background: var(--color-bg-hover);
+}
+
+dt {
+  display: flex;
+  gap: var(--space-1);
+  align-items: baseline;
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.column {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.type {
+  flex: none;
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+}
+
+dd {
+  margin: 0;
+  overflow: hidden;
+  font: var(--weight-regular) var(--text-sm) / var(--leading-ui) var(--font-mono);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The grid's tones: the colour of a value's kind; every value stays left-aligned. */
+dd[data-tone='number'] {
+  color: var(--syntax-number);
+}
+
+dd[data-tone='bool'] {
+  color: var(--syntax-keyword);
+}
+
+dd[data-tone='uuid'] {
+  color: var(--syntax-type);
+}
+
+dd[data-tone='null'],
+dd[data-tone='default'] {
+  color: var(--syntax-null);
+  font-style: italic;
+}
+
+dd[data-tone='bytes'],
+dd[data-tone='other'] {
+  color: var(--color-text-muted);
+}

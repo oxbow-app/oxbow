@@ -1,0 +1,15 @@
+/* Row, selection and focus styles come from shared/outline/outline-rows.css. */
+
+/* Queries line up under the name of a folder row, past its chevron; inside a folder, one step further in. */
+.query-row {
+  padding-inline-start: calc(
+    var(--space-1) + var(--size-icon-sm) + var(--space-2) + var(--depth, 0) * var(--space-4)
+  );
+}
+
+.error {
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+}

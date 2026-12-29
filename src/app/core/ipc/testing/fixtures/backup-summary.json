@@ -1,0 +1,16 @@
+[
+  {
+    "database": "shop",
+    "notExported": [
+      {
+        "kind": "policy",
+        "name": "public.orders.own_orders",
+        "reason": "row-level security is not exported"
+      }
+    ],
+    "path": "/Users/me/Documents/Oxbow Backups/Shop/2026-11-10 14.32.05.sql.gz",
+    "rows": 250000,
+    "sizeBytes": 1048576,
+    "tables": 9
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "at": "2026-10-23T18:00:00Z",
+    "client": "claude-code",
+    "connectionId": "c1",
+    "connectionName": "Bookshop",
+    "message": null,
+    "millis": 4,
+    "result": "done",
+    "rows": 1,
+    "sql": "SELECT 1",
+    "tool": "run_query"
+  },
+  {
+    "at": "2026-10-23T18:00:00Z",
+    "client": "claude-code",
+    "connectionId": "c1",
+    "connectionName": "Bookshop",
+    "message": "Blocked: send exactly one statement.",
+    "millis": 4,
+    "result": "blocked",
+    "rows": null,
+    "sql": "SELECT 1",
+    "tool": "run_query"
+  },
+  {
+    "at": "2026-10-23T18:00:00Z",
+    "client": "claude-code",
+    "connectionId": "c1",
+    "connectionName": "Bookshop",
+    "message": "relation \"x\" does not exist",
+    "millis": 4,
+    "result": "error",
+    "rows": null,
+    "sql": "SELECT 1",
+    "tool": "run_query"
+  },
+  {
+    "at": "2026-10-23T18:00:00Z",
+    "client": "claude-code",
+    "connectionId": "c1",
+    "connectionName": "Bookshop",
+    "message": "Sent for review: 2 updates, 1 delete on public.books",
+    "millis": 4,
+    "result": "review",
+    "rows": 3,
+    "sql": "SELECT 1",
+    "tool": "run_query"
+  }
+]

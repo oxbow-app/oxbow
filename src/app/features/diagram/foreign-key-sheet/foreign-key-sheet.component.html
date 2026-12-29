@@ -1,0 +1,30 @@
+<ox-sheet heading="New Foreign Key" (dismissed)="closed.emit()">
+  <form class="form" novalidate aria-label="New Foreign Key" (submit)="add($event)">
+    <span class="label">From</span>
+    <span class="path">{{ request().table }}.{{ request().column }}</span>
+    <span class="label">References</span>
+    <span class="path">{{ request().referencedTable }}.{{ request().referencedColumn }}</span>
+
+    <label class="label" for="foreign-key-sheet-name">Name</label>
+    <input id="foreign-key-sheet-name" oxTextField mono [formField]="form.name" />
+    <ox-field-error class="error" [field]="form.name" />
+
+    <label class="label" for="foreign-key-sheet-on-delete">On Delete</label>
+    <select id="foreign-key-sheet-on-delete" oxPopupButton [formField]="form.onDelete">
+      @for (action of actions; track action.value) {
+        <option [value]="action.value">{{ action.label }}</option>
+      }
+    </select>
+    <label class="label" for="foreign-key-sheet-on-update">On Update</label>
+    <select id="foreign-key-sheet-on-update" oxPopupButton [formField]="form.onUpdate">
+      @for (action of actions; track action.value) {
+        <option [value]="action.value">{{ action.label }}</option>
+      }
+    </select>
+
+    <div sheetActions>
+      <button oxButton oxKeepFocus (click)="closed.emit()">Cancel</button>
+      <button oxButton variant="primary" type="submit">Add</button>
+    </div>
+  </form>
+</ox-sheet>

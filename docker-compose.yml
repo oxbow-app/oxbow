@@ -1,0 +1,114 @@
+# Local databases for Oxbow's integration tests and manual testing.
+# Ports are offset so they never clash with a database already running on the Mac.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: oxbow
+      POSTGRES_PASSWORD: oxbow
+      POSTGRES_DB: oxbow
+    ports:
+      - "54329:5432"
+    # TLS with the throwaway test certificates; the key must belong to postgres with mode 600, so it is copied
+    # out of the read-only mount before the server starts. Client certificates signed by `client-ca.crt` are
+    # trusted, and `pg_hba.conf` makes the user `oxbow_cert` log in with one.
+    volumes:
+      - ./src-tauri/tests/fixtures/tls:/tls:ro
+    entrypoint:
+      - sh
+      - -c
+      - >-
+        install -o postgres -m 600 /tls/server.key /tls/server.crt /tls/client-ca.crt /tls/pg_hba.conf
+        /var/lib/postgresql/ &&
+        exec docker-entrypoint.sh postgres -c ssl=on
+        -c ssl_cert_file=/var/lib/postgresql/server.crt -c ssl_key_file=/var/lib/postgresql/server.key
+        -c ssl_ca_file=/var/lib/postgresql/client-ca.crt -c hba_file=/var/lib/postgresql/pg_hba.conf
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U oxbow -d oxbow"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: oxbow
+      MYSQL_USER: oxbow
+      MYSQL_PASSWORD: oxbow
+      MYSQL_DATABASE: oxbow
+    ports:
+      - "33069:3306"
+    # TLS with the throwaway test certificates (MySQL would otherwise generate its own at first start). The key
+    # must be readable by the mysql user, so both files are copied out of the read-only mount before the server
+    # starts. TLS stays optional (`require_secure_transport` is off) so the driver's plain mode can be tested.
+    # `--ssl-ca` also holds `client-ca.crt`, which signs the client certificates of the tests' `REQUIRE X509`
+    # user; MySQL refuses a CA file that does not verify its own server certificate, hence the bundle.
+    volumes:
+      - ./src-tauri/tests/fixtures/tls:/tls:ro
+    entrypoint:
+      - sh
+      - -c
+      - >-
+        install -d -o mysql -m 700 /etc/mysql-tls &&
+        install -o mysql -m 600 /tls/server.key /tls/server.crt /etc/mysql-tls/ &&
+        cat /tls/ca.crt /tls/client-ca.crt > /etc/mysql-tls/ca-bundle.crt &&
+        exec docker-entrypoint.sh mysqld --ssl-ca=/etc/mysql-tls/ca-bundle.crt
+        --ssl-cert=/etc/mysql-tls/server.crt --ssl-key=/etc/mysql-tls/server.key
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uoxbow -poxbow --silent"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+
+  mariadb:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: oxbow
+      MARIADB_USER: oxbow
+      MARIADB_PASSWORD: oxbow
+      MARIADB_DATABASE: oxbow
+    ports:
+      - "33079:3306"
+    # TLS with the same throwaway certificates as MySQL. The key must be readable by the mysql user, so both
+    # files are copied out of the read-only mount before the server starts. TLS stays optional, so the
+    # driver's plain mode can be tested.
+    volumes:
+      - ./src-tauri/tests/fixtures/tls:/tls:ro
+    entrypoint:
+      - sh
+      - -c
+      - >-
+        install -d -o mysql -m 700 /etc/mysql-tls &&
+        install -o mysql -m 600 /tls/server.key /tls/server.crt /tls/ca.crt /etc/mysql-tls/ &&
+        exec docker-entrypoint.sh mariadbd --ssl-ca=/etc/mysql-tls/ca.crt
+        --ssl-cert=/etc/mysql-tls/server.crt --ssl-key=/etc/mysql-tls/server.key
+    healthcheck:
+      test: ["CMD-SHELL", "healthcheck.sh --connect --innodb_initialized"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+
+  # SSH server for the tunnel tests (tests/ssh_tunnel.rs), on the compose network so `postgres` and `mysql`
+  # resolve from it. User `oxbow` logs in with the password `oxbow` or the test-only keys in
+  # `src-tauri/tests/fixtures/ssh/`; port forwarding is turned on by the mounted sshd_config.d. Its host key is
+  # generated when the container is created, so the tests learn it through the "unknown host" path.
+  sshd:
+    image: lscr.io/linuxserver/openssh-server:10.3_p1-r1-ls239
+    environment:
+      USER_NAME: oxbow
+      USER_PASSWORD: oxbow
+      PASSWORD_ACCESS: "true"
+      PUBLIC_KEY_DIR: /authorized
+    ports:
+      - "22229:2222"
+    volumes:
+      - ./src-tauri/tests/fixtures/ssh/authorized:/authorized:ro
+      - ./src-tauri/tests/fixtures/ssh/sshd_config.d:/config/sshd/sshd_config.d:ro
+    depends_on:
+      - postgres
+      - mysql
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 2222"]
+      interval: 2s
+      timeout: 3s
+      retries: 30

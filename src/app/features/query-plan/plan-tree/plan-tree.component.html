@@ -1,0 +1,105 @@
+@if (measured()) {
+  <!-- The cells repeat these as their accessible names, so the headings stay out of the tree. -->
+  <div class="head" aria-hidden="true">
+    <span class="heading">Step</span>
+    <span class="heading">{{ shareHeading() }}</span>
+    <span class="heading number">Est. Rows</span>
+    @if (analyzed()) {
+      <span class="heading number">Rows</span>
+    }
+    <span class="heading number">Cost</span>
+    @if (analyzed()) {
+      <span class="heading number">Time</span>
+      <span class="heading number">Loops</span>
+    }
+  </div>
+}
+<ul ngTree #tree="ngTree" class="tree" aria-label="Plan">
+  <ng-template
+    [ngTemplateOutlet]="branch"
+    [ngTemplateOutletContext]="{ rows: rows(), parent: tree }"
+  />
+</ul>
+
+<ng-template #branch let-rows="rows" let-parent="parent">
+  @for (row of rows; track row.id) {
+    <li
+      ngTreeItem
+      #item="ngTreeItem"
+      class="item"
+      [parent]="parent"
+      [value]="row.value"
+      [label]="row.label"
+      [expanded]="row.expanded"
+      (expandedChange)="setExpanded(row.id, $event)"
+    >
+      <div
+        class="row"
+        [class.collapsed]="!row.expanded"
+        [class.expensive]="row.mostExpensive"
+        [style.--depth]="row.depth"
+      >
+        <div class="step">
+          <div class="title">
+            @if (row.children.length > 0) {
+              <!-- Lucide rewrites the svg's class attribute, so the collapsed state sits on the row. -->
+              <svg lucideChevronDown class="chevron" [strokeWidth]="2" aria-hidden="true"></svg>
+            } @else {
+              <span class="chevron"></span>
+            }
+            <span class="operation">{{ row.operation }}</span>
+            @if (row.table) {
+              <span class="table">{{ row.table }}</span>
+            }
+            @if (row.index) {
+              <span class="index">using {{ row.index }}</span>
+            }
+          </div>
+          @for (note of row.notes; track $index) {
+            <p class="note">{{ note }}</p>
+          }
+          @for (warning of row.warnings; track $index) {
+            <p class="warning">
+              <svg lucideTriangleAlert class="warning-icon" aria-hidden="true"></svg>
+              {{ warning }}
+            </p>
+          }
+        </div>
+        @if (measured()) {
+          <span class="share" [attr.aria-label]="shareHeading() + ' ' + row.shareText">
+            @if (row.sharePercent !== null) {
+              <span class="bar" aria-hidden="true">
+                <span class="fill" [style.inline-size.%]="row.sharePercent"></span>
+              </span>
+              <span class="percent" aria-hidden="true">{{ row.shareText }}</span>
+            }
+          </span>
+          <span class="number" [attr.aria-label]="'Estimated rows ' + row.estimatedRows">{{
+            row.estimatedRows
+          }}</span>
+          @if (analyzed()) {
+            <span class="number" [attr.aria-label]="'Rows ' + row.actualRows">{{
+              row.actualRows
+            }}</span>
+          }
+          <span class="number" [attr.aria-label]="'Cost ' + row.cost">{{ row.cost }}</span>
+          @if (analyzed()) {
+            <span class="number" [attr.aria-label]="'Time ' + row.time">{{ row.time }}</span>
+            <span class="number" [attr.aria-label]="'Loops ' + row.loops">{{ row.loops }}</span>
+          }
+        }
+      </div>
+
+      @if (row.children.length > 0) {
+        <ul role="group">
+          <ng-template ngTreeItemGroup [ownedBy]="item" #group="ngTreeItemGroup">
+            <ng-template
+              [ngTemplateOutlet]="branch"
+              [ngTemplateOutletContext]="{ rows: row.children, parent: group }"
+            />
+          </ng-template>
+        </ul>
+      }
+    </li>
+  }
+</ng-template>

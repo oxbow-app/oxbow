@@ -1,0 +1,25 @@
+[
+  {
+    "hasMore": true,
+    "offset": 0,
+    "pageSize": 100,
+    "rows": [
+      [
+        {
+          "type": "int",
+          "value": 1
+        },
+        {
+          "type": "text",
+          "value": "first"
+        }
+      ]
+    ]
+  },
+  {
+    "hasMore": false,
+    "offset": 5000,
+    "pageSize": 25,
+    "rows": []
+  }
+]

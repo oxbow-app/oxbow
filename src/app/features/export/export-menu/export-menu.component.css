@@ -1,0 +1,145 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Keeps its pressed look while its popover is open. */
+.trigger:has(+ .panel:popover-open) {
+  background: var(--color-bg-hover);
+}
+
+/* Opaque popover surface and shadow; position, flip and height cap come from `ox-anchored`. */
+.panel {
+  inline-size: var(--size-export-panel);
+  padding: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-popover);
+  box-shadow: var(--shadow-popover);
+  color: var(--color-text);
+  font: var(--weight-regular) var(--text-md) / var(--leading-ui) var(--font-ui);
+  opacity: 1;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    display var(--duration-fast) allow-discrete,
+    overlay var(--duration-fast) allow-discrete;
+}
+
+.panel:not(:popover-open) {
+  opacity: 0;
+}
+
+@starting-style {
+  .panel:popover-open {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: none;
+  }
+}
+
+.form {
+  display: grid;
+  grid-template-columns: var(--size-export-label) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.title {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+.label {
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+.checks {
+  display: grid;
+  gap: var(--space-1);
+  align-self: start;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.check input {
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+.hint,
+.status,
+.actions {
+  grid-column: 2;
+}
+
+.hint {
+  margin: 0;
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+  text-wrap: pretty;
+}
+
+.status {
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.status:empty {
+  display: none;
+}
+
+.done {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-success);
+}
+
+.done svg {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+.progress,
+.muted {
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+/* Wide enough for "Copied", so swapping the label never resizes the button or the panel. */
+.copy {
+  justify-content: center;
+  min-inline-size: var(--size-copy-button);
+}
+
+/* Fits "Saving…", the longest of Save…, Saving… and Saved, so the label swap never moves the panel. */
+.save {
+  justify-content: center;
+  min-inline-size: var(--size-save-button);
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

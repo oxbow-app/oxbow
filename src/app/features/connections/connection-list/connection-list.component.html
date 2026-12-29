@@ -1,0 +1,128 @@
+<ul
+  ngTree
+  #list="ngTree"
+  class="list"
+  aria-label="Saved connections"
+  selectionMode="follow"
+  cdkDropList
+  #dropList="cdkDropList"
+  cdkDropListSortingDisabled
+  [cdkDropListDisabled]="tree().filtering"
+  [(value)]="selected"
+  (cdkDropListDropped)="drop()"
+  (keydown)="onKeydown($event)"
+>
+  @if (adding()) {
+    <li class="item" ngTreeItem [parent]="list" [value]="newId" label="New Connection">
+      <div class="row">
+        <svg lucideDatabasePlus class="icon" aria-hidden="true"></svg>
+        <span class="text">
+          <span class="name">New Connection</span>
+          <span class="details">{{
+            edited().has(newId) ? 'Not saved yet · Edited' : 'Not saved yet'
+          }}</span>
+        </span>
+      </div>
+    </li>
+  }
+
+  @for (item of tree().items; track item.key) {
+    @if (item.kind === 'connection') {
+      <ng-container
+        [ngTemplateOutlet]="connectionRow"
+        [ngTemplateOutletContext]="{ connection: item.connection, parent: list, groupId: null }"
+      />
+    } @else {
+      @let node = item.node;
+      <li
+        ngTreeItem
+        #treeItem="ngTreeItem"
+        class="item"
+        [parent]="list"
+        [value]="node.group.id"
+        [label]="node.group.name"
+        [selectable]="false"
+        [expanded]="node.expanded"
+        (expandedChange)="onExpandedChange(node, $event, treeItem)"
+        [attr.data-group-id]="node.group.id"
+        [class.dragged]="node.group.id === drag.draggedGroupId()"
+      >
+        <div
+          class="row group-row"
+          [class.collapsed]="!node.expanded"
+          [class.drop-into]="node.group.id === drag.dropIntoGroupId()"
+          [style.--shift.px]="drag.rowShifts().groups[node.group.id]"
+          cdkDrag
+          cdkDragLockAxis="y"
+          cdkDragPreviewContainer="parent"
+          [cdkDragData]="{
+            isGroup: true,
+            id: node.group.id,
+            groupId: null,
+            expanded: node.expanded,
+          }"
+          (cdkDragStarted)="drag.start($event.source.data)"
+          (cdkDragMoved)="drag.follow($event, dropList)"
+          (contextmenu)="openGroupMenu($event, node.group.id)"
+        >
+          <!-- Lucide rewrites the svg's class attribute, so the collapsed state sits on the row. -->
+          <svg lucideChevronDown class="chevron" aria-hidden="true"></svg>
+          <svg lucideFolder class="icon" aria-hidden="true"></svg>
+          <span class="group-name">{{ node.group.name }}</span>
+          <span class="count">{{ node.connections.length }}</span>
+        </div>
+        <ul role="group">
+          <ng-template ngTreeItemGroup [ownedBy]="treeItem" #group="ngTreeItemGroup">
+            @for (connection of node.connections; track connection.id) {
+              <ng-container
+                [ngTemplateOutlet]="connectionRow"
+                [ngTemplateOutletContext]="{ connection, parent: group, groupId: node.group.id }"
+              />
+            }
+          </ng-template>
+        </ul>
+      </li>
+    }
+  }
+
+  <!-- Declared inside the list, so its rows find the tree and the drop list. -->
+  <ng-template #connectionRow let-connection="connection" let-parent="parent" let-groupId="groupId">
+    <li
+      ngTreeItem
+      class="item"
+      [parent]="parent"
+      [value]="connection.id"
+      [label]="connection.name"
+      [attr.data-connection-id]="connection.id"
+      (dblclick)="activated.emit(connection.id)"
+      (contextmenu)="openConnectionMenu($event, connection.id)"
+    >
+      <div
+        class="row"
+        [class.connecting]="connection.id === connectingId()"
+        [style.--depth]="groupId === null ? 0 : 1"
+        [style.--shift.px]="drag.rowShifts().items[connection.id]"
+        cdkDrag
+        cdkDragLockAxis="y"
+        cdkDragPreviewContainer="parent"
+        [cdkDragData]="{ id: connection.id, isGroup: false, groupId, expanded: false }"
+        (cdkDragStarted)="drag.start($event.source.data)"
+        (cdkDragMoved)="drag.follow($event, dropList)"
+      >
+        <svg lucideDatabase class="icon" aria-hidden="true"></svg>
+        <span class="text">
+          <span class="name">{{ connection.name }}</span>
+          <span class="details">
+            @if (connection.id === connectingId()) {
+              Connecting…
+            } @else if (edited().has(connection.id)) {
+              Edited · not saved
+            } @else {
+              {{ connection.engine | engineLabel }} · {{ connection | connectionAddress }}
+            }
+          </span>
+        </span>
+      </div>
+    </li>
+  </ng-template>
+</ul>

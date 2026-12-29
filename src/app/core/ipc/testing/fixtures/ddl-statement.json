@@ -1,0 +1,7 @@
+[
+  {
+    "change": 1,
+    "lastChange": 1,
+    "sql": "ALTER TABLE \"public\".\"people\" ADD COLUMN \"email\" varchar(120)"
+  }
+]

@@ -1,0 +1,32 @@
+/* Keeps its full width: squeezed, the pager and its rows-per-page menu would cut their own labels. The status
+   bar clips it instead. */
+:host {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.item {
+  white-space: nowrap;
+}
+
+.elapsed {
+  color: var(--color-text-faint);
+}
+
+/*
+ * A narrow status bar drops the run time first and then the column count, so the pager stays whole instead of
+ * being cut under the connection name.
+ */
+@container status-bar (inline-size < 58rem) {
+  .elapsed {
+    display: none;
+  }
+}
+
+@container status-bar (inline-size < 50rem) {
+  .columns {
+    display: none;
+  }
+}

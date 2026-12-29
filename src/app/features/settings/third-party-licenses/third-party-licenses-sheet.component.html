@@ -1,0 +1,15 @@
+<ox-sheet heading="Third-Party Licenses" (dismissed)="dismissed.emit()">
+  <p class="hint">
+    Oxbow is built with the open source software below, each under its own license.
+  </p>
+  @if (notices.hasValue()) {
+    <pre class="notices" tabindex="0" aria-label="Licenses">{{ notices.value() }}</pre>
+  } @else if (notices.error()) {
+    <p class="hint">The licenses could not be loaded.</p>
+  } @else {
+    <p class="hint">Loading…</p>
+  }
+  <div sheetActions>
+    <button oxButton variant="primary" (click)="dismissed.emit()">Done</button>
+  </div>
+</ox-sheet>

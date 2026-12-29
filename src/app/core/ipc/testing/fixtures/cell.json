@@ -1,0 +1,104 @@
+[
+  {
+    "type": "null"
+  },
+  {
+    "type": "bool",
+    "value": true
+  },
+  {
+    "type": "int",
+    "value": 42
+  },
+  {
+    "type": "int",
+    "value": -9007199254740991
+  },
+  {
+    "type": "int",
+    "value": "9007199254740992"
+  },
+  {
+    "type": "int",
+    "value": "-9223372036854775808"
+  },
+  {
+    "type": "float",
+    "value": 1.5
+  },
+  {
+    "type": "float",
+    "value": -0.0
+  },
+  {
+    "type": "float",
+    "value": "NaN"
+  },
+  {
+    "type": "float",
+    "value": "Infinity"
+  },
+  {
+    "type": "float",
+    "value": "-Infinity"
+  },
+  {
+    "type": "decimal",
+    "value": "12345678901234567890.0001"
+  },
+  {
+    "type": "text",
+    "value": "ñandú 🦀"
+  },
+  {
+    "type": "bytes",
+    "value": "00abff"
+  },
+  {
+    "type": "json",
+    "value": "{\"b\":1,\"a\":12345678901234567890123}"
+  },
+  {
+    "type": "uuid",
+    "value": "6f1c1a4e-5b8e-4f0a-9c3d-2a1b0c9d8e7f"
+  },
+  {
+    "type": "date",
+    "value": "2026-10-21"
+  },
+  {
+    "type": "time",
+    "value": "23:59:59.999999+05:30"
+  },
+  {
+    "type": "timestamp",
+    "value": "2026-10-21T01:56:09.123456"
+  },
+  {
+    "type": "timestampTz",
+    "value": "2026-10-21T01:56:09-03:00"
+  },
+  {
+    "type": "array",
+    "value": [
+      {
+        "type": "int",
+        "value": 1
+      },
+      {
+        "type": "null"
+      },
+      {
+        "type": "array",
+        "value": []
+      }
+    ]
+  },
+  {
+    "type": "other",
+    "value": {
+      "text": "'a':1",
+      "typeName": "tsvector"
+    }
+  }
+]

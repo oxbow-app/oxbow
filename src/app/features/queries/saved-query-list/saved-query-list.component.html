@@ -1,0 +1,166 @@
+@if (error(); as error) {
+  <p class="error" role="alert">{{ error }}</p>
+}
+
+@if (hasRows()) {
+  <ul
+    ngTree
+    #outline="ngTree"
+    cdkDropList
+    #dropList="cdkDropList"
+    cdkDropListSortingDisabled
+    [cdkDropListDisabled]="filterText() !== ''"
+    (cdkDropListDropped)="drop()"
+    class="outline"
+    [class.drop-out]="drag.droppingOut()"
+    aria-label="Saved queries"
+    selectionMode="explicit"
+    [value]="selectedIds()"
+    (keydown)="onKeydown($event)"
+  >
+    @for (item of tree(); track item.id) {
+      @if (item.kind === 'query') {
+        <ng-container
+          [ngTemplateOutlet]="queryRow"
+          [ngTemplateOutletContext]="{ query: item.query, parent: outline, folderId: null }"
+        />
+      } @else {
+        @let node = item.node;
+        <li
+          ngTreeItem
+          #folderItem="ngTreeItem"
+          class="item folder"
+          [parent]="outline"
+          [value]="node.folder.id"
+          [label]="node.folder.name"
+          [selectable]="false"
+          [expanded]="node.expanded"
+          (expandedChange)="onExpandedChange(node, $event, folderItem)"
+          [attr.data-folder-id]="node.folder.id"
+          [class.dragged]="node.folder.id === drag.draggedGroupId()"
+        >
+          <div
+            class="row folder-row"
+            [class.collapsed]="!node.expanded"
+            [class.drop-into]="node.folder.id === drag.dropIntoGroupId()"
+            [style.--shift.px]="drag.rowShifts().groups[node.folder.id]"
+            cdkDrag
+            cdkDragLockAxis="y"
+            cdkDragPreviewContainer="parent"
+            [cdkDragDisabled]="!order.isManual() || folders.renamingId() === node.folder.id"
+            [cdkDragData]="{
+              isGroup: true,
+              id: node.folder.id,
+              groupId: null,
+              expanded: node.expanded,
+            }"
+            (cdkDragStarted)="drag.start($event.source.data)"
+            (cdkDragMoved)="drag.follow($event, dropList)"
+            (dblclick)="folders.startRename(node.folder.id)"
+            (contextmenu)="openFolderMenu($event, node)"
+          >
+            <!-- Lucide rewrites the svg's class attribute, so the collapsed state sits on the row. -->
+            <svg lucideChevronDown class="chevron" aria-hidden="true"></svg>
+            <svg lucideFolder class="icon" aria-hidden="true"></svg>
+            @if (folders.renamingId() === node.folder.id) {
+              <app-inline-name-field
+                label="Folder name"
+                [value]="node.folder.name"
+                (committed)="folders.rename(node.folder.id, $event)"
+                (cancelled)="folders.cancelRename()"
+              />
+            } @else {
+              <span class="label">{{ node.folder.name }}</span>
+              <span class="count push">{{ node.queries.length }}</span>
+            }
+          </div>
+          <ul role="group">
+            <ng-template ngTreeItemGroup [ownedBy]="folderItem" #group="ngTreeItemGroup">
+              @for (query of node.queries; track query.id) {
+                <ng-container
+                  [ngTemplateOutlet]="queryRow"
+                  [ngTemplateOutletContext]="{ query, parent: group, folderId: node.folder.id }"
+                />
+              }
+            </ng-template>
+          </ul>
+        </li>
+      }
+    }
+
+    <!-- Declared inside the tree, so its rows find it. -->
+    <ng-template #queryRow let-query="query" let-parent="parent" let-folderId="folderId">
+      <li
+        ngTreeItem
+        class="item"
+        [parent]="parent"
+        [value]="query.id"
+        [label]="query.name"
+        [attr.data-query-id]="query.id"
+      >
+        <div
+          class="row query-row"
+          [style.--depth]="folderId === null ? 0 : 1"
+          [style.--shift.px]="drag.rowShifts().items[query.id]"
+          cdkDrag
+          cdkDragLockAxis="y"
+          cdkDragPreviewContainer="parent"
+          [cdkDragDisabled]="saved.renamingId() === query.id"
+          [cdkDragData]="{ isGroup: false, id: query.id, groupId: folderId, expanded: false }"
+          (cdkDragStarted)="drag.start($event.source.data)"
+          (cdkDragMoved)="drag.follow($event, dropList)"
+          (click)="onClick(query)"
+          (dblclick)="saved.startRename(query.id)"
+          (contextmenu)="onContextMenu($event, query)"
+        >
+          <svg lucideFileCode class="icon kind-query" [strokeWidth]="1.75" aria-hidden="true"></svg>
+          @if (saved.renamingId() === query.id) {
+            <app-inline-name-field
+              label="Query name"
+              [value]="query.name"
+              (committed)="saved.rename(query.id, $event)"
+              (cancelled)="saved.cancelRename()"
+            />
+          } @else {
+            <span class="label">{{ query.name }}</span>
+            <app-saved-query-menu
+              [queryId]="query.id"
+              [name]="query.name"
+              [folders]="folders.folders()"
+              [folderId]="folderId"
+              [steps]="stepsOf(query.id)"
+              (chosen)="onAction($event, query)"
+              (moved)="moveTo(query, $event)"
+            />
+          }
+        </div>
+      </li>
+    </ng-template>
+  </ul>
+} @else if (!saved.isLoading()) {
+  <p class="hint">{{ emptyText() }}</p>
+}
+
+@if (confirming(); as query) {
+  <ox-confirm-sheet
+    [heading]="'Delete “' + query.name + '”?'"
+    message="The query is removed from this connection. Its tab closes."
+    confirmLabel="Delete"
+    [busy]="deleting()"
+    [error]="saved.error()"
+    (confirmed)="confirmDelete()"
+    (cancelled)="confirming.set(null)"
+  />
+}
+
+@if (confirmingFolder(); as folder) {
+  <ox-confirm-sheet
+    [heading]="'Delete “' + folder.name + '”?'"
+    message="Its queries are not deleted: they move out of the folder."
+    confirmLabel="Delete Folder"
+    [busy]="deleting()"
+    [error]="folders.error()"
+    (confirmed)="confirmDeleteFolder()"
+    (cancelled)="confirmingFolder.set(null)"
+  />
+}

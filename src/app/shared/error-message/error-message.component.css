@@ -1,0 +1,17 @@
+:host {
+  display: grid;
+  gap: var(--space-half);
+  min-inline-size: 0;
+  font-size: var(--text-sm);
+}
+
+.title {
+  color: var(--color-danger);
+}
+
+.detail {
+  overflow-wrap: anywhere;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  user-select: text;
+}

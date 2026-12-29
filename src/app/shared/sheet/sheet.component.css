@@ -1,0 +1,67 @@
+/* A modal alert in the middle of the window, with no animation: every dialog in the app looks and opens the
+   same way, where it is read. */
+
+/* The dialog sits in the top layer, so the host never takes a place in its parent's layout: in a grid it would
+   add an empty row and push the rest of the window up. */
+:host {
+  display: contents;
+}
+
+dialog {
+  box-sizing: border-box;
+  inline-size: min(var(--size-sheet), 100% - 2 * var(--space-4));
+  /* Its content's height, never the window's: WebKit can stretch a modal dialog between its insets. */
+  block-size: fit-content;
+  max-block-size: calc(100dvh - var(--size-titlebar) - var(--space-6));
+  inset: 0;
+  margin: auto;
+  padding: var(--space-4);
+  overflow: auto;
+  border: var(--border-hairline) solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-popover);
+  box-shadow: var(--shadow-popover);
+  color: var(--color-text);
+}
+
+dialog[open] {
+  display: grid;
+  /* One column that can shrink: wide content (a long line of SQL) scrolls inside it instead of widening the
+     dialog past its edges and pushing the buttons out of sight. */
+  grid-template-columns: minmax(0, 1fr);
+  /* Rows keep their content's height: a row that scrolls by itself would otherwise collapse to nothing. */
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+/* The window behind dims a little and the sheet has an edge, so the sheet reads as on top in both themes. */
+dialog::backdrop {
+  background: var(--color-scrim);
+}
+
+h2 {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  text-wrap: balance;
+}
+
+/* Pinned to the dialog's foot, so a long body that scrolls never hides the buttons. */
+dialog ::ng-deep [sheetActions] {
+  position: sticky;
+  inset-block-end: 0;
+  /* Covers the dialog's padding below the buttons, where a scrolling body would otherwise show. */
+  box-shadow: 0 var(--space-6) 0 var(--color-bg-popover);
+  background: var(--color-bg-popover);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding-top: var(--space-1);
+}
+
+dialog ::ng-deep [sheetActions] .leading {
+  margin-inline-end: auto;
+}

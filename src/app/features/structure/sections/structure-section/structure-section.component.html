@@ -1,0 +1,31 @@
+<header>
+  @if (count() === 0) {
+    <!-- Nothing to list: the heading and why, on the band itself, with nothing to unfold. -->
+    <h2 class="title" [id]="headingId">{{ heading() }}</h2>
+    <span class="empty">{{ emptyText() }}</span>
+  } @else {
+    <h2 class="title" [id]="headingId">
+      <button
+        type="button"
+        class="toggle"
+        [class.folded]="folded()"
+        [attr.aria-expanded]="!folded()"
+        [attr.aria-controls]="bodyId"
+        (click)="sections.toggle(heading())"
+      >
+        <svg lucideChevronDown class="chevron" [strokeWidth]="2" aria-hidden="true"></svg>
+        {{ heading() }}
+      </button>
+    </h2>
+    @if (count() !== null) {
+      <span class="count">{{ count() }}</span>
+    }
+  }
+  <span class="spacer"></span>
+  <ng-content select="[sectionActions]" />
+</header>
+@if (count() !== 0) {
+  <div class="body" [id]="bodyId" [hidden]="folded()">
+    <ng-content />
+  </div>
+}

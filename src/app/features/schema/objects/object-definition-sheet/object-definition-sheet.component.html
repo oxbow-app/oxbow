@@ -1,0 +1,17 @@
+<ox-sheet [heading]="heading()" (dismissed)="closed.emit()">
+  @if (error(); as error) {
+    <ox-error-message [error]="error" />
+  } @else if (definition.hasValue()) {
+    <div class="script">
+      <ox-sql-viewer [engine]="engine()" [text]="definition.value()" />
+    </div>
+  } @else {
+    <p class="note" role="status">Loading the definition…</p>
+  }
+  <div sheetActions>
+    <button oxButton [disabled]="!definition.hasValue()" (click)="copy()">
+      {{ copied() ? 'Copied' : 'Copy' }}
+    </button>
+    <button oxButton variant="primary" (click)="closed.emit()">Done</button>
+  </div>
+</ox-sheet>

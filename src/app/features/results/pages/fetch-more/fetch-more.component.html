@@ -1,0 +1,25 @@
+@let current = run();
+@if (current.fetchingMore()) {
+  <span class="status" aria-live="polite">Fetching… {{ bufferedLabel() }}</span>
+  <button type="button" class="action" (click)="stop()">Stop</button>
+} @else if (current.canFetchMore()) {
+  @if (current.atMemoryLimit()) {
+    <span class="hint" [title]="memoryLimitTitle">Stopped at the memory limit</span>
+  }
+  <button type="button" class="action" [title]="stepTitle" (click)="fetchNext()">Fetch More</button>
+  <button type="button" class="action" title="Fetch every remaining row" (click)="fetchAll()">
+    Fetch All
+  </button>
+} @else if (current.truncated()) {
+  <span
+    class="hint"
+    title="The rest closed when the connection ran something else, or after 10 minutes unused. Run the query again to see it."
+    >Truncated at {{ bufferedLabel() }}</span
+  >
+}
+@if (partialSort()) {
+  <span class="hint partial-sort" [title]="partialSortTitle()">Only loaded rows are sorted</span>
+}
+@if (errorText(); as error) {
+  <span class="error" role="status">Couldn’t fetch more rows. {{ error }}</span>
+}

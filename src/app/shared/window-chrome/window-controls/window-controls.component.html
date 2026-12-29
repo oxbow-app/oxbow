@@ -1,0 +1,29 @@
+@if (!closeOnly()) {
+  <button type="button" class="control" aria-label="Minimize" title="Minimize" (click)="minimize()">
+    <svg oxWindowMinimizeIcon></svg>
+  </button>
+  @if (maximized()) {
+    <button
+      type="button"
+      class="control"
+      aria-label="Restore"
+      title="Restore"
+      (click)="toggleMaximize()"
+    >
+      <svg oxWindowRestoreIcon></svg>
+    </button>
+  } @else {
+    <button
+      type="button"
+      class="control"
+      aria-label="Maximize"
+      title="Maximize"
+      (click)="toggleMaximize()"
+    >
+      <svg oxWindowMaximizeIcon></svg>
+    </button>
+  }
+}
+<button type="button" class="control close" aria-label="Close" title="Close" (click)="close()">
+  <svg oxWindowCloseIcon></svg>
+</button>

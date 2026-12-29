@@ -1,0 +1,37 @@
+@let current = sheet();
+@switch (current.kind) {
+  @case ('create') {
+    <app-group-name-sheet
+      heading="New Folder"
+      confirmLabel="Create"
+      [takenNames]="takenNames()"
+      [busy]="busy()"
+      [error]="error()"
+      (confirmed)="create($event, current.connectionId)"
+      (cancelled)="closed.emit()"
+    />
+  }
+  @case ('rename') {
+    <app-group-name-sheet
+      heading="Rename Folder"
+      confirmLabel="Rename"
+      [name]="current.group.name"
+      [takenNames]="takenNames()"
+      [busy]="busy()"
+      [error]="error()"
+      (confirmed)="rename(current.group.id, $event)"
+      (cancelled)="closed.emit()"
+    />
+  }
+  @case ('delete') {
+    <ox-confirm-sheet
+      [heading]="'Delete “' + current.group.name + '”?'"
+      message="Its connections are not deleted: they move out of the folder."
+      confirmLabel="Delete Folder"
+      [busy]="busy()"
+      [error]="error()"
+      (confirmed)="remove(current.group.id)"
+      (cancelled)="closed.emit()"
+    />
+  }
+}

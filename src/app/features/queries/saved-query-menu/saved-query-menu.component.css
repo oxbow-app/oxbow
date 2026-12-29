@@ -1,0 +1,22 @@
+:host {
+  display: inline-flex;
+  margin-inline-start: auto;
+}
+
+.more {
+  visibility: hidden;
+  inline-size: calc(var(--size-icon) + var(--space-1));
+  block-size: calc(var(--size-icon) + var(--space-1));
+  color: inherit;
+}
+
+.more svg {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+/* The row shows the button on hover, or while the row has focus. */
+:host-context(.row:hover) .more,
+:host-context(.item:focus-visible) .more {
+  visibility: visible;
+}

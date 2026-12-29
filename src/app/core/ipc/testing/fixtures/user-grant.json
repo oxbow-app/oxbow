@@ -1,0 +1,45 @@
+[
+  {
+    "privileges": ["SELECT", "CREATE VIEW"],
+    "scope": {
+      "kind": "global"
+    }
+  },
+  {
+    "privileges": ["SELECT", "CREATE VIEW"],
+    "scope": {
+      "database": "shop",
+      "kind": "database"
+    }
+  },
+  {
+    "privileges": ["SELECT", "CREATE VIEW"],
+    "scope": {
+      "kind": "schema",
+      "schema": "sales"
+    }
+  },
+  {
+    "privileges": ["SELECT", "CREATE VIEW"],
+    "scope": {
+      "kind": "table",
+      "schema": "sales",
+      "table": "orders"
+    }
+  },
+  {
+    "privileges": ["SELECT", "CREATE VIEW"],
+    "scope": {
+      "kind": "allTables",
+      "schema": "sales"
+    }
+  },
+  {
+    "privileges": ["SELECT", "CREATE VIEW"],
+    "scope": {
+      "kind": "defaultTables",
+      "owner": "app",
+      "schema": null
+    }
+  }
+]

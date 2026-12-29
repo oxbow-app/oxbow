@@ -1,0 +1,39 @@
+<!-- Buttons keep the focus in the field (mousedown), so typing goes on after a click. -->
+<div #bar class="bar" role="search" (mousedown)="keepFocus($event)">
+  <svg lucideSearch class="icon" aria-hidden="true"></svg>
+  <input
+    #field
+    type="text"
+    aria-label="Find Column"
+    placeholder="Find Column"
+    autocomplete="off"
+    autocapitalize="off"
+    spellcheck="false"
+    [attr.aria-describedby]="statusId"
+    [value]="query()"
+    (input)="onInput(field.value)"
+    (keydown)="onKeydown($event)"
+  />
+  <span class="status" aria-live="polite" [id]="statusId">{{ status() }}</span>
+  <button
+    oxIconButton
+    label="Previous Match"
+    shortcut="Shift+Enter"
+    [disabled]="!canStep()"
+    (click)="step(-1)"
+  >
+    <svg lucideChevronUp aria-hidden="true"></svg>
+  </button>
+  <button
+    oxIconButton
+    label="Next Match"
+    shortcut="Enter"
+    [disabled]="!canStep()"
+    (click)="step(1)"
+  >
+    <svg lucideChevronDown aria-hidden="true"></svg>
+  </button>
+  <button oxIconButton label="Close" shortcut="Escape" (click)="finish()">
+    <svg lucideX aria-hidden="true"></svg>
+  </button>
+</div>

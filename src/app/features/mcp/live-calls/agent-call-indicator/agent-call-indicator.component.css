@@ -1,0 +1,48 @@
+:host {
+  display: contents;
+}
+
+/* Gives way first when the bar is full: its text shortens before the results pager beside it, which would
+   otherwise run under it. A grid, so the clipped text adds nothing to its minimum and the icon and Cancel stay. */
+.call {
+  display: inline-grid;
+  flex-shrink: 100;
+  grid-auto-flow: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.icon {
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  color: var(--color-accent-text);
+}
+
+.text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.more {
+  color: var(--color-text-muted);
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent-text);
+  font: inherit;
+  cursor: default;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}

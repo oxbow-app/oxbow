@@ -1,0 +1,93 @@
+@if (table(); as table) {
+  <div class="head">
+    <input
+      oxTextField
+      mono
+      class="name"
+      aria-label="Table name"
+      [value]="table.name"
+      [disabled]="locked()"
+      (change)="rename($event)"
+      (keydown.enter)="$any($event.target).blur()"
+    />
+    <button oxIconButton label="Drop Table" [disabled]="locked()" (click)="drop()">
+      <svg lucideTrash2 aria-hidden="true"></svg>
+    </button>
+  </div>
+  @if (comments()) {
+    <input
+      oxTextField
+      class="comment"
+      aria-label="Table comment"
+      placeholder="Comment"
+      [value]="table.comment ?? ''"
+      [disabled]="locked()"
+      (change)="setComment($event)"
+      (keydown.enter)="$any($event.target).blur()"
+    />
+  }
+  @if (isView()) {
+    <p class="note">Views can’t be edited in the diagram.</p>
+  } @else if (mark() === 'dropped') {
+    <p class="note">This table is dropped when you apply the changes. Undo brings it back.</p>
+  } @else if (mark() === 'added') {
+    <p class="note">New table, created when you apply the changes.</p>
+  }
+  <section class="section" [attr.aria-labelledby]="id + '-columns'">
+    <div class="section-head">
+      <h3 class="section-title" [id]="id + '-columns'">Columns</h3>
+      <button oxIconButton label="Add Column" [disabled]="locked()" (click)="addColumn()">
+        <svg lucidePlus aria-hidden="true"></svg>
+      </button>
+    </div>
+    <ul class="rows list" ngListbox aria-label="Columns" [(value)]="selectedColumns">
+      @for (column of table.columns; track column.name) {
+        <li
+          class="row option"
+          ngOption
+          [value]="column.name"
+          [label]="column.name"
+          [attr.data-mark]="columnMarks().get(column.name) ?? null"
+        >
+          <span class="key" aria-hidden="true">
+            @if (column.isPrimaryKey) {
+              <svg lucideKeyRound class="primary"></svg>
+            }
+          </span>
+          <span class="row-name" [title]="column.name">{{ column.name }}</span>
+          <span class="row-detail" [title]="column.dataType"
+            >{{ column.dataType }}{{ column.nullable ? '' : ' not null' }}</span
+          >
+        </li>
+      }
+    </ul>
+    @if (column(); as column) {
+      <app-column-editor
+        [session]="session()"
+        [table]="table.name"
+        [column]="column"
+        [mark]="columnMarks().get(column.name) ?? null"
+        [locked]="locked() || columnMarks().get(column.name) === 'dropped'"
+        (renamed)="columnRenamed($event)"
+      />
+    }
+  </section>
+  @if (!isView()) {
+    <app-index-list
+      [session]="session()"
+      [table]="table"
+      [marks]="indexMarks()"
+      [locked]="locked()"
+    />
+    <app-foreign-key-list [session]="session()" [table]="table" [locked]="locked()" />
+  }
+}
+@if (dropping(); as request) {
+  <ox-confirm-sheet
+    [heading]="request.heading"
+    [message]="request.message"
+    [confirmLabel]="request.confirmLabel"
+    (confirmed)="confirmDrop()"
+    (cancelled)="dropping.set(null)"
+  />
+}

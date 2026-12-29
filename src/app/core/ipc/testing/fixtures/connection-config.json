@@ -1,0 +1,110 @@
+[
+  {
+    "caFile": "/Users/me/ca.crt",
+    "clientCertificate": {
+      "certFile": "/Users/me/client.crt",
+      "keyFile": "/Users/me/client.key"
+    },
+    "database": "oxbow",
+    "engine": "postgres",
+    "host": "localhost",
+    "id": "c1",
+    "name": "Local Postgres",
+    "port": 54329,
+    "queryTimeoutSeconds": 30,
+    "readOnly": false,
+    "secretRef": "connection:c1",
+    "ssh": null,
+    "tls": "verifyFull",
+    "user": "oxbow"
+  },
+  {
+    "caFile": null,
+    "clientCertificate": null,
+    "database": null,
+    "engine": "mySql",
+    "host": "127.0.0.1",
+    "id": "c2",
+    "name": "Local MySQL",
+    "port": 33069,
+    "queryTimeoutSeconds": null,
+    "readOnly": true,
+    "secretRef": null,
+    "ssh": null,
+    "tls": "disable",
+    "user": "root"
+  },
+  {
+    "caFile": null,
+    "clientCertificate": null,
+    "database": "app",
+    "engine": "postgres",
+    "host": "db.internal",
+    "id": "c3",
+    "name": "Production through the bastion",
+    "port": 5432,
+    "queryTimeoutSeconds": null,
+    "readOnly": false,
+    "secretRef": "connection:c3",
+    "ssh": {
+      "auth": {
+        "method": "password"
+      },
+      "host": "bastion.example.com",
+      "port": 22,
+      "secretRef": "ssh-tunnel:c3",
+      "user": "deploy"
+    },
+    "tls": "verifyFull",
+    "user": "app"
+  },
+  {
+    "caFile": null,
+    "clientCertificate": null,
+    "database": null,
+    "engine": "mySql",
+    "host": "localhost",
+    "id": "c4",
+    "name": "Staging with a key",
+    "port": 3306,
+    "queryTimeoutSeconds": null,
+    "readOnly": false,
+    "secretRef": null,
+    "ssh": {
+      "auth": {
+        "keyFile": "/Users/me/.ssh/id_ed25519",
+        "method": "privateKey"
+      },
+      "host": "10.0.0.5",
+      "port": 2222,
+      "secretRef": null,
+      "user": "deploy"
+    },
+    "tls": "prefer",
+    "user": "app"
+  },
+  {
+    "caFile": null,
+    "clientCertificate": null,
+    "database": null,
+    "engine": "postgres",
+    "host": "localhost",
+    "id": "c5",
+    "name": "Through ssh-agent",
+    "port": 5432,
+    "queryTimeoutSeconds": null,
+    "readOnly": false,
+    "secretRef": null,
+    "ssh": {
+      "auth": {
+        "method": "agent"
+      },
+      "host": "bastion",
+      "port": 22,
+      "secretRef": null,
+      "user": "deploy"
+    },
+    "tls": "disable",
+    "user": "app"
+  }
+]

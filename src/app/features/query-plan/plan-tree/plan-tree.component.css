@@ -1,0 +1,186 @@
+:host {
+  display: block;
+  color: var(--color-text);
+  font-size: var(--text-md);
+  /* One step column; a plan with numbers adds the share and the number columns after it. */
+  --plan-columns: minmax(0, 1fr);
+}
+
+:host(.measured) {
+  --plan-columns: minmax(0, 1fr) var(--size-plan-share)
+    repeat(var(--plan-numbers), var(--size-plan-number));
+}
+
+ul,
+li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.head,
+.row {
+  display: grid;
+  grid-template-columns: var(--plan-columns);
+  column-gap: var(--space-3);
+  padding-inline: var(--space-3);
+}
+
+.head {
+  position: sticky;
+  inset-block-start: 0;
+  align-items: center;
+  block-size: var(--size-row);
+  border-bottom: var(--border-width) solid var(--color-border);
+  background: var(--color-bg-content);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  user-select: none;
+}
+
+.row {
+  align-items: start;
+  min-block-size: var(--size-row);
+  padding-block: var(--space-1);
+  box-sizing: border-box;
+  border-bottom: var(--border-hairline) solid var(--color-border);
+}
+
+.row:hover {
+  background: var(--color-bg-hover);
+}
+
+.item:focus-visible {
+  outline: none;
+}
+
+.item:focus-visible > .row {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.step {
+  min-inline-size: 0;
+  padding-inline-start: calc(var(--depth, 0) * var(--space-4));
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: calc(var(--size-row) - 2 * var(--space-1));
+  white-space: nowrap;
+}
+
+.chevron {
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  color: var(--color-icon);
+  transition: rotate var(--duration-fast) var(--ease-out);
+}
+
+.collapsed .chevron {
+  rotate: -90deg;
+}
+
+.operation {
+  color: var(--color-text-strong);
+  font-weight: var(--weight-semibold);
+}
+
+.table {
+  overflow: hidden;
+  color: var(--color-kind-table);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+}
+
+.index {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+}
+
+.note,
+.warning {
+  margin: 0;
+  /* Under the step's name, past the chevron. */
+  padding-inline-start: calc(var(--size-icon-sm) + var(--space-2));
+  font-size: var(--text-sm);
+}
+
+.note {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.warning {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-warning);
+}
+
+.warning-icon {
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+.share {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  block-size: calc(var(--size-row) - 2 * var(--space-1));
+}
+
+.bar {
+  flex: 1;
+  block-size: var(--size-progress-bar);
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-control);
+}
+
+.fill {
+  display: block;
+  block-size: 100%;
+  /* A step with any share at all still shows a sliver. */
+  min-inline-size: var(--space-half);
+  border-radius: inherit;
+  background: var(--color-icon);
+}
+
+.expensive .fill {
+  background: var(--color-warning);
+}
+
+.percent {
+  flex: none;
+  inline-size: var(--size-plan-percent);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.number {
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: calc(var(--size-row) - 2 * var(--space-1));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.heading.number {
+  font-family: inherit;
+  line-height: inherit;
+}

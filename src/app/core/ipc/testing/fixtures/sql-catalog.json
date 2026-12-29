@@ -1,0 +1,14 @@
+[
+  {
+    "columns": [
+      {
+        "columns": ["id", "total"],
+        "schema": "public",
+        "table": "orders"
+      }
+    ],
+    "schemas": {
+      "public": ["orders"]
+    }
+  }
+]

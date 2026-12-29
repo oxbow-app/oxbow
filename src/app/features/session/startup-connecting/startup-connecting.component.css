@@ -1,0 +1,16 @@
+:host {
+  display: grid;
+  grid-template-rows: var(--size-titlebar) minmax(0, 1fr);
+  block-size: 100%;
+  background: var(--color-bg-content);
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+}
+
+.window-controls {
+  align-self: stretch;
+  margin-inline-start: auto;
+}

@@ -1,0 +1,288 @@
+@let state = run();
+
+<ox-sheet heading="Import Data" (dismissed)="dismiss()">
+  @if (state.kind === 'done') {
+    <p class="done" role="status">{{ doneText() }}</p>
+    <div sheetActions>
+      <button oxButton variant="primary" (click)="dismiss()">Done</button>
+    </div>
+  } @else {
+    <section class="file" aria-label="File">
+      <svg lucideFile class="file-icon" [size]="20" [strokeWidth]="1.75" aria-hidden="true"></svg>
+      <div class="file-text">
+        <span class="file-name" [title]="path()">{{ fileName() }}</span>
+        <span class="file-summary">{{ fileSummary() }}</span>
+      </div>
+      <button oxButton [disabled]="importing()" (click)="chooseFile()">Choose Another File…</button>
+    </section>
+
+    <div class="reading">
+      <div class="popups">
+        <div class="field">
+          <label for="import-format">Format</label>
+          <select
+            id="import-format"
+            oxPopupButton
+            [disabled]="importing()"
+            (change)="setFormat($event)"
+          >
+            <option value="" [selected]="format() === null">{{ automaticFormat() }}</option>
+            @for (entry of formats; track entry[0]) {
+              <option [value]="entry[0]" [selected]="format() === entry[0]">{{ entry[1] }}</option>
+            }
+          </select>
+        </div>
+
+        @if (readFormat() === 'csv') {
+          <div class="field">
+            <label for="import-separator">Separator</label>
+            <select
+              id="import-separator"
+              oxPopupButton
+              [disabled]="importing()"
+              (change)="setSeparator($event)"
+            >
+              <option value="" [selected]="separator() === null">
+                {{ automaticSeparator() }}
+              </option>
+              @for (entry of separators; track entry[0]) {
+                <option [value]="entry[0]" [selected]="separator() === entry[0]">
+                  {{ entry[1] }}
+                </option>
+              }
+            </select>
+          </div>
+        }
+
+        @if (readFormat() === 'excel') {
+          <div class="field">
+            <label for="import-sheet">Sheet</label>
+            <select
+              id="import-sheet"
+              oxPopupButton
+              [disabled]="importing()"
+              (change)="setSheet($event)"
+            >
+              @for (name of loaded()?.sheets ?? []; track name) {
+                <option [value]="name" [selected]="name === loaded()?.sheet">{{ name }}</option>
+              }
+            </select>
+          </div>
+        }
+
+        @if (readsText()) {
+          <div class="field">
+            <label for="import-encoding">Encoding</label>
+            <select
+              id="import-encoding"
+              oxPopupButton
+              [disabled]="importing()"
+              (change)="setEncoding($event)"
+            >
+              <option value="" [selected]="encoding() === null">
+                {{ automaticEncoding() }}
+              </option>
+              @for (entry of encodings; track entry[0]) {
+                <option [value]="entry[0]" [selected]="encoding() === entry[0]">
+                  {{ entry[1] }}
+                </option>
+              }
+            </select>
+          </div>
+        }
+      </div>
+
+      <div class="checks">
+        @if (readFormat() !== 'json') {
+          <label class="check">
+            <input
+              type="checkbox"
+              [checked]="headerRow()"
+              [disabled]="importing()"
+              (change)="setHeaderRow($event)"
+            />
+            First row has the column names
+          </label>
+        }
+        <label class="check">
+          <input
+            type="checkbox"
+            [checked]="emptyAsNull()"
+            [disabled]="importing()"
+            (change)="setEmptyAsNull($event)"
+          />
+          Treat empty values as NULL
+        </label>
+      </div>
+    </div>
+
+    <hr />
+
+    <div class="into">
+      <div class="field">
+        <span class="label" aria-hidden="true">Into</span>
+        <ox-segmented-control
+          label="Into"
+          [segments]="destinations"
+          [disabled]="importing()"
+          [(value)]="destination"
+        />
+      </div>
+
+      @if (destination() === 'existing') {
+        <div class="field grow">
+          <label for="import-table">Table</label>
+          @if (request().tables.length === 0) {
+            <span class="no-tables"
+              >This schema has no tables. Import into a new table instead.</span
+            >
+          } @else {
+            <select
+              id="import-table"
+              oxPopupButton
+              [disabled]="importing()"
+              (change)="setTable($event)"
+            >
+              @for (name of request().tables; track name) {
+                <option [value]="name" [selected]="name === table()">{{ name }}</option>
+              }
+            </select>
+          }
+        </div>
+      } @else {
+        <div class="field grow">
+          <label for="import-new-table">Table Name</label>
+          <input
+            id="import-new-table"
+            oxTextField
+            mono
+            [value]="newTableName()"
+            [disabled]="importing()"
+            (input)="setNewTableName($event)"
+          />
+        </div>
+
+        <div class="field key">
+          <label for="import-key">Primary Key</label>
+          <select
+            id="import-key"
+            oxPopupButton
+            [disabled]="importing()"
+            (change)="setPrimaryKey($event)"
+          >
+            <option value="" [selected]="primaryKey() === null">None</option>
+            @for (column of newColumns(); track column.source) {
+              @if (column.included) {
+                <option [value]="column.source" [selected]="column.source === primaryKey()">
+                  {{ column.name || column.source }}
+                </option>
+              }
+            }
+          </select>
+        </div>
+      }
+    </div>
+
+    @if (previewError(); as error) {
+      <ox-error-message [error]="error" />
+    } @else if (columns().length === 0) {
+      <p class="caption" role="status">Reading the file…</p>
+    } @else {
+      <div class="columns-group">
+        <p class="caption" id="import-columns-caption">{{ caption() }}</p>
+        <div class="columns" role="region" tabindex="0" aria-labelledby="import-columns-caption">
+          <table>
+            <thead>
+              <tr>
+                @for (header of headers(); track header.source) {
+                  <th scope="col" [class.excluded]="!header.included">
+                    @if (header.kind === 'new') {
+                      <span class="head-name">
+                        <input
+                          type="checkbox"
+                          [attr.aria-label]="'Import ' + header.source"
+                          [checked]="header.included"
+                          [disabled]="importing()"
+                          (change)="includeColumn(header.source, $event)"
+                        />
+                        <input
+                          class="name"
+                          autocomplete="off"
+                          spellcheck="false"
+                          [attr.aria-label]="'Name of ' + header.source"
+                          [title]="header.source"
+                          [value]="header.name"
+                          [disabled]="importing() || !header.included"
+                          (input)="renameColumn(header.source, $event)"
+                        />
+                      </span>
+                      <app-column-chip
+                        tone="type"
+                        custom
+                        [label]="'Type of ' + header.source"
+                        [options]="header.options"
+                        [disabled]="importing() || !header.included"
+                        [value]="header.value"
+                        (valueChange)="retypeColumn(header.source, $event)"
+                      />
+                    } @else {
+                      <span class="head-name source" [title]="header.source">
+                        {{ header.source }}
+                      </span>
+                      <app-column-chip
+                        [label]="'Table column for ' + header.source"
+                        [options]="header.options"
+                        [disabled]="importing()"
+                        [value]="header.value"
+                        (valueChange)="mapColumn(header.source, $event)"
+                      />
+                    }
+                  </th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of shownRows(); track $index) {
+                <tr>
+                  @for (value of row; track $index) {
+                    @let header = headers()[$index];
+                    @if (value === null) {
+                      <td class="null" [class.excluded]="!header?.included">NULL</td>
+                    } @else {
+                      <td
+                        [class.number]="header?.number"
+                        [class.excluded]="!header?.included"
+                        [title]="value"
+                      >
+                        {{ value }}
+                      </td>
+                    }
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+
+    @if (runError(); as error) {
+      <ox-error-message [error]="error" />
+    }
+
+    <div sheetActions class="footer">
+      @if (importing()) {
+        <span class="plan" role="status">{{ progressText() }}</span>
+        <button oxButton [disabled]="state.kind === 'importing' && state.stopping" (click)="stop()">
+          Stop
+        </button>
+      } @else {
+        <span class="plan">{{ planText() }}</span>
+        <button oxButton (click)="dismiss()">Cancel</button>
+      }
+      <button oxButton variant="primary" [disabled]="!canImport()" (click)="import()">
+        {{ importLabel() }}
+      </button>
+    </div>
+  }
+</ox-sheet>

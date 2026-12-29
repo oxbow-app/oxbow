@@ -1,0 +1,63 @@
+<app-transaction-bar />
+@if (connectionState.transactionLost()) {
+  <div class="notice" role="alert">
+    <svg lucideTriangleAlert aria-hidden="true"></svg>
+    <span class="notice-text">The open transaction was lost; its changes were rolled back.</span>
+    <button type="button" class="link" (click)="connectionState.dismissTransactionLost()">
+      Dismiss
+    </button>
+  </div>
+}
+<footer class="bar">
+  <div class="start">
+    <ng-content select="[statusStart]" />
+  </div>
+  <app-agent-call-indicator />
+  @if (connection()) {
+    @if (switchingTo(); as target) {
+      <span class="item switching" role="status">
+        <svg lucideLoaderCircle class="spinner" aria-hidden="true"></svg>
+        <span class="switching-text">Switching to {{ target }}…</span>
+      </span>
+    } @else {
+      @switch (connectionState.status()) {
+        @case ('reconnecting') {
+          <span class="item reconnecting" role="status">
+            <svg lucideLoaderCircle class="spinner" aria-hidden="true"></svg>
+            Reconnecting…
+          </span>
+        }
+        @case ('lost') {
+          <span class="item lost" role="status" [attr.title]="connectionState.failureMessage()">
+            Connection lost
+            <button type="button" class="link" (click)="connectionState.reconnect()">
+              Reconnect
+            </button>
+          </span>
+        }
+        @default {
+          @if (connectionState.reconnectedNote()) {
+            <span class="item reconnected" role="status">Reconnected</span>
+          }
+        }
+      }
+    }
+    @if (readOnly()) {
+      <span
+        class="item read-only"
+        title="Rows, the schema and imports can’t be changed on this connection."
+      >
+        <svg lucideLock aria-hidden="true"></svg>
+        Read Only
+      </span>
+    }
+    @if (timeZone(); as timeZone) {
+      <span class="item zone" [attr.title]="timeZoneLabel()">
+        <svg lucideClock aria-hidden="true"></svg>
+        <span class="sr-only">Session time zone</span>
+        <span class="zone-name">{{ timeZone }}</span>
+      </span>
+    }
+  }
+  <ng-content select="[statusEnd]" />
+</footer>

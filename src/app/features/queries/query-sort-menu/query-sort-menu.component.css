@@ -1,0 +1,70 @@
+:host {
+  display: inline-flex;
+}
+
+/* Sized like the header's other actions (see the sidebar's `.section-action`). */
+.section-action {
+  inline-size: calc(var(--size-icon) + var(--space-2));
+  block-size: calc(var(--size-icon) + var(--space-2));
+}
+
+.section-action svg {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+/* The header hides its actions until hovered; the open menu and its button stay visible regardless. */
+.section-action[aria-expanded='true'],
+.surface {
+  visibility: visible;
+}
+
+/* Position, flip and height cap come from `ox-anchored` (src/styles/anchored.css). */
+.surface {
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 160px;
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-popover);
+  color: var(--color-text);
+  box-shadow: var(--shadow-popover);
+  font-size: var(--text-md);
+  white-space: nowrap;
+}
+
+.surface[hidden] {
+  display: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  block-size: var(--size-row);
+  padding-inline: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.item:focus-visible {
+  outline: none;
+}
+
+.item:hover,
+.item[data-active='true'] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* The check column is always there, so both labels line up. */
+.check {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--size-icon-sm);
+}
+
+.check svg {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}

@@ -1,0 +1,5 @@
+/* The last column holds Open Definition, as narrow as its button. */
+.actions {
+  inline-size: 0;
+  padding-inline: var(--space-1) var(--space-2);
+}

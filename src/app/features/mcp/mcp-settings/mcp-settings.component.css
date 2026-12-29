@@ -1,0 +1,114 @@
+/* A page's parts down the window's page area, each no wider than the pane's measure. */
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+:host > * {
+  inline-size: 100%;
+  max-inline-size: var(--size-settings-pane);
+}
+
+p {
+  margin: 0;
+}
+
+.page-head {
+  display: grid;
+  gap: var(--space-half);
+}
+
+h2 {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+.hint {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-wrap: pretty;
+}
+
+/* A grouped box, as in System Settings: one row here, the server switch. */
+.group {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.server {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-3);
+}
+
+.server-text {
+  display: grid;
+  gap: var(--space-half);
+}
+
+.server-text label {
+  color: var(--color-text-strong);
+}
+
+.running {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-success);
+  font-size: var(--text-sm);
+}
+
+.running svg {
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+.running.off {
+  color: var(--color-text-muted);
+}
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent-text);
+  font: inherit;
+}
+
+.link:focus-visible {
+  outline: var(--space-half) solid var(--color-focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+.warning {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-warning);
+  font-size: var(--text-sm);
+}
+
+.warning svg {
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+.warning code {
+  font-family: var(--font-mono);
+}

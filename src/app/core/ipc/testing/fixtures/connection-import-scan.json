@@ -1,0 +1,90 @@
+[
+  {
+    "connections": [
+      {
+        "config": {
+          "caFile": null,
+          "clientCertificate": null,
+          "database": null,
+          "engine": "postgres",
+          "host": "db.example.com",
+          "id": "",
+          "name": "Production",
+          "port": 5432,
+          "queryTimeoutSeconds": null,
+          "readOnly": true,
+          "secretRef": null,
+          "ssh": null,
+          "tls": "prefer",
+          "user": "app"
+        },
+        "duplicateOf": "Prod",
+        "key": "dbeaver:General:postgres-jdbc-1",
+        "password": "unreadable",
+        "source": "dbeaver"
+      },
+      {
+        "config": {
+          "caFile": null,
+          "clientCertificate": null,
+          "database": null,
+          "engine": "postgres",
+          "host": "",
+          "id": "",
+          "name": "shop on db",
+          "port": 5432,
+          "queryTimeoutSeconds": null,
+          "readOnly": false,
+          "secretRef": null,
+          "ssh": null,
+          "tls": "prefer",
+          "user": ""
+        },
+        "duplicateOf": null,
+        "key": "pgpass:0",
+        "password": "included",
+        "source": "pgpass"
+      }
+    ],
+    "sources": [
+      {
+        "notes": [
+          {
+            "file": "Connections.plist",
+            "kind": "unreadable"
+          }
+        ],
+        "present": true,
+        "source": "tablePlus"
+      },
+      {
+        "notes": [
+          {
+            "kind": "passwordsUnreadable"
+          },
+          {
+            "count": 2,
+            "kind": "unsupportedEngines"
+          }
+        ],
+        "present": true,
+        "source": "dbeaver"
+      },
+      {
+        "notes": [],
+        "present": false,
+        "source": "dataGrip"
+      },
+      {
+        "notes": [],
+        "present": true,
+        "source": "pgpass"
+      },
+      {
+        "notes": [],
+        "present": false,
+        "source": "myCnf"
+      }
+    ]
+  }
+]

@@ -1,0 +1,51 @@
+<span class="path" [title]="fullName()">
+  @if (tab().table.schema; as schema) {
+    <span class="schema">{{ schema }}</span>
+    <svg lucideChevronRight class="separator" aria-hidden="true"></svg>
+  }
+  @switch (tab().tableKind) {
+    @case ('table') {
+      <svg lucideTable2 class="kind" aria-hidden="true"></svg>
+    }
+    @case ('view') {
+      <svg lucideEye class="kind view" aria-hidden="true"></svg>
+    }
+    @default {
+      <svg lucideLayers class="kind view" aria-hidden="true"></svg>
+    }
+  }
+  <span class="table">{{ tab().table.table }}</span>
+</span>
+@if (session(); as session) {
+  @if (!showingStructure()) {
+    <app-table-filter-field [session]="session" />
+  }
+}
+@if (readOnlyHint(); as hint) {
+  <span class="hint">{{ hint }}</span>
+}
+<span class="spacer"></span>
+@if (!showingStructure()) {
+  <button oxButton [title]="findColumnTitle" [disabled]="!canFindColumn()" (click)="findColumn()">
+    <svg lucideSearch aria-hidden="true"></svg>
+    <span class="label">Find Column</span>
+  </button>
+}
+<button
+  oxIconButton
+  label="Table Structure"
+  shortcut="Alt+Mod+S"
+  [pressed]="showingStructure()"
+  (click)="views.toggle(tab().id)"
+>
+  <svg lucideColumns3Cog aria-hidden="true"></svg>
+</button>
+<button
+  oxButton
+  [title]="showingStructure() ? 'Read the structure again' : 'Query the current page again'"
+  [disabled]="!canRefresh()"
+  (click)="refresh()"
+>
+  <svg lucideRefreshCw aria-hidden="true"></svg>
+  <span class="label">Refresh</span>
+</button>

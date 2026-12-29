@@ -1,0 +1,21 @@
+@if (sql(); as text) {
+  <div class="viewer">
+    <ox-sql-viewer [engine]="engine()" [text]="text" [wrapLines]="true" />
+  </div>
+  <!-- Both labels share one grid cell, so the button keeps the wider one's width as it switches. -->
+  <button oxButton class="copy" [attr.aria-label]="copied() ? 'Copied' : 'Copy'" (click)="copy()">
+    <span class="labels" aria-hidden="true">
+      <span class="label" [class.hidden]="copied()">
+        <svg lucideCopy aria-hidden="true"></svg>
+        Copy
+      </span>
+      <span class="label" [class.hidden]="!copied()">
+        <svg lucideCheck aria-hidden="true"></svg>
+        Copied
+      </span>
+    </span>
+  </button>
+} @else if (message(); as text) {
+  <!-- prettier-ignore -->
+  <p class="message" [class.failed]="failed()" [attr.role]="failed() ? 'alert' : 'status'">{{ text }}</p>
+}

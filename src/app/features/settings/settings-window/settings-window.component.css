@@ -1,0 +1,135 @@
+/* The title bar across the top; under it the sidebar on the left and the page it opens on the right, each
+   scrolling on its own. */
+:host {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--size-settings-sidebar) minmax(0, 1fr);
+  grid-template-rows: var(--size-titlebar) minmax(0, 1fr);
+  block-size: 100dvh;
+  background: var(--color-bg-content);
+}
+
+p {
+  margin: 0;
+}
+
+/* Sidebar: chrome, like the main window's, below the title bar, with rounded selection inset from its edges. */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-half);
+  min-block-size: 0;
+  padding: var(--space-3) var(--space-2);
+  overflow-y: auto;
+  border-inline-end: var(--border-width) solid var(--color-border);
+  background: var(--color-bg-chrome);
+}
+
+.sidebar-label {
+  margin: var(--space-4) var(--space-2) var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.connections {
+  display: grid;
+  gap: var(--space-half);
+}
+
+.side-item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  block-size: var(--size-row);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  text-align: start;
+}
+
+.side-item svg {
+  flex: none;
+  inline-size: var(--size-icon);
+  block-size: var(--size-icon);
+  color: var(--color-icon);
+}
+
+.item-name {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.item-meta {
+  flex: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.side-item:hover {
+  background: var(--color-bg-hover);
+}
+
+.side-item[aria-current='page'] {
+  background: var(--color-bg-selected);
+  color: var(--color-text-strong);
+}
+
+.side-item[aria-current='page'] svg:first-child {
+  color: var(--color-accent-text);
+}
+
+.side-item:focus-visible {
+  outline: var(--size-focus-ring) solid var(--color-focus-ring);
+}
+
+.sidebar-empty {
+  display: grid;
+  gap: var(--space-1);
+  padding-inline: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-wrap: pretty;
+}
+
+.empty-title {
+  color: var(--color-text);
+}
+
+/* The bar across the window's top, chrome like the sidebar under it, with the traffic lights at its left. */
+.titlebar {
+  position: relative;
+  grid-column: 1 / -1;
+  border-block-end: var(--border-width) solid var(--color-border);
+  background: var(--color-bg-chrome);
+}
+
+/* Windows and Linux: the close button at the top right of the bar. */
+.window-controls {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  block-size: var(--size-titlebar);
+}
+
+/* The page, scrolling on its own below the title bar. */
+.page {
+  min-block-size: 0;
+  padding: var(--space-6);
+  overflow-x: hidden;
+  overflow-y: scroll;
+}
+
+/* Activity pins its own head at the page's top, so its page starts there unpadded. */
+.page.flush {
+  padding-block-start: 0;
+}

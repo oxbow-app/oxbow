@@ -1,0 +1,55 @@
+# The checks every pull request and every push to main or a release branch (0.15.x) runs: the same ones
+# CONTRIBUTING.md asks for, minus the integration tests, which need the Docker databases.
+#
+# Pull requests from forks run here with no secrets and a read-only token: this workflow uses neither, so keep it
+# on `pull_request` (never `pull_request_target`) and keep signing keys out of it. Releases are built and
+# signed on the maintainer's machine (scripts/release.sh).
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main, '[0-9]+.[0-9]+.x']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx ng build
+      - run: npx ng test --watch=false
+
+  rust:
+    name: Rust
+    # macOS, as Oxbow is developed: the Linux build needs WebKitGTK and the Windows one its own toolchain.
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: src-tauri
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      # tauri-build stops when a bundle file is missing: the MCP bridge is built only for a release, so an
+      # empty file stands in for it, as scripts/build-mcp-bridge.mjs does.
+      - run: mkdir -p target/mcp-bridge ../dist/oxbow/browser && touch target/mcp-bridge/oxbow-mcp
+      - run: cargo fmt --all --check
+      - run: cargo clippy --all-targets --all-features --locked -- -D warnings
+      - run: cargo test --all-features --locked

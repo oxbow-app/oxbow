@@ -1,0 +1,47 @@
+@if (messages().length === 0) {
+  <p class="empty">No messages yet.</p>
+} @else {
+  <ol class="list" aria-label="Messages">
+    @for (message of messages(); track message.id) {
+      <li class="message" [attr.data-kind]="message.kind">
+        @switch (message.kind) {
+          @case ('succeeded') {
+            <svg lucideCircleCheck class="icon success" aria-hidden="true"></svg>
+            <span class="label">{{ message.label }}</span>
+            <span class="text">{{ message.text }}</span>
+            <span class="elapsed">{{ message.elapsedMs | elapsed }}</span>
+            @if (message.serverMessages.length > 0) {
+              <ul class="server-messages" aria-label="Server messages">
+                @for (server of message.serverMessages; track $index) {
+                  <li class="server" [attr.data-level]="level(server.severity)">
+                    <span class="severity">{{ server.severity }}</span>
+                    <span class="server-text">{{ server.message }}</span>
+                    @if (server.code) {
+                      <span class="code">{{ server.code }}</span>
+                    }
+                    @if (server.detail) {
+                      <span class="extra">Detail: {{ server.detail }}</span>
+                    }
+                    @if (server.hint) {
+                      <span class="extra">Hint: {{ server.hint }}</span>
+                    }
+                  </li>
+                }
+              </ul>
+            }
+          }
+          @case ('cancelled') {
+            <svg lucideCircleSlash class="icon" aria-hidden="true"></svg>
+            <span class="label">{{ message.label }}</span>
+            <span class="text">Cancelled</span>
+          }
+          @case ('failed') {
+            <svg lucideCircleX class="icon danger" aria-hidden="true"></svg>
+            <span class="label">{{ message.label }}</span>
+            <ox-error-message class="error" [error]="message.error" />
+          }
+        }
+      </li>
+    }
+  </ol>
+}

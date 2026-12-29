@@ -1,0 +1,78 @@
+@import './styles/tokens.css';
+@import './styles/anchored.css';
+
+html,
+body {
+  block-size: 100%;
+  margin: 0;
+  /* The window never scrolls as a whole: each pane scrolls on its own. A page scrollbar (it takes 10px) made
+     the toolbar shift whenever something overflowed, as switching a table between Data and Structure did. */
+  overflow: hidden;
+}
+
+body {
+  background: var(--color-bg-content);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: var(--text-md);
+  line-height: var(--leading-ui);
+  user-select: none;
+}
+
+/*
+ * Thin rounded scrollbars, always visible: the thumb is faint and darkens under the pointer. They used to show
+ * only while the pointer was over the scroll container, but WebKit does not reliably repaint scrollbar
+ * pseudo-elements when an ancestor's :hover changes, so they appeared only now and then.
+ * `scrollbar-width` is left unset: where supported it would override these rules.
+ */
+::-webkit-scrollbar {
+  inline-size: var(--size-scrollbar);
+  block-size: var(--size-scrollbar);
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: var(--size-scrollbar-inset) solid transparent;
+  border-radius: var(--size-scrollbar);
+  background-color: var(--color-scrollbar-thumb);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+input,
+textarea,
+[contenteditable],
+.cm-editor {
+  user-select: text;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
+
+/* Sheets are modal: the window behind them does not scroll. */
+html:has(dialog:modal) {
+  overflow: hidden;
+}
+
+/* Lucide icons never shrink in flex rows. Size comes from provideLucideConfig (16px). */
+svg.lucide {
+  flex: none;
+}

@@ -1,0 +1,5 @@
+@if (column().isPrimaryKey) {
+  <svg lucideKeyRound class="key" [size]="14" [strokeWidth]="1.75" title="Primary key"></svg>
+}
+<span class="name">{{ column().name }}</span>
+<span class="type">{{ column().typeName }}</span>

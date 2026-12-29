@@ -1,0 +1,61 @@
+[
+  {
+    "defaults": ["updated_at"],
+    "key": [
+      [
+        "id",
+        {
+          "type": "int",
+          "value": 1
+        }
+      ]
+    ],
+    "kind": "update",
+    "set": [
+      [
+        "name",
+        {
+          "type": "text",
+          "value": "renamed"
+        }
+      ],
+      [
+        "deleted_at",
+        {
+          "type": "null"
+        }
+      ]
+    ]
+  },
+  {
+    "kind": "insert",
+    "values": [
+      [
+        "name",
+        {
+          "type": "text",
+          "value": "new"
+        }
+      ]
+    ]
+  },
+  {
+    "key": [
+      [
+        "tenant",
+        {
+          "type": "int",
+          "value": 7
+        }
+      ],
+      [
+        "id",
+        {
+          "type": "int",
+          "value": "9007199254740993"
+        }
+      ]
+    ],
+    "kind": "delete"
+  }
+]

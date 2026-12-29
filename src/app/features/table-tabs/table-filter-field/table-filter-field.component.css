@@ -1,0 +1,163 @@
+/* The same field as the sidebar's search (`ox-search-field`), with the WHERE label before the text. */
+:host {
+  display: flex;
+  /* Grows ahead of the toolbar spacer, up to its maximum width. */
+  flex: 3;
+  align-items: center;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  /* Never narrower than its content's minimum: the icon, WHERE and the whole placeholder (see input). */
+  max-inline-size: calc(var(--space-1) * 120);
+  block-size: var(--size-control);
+  padding: 0 var(--space-2);
+  border: var(--border-hairline) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-input);
+  color: var(--color-text-faint);
+}
+
+:host(:focus-within) {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 var(--size-focus-ring) var(--color-focus-ring);
+}
+
+:host(.failed) {
+  border-color: var(--color-danger);
+}
+
+:host(.disabled) {
+  opacity: var(--opacity-disabled);
+}
+
+.icon {
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  color: var(--color-icon);
+}
+
+:host(.applied) .icon {
+  color: var(--color-accent-text);
+}
+
+.keyword {
+  flex: none;
+  color: var(--syntax-keyword);
+  font-weight: var(--weight-semibold);
+}
+
+/* With nothing typed or applied, WHERE is part of the placeholder and fades with it. */
+:host(.empty) .keyword {
+  color: var(--color-text-faint);
+}
+
+input {
+  flex: 1;
+  /* No intrinsic width of its own (a text field asks for about 20 characters), so the field can shrink in a
+     narrow toolbar, but always room for the whole "id > 100" placeholder. */
+  inline-size: 0;
+  min-inline-size: 9ch;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  appearance: none;
+}
+
+input:focus-visible {
+  outline: none;
+}
+
+input::placeholder {
+  color: var(--color-text-faint);
+}
+
+kbd {
+  font: inherit;
+  font-size: var(--text-xs);
+}
+
+/* The clear button fits inside the field's height, flush with its trailing padding. */
+.clear {
+  block-size: calc(var(--size-control) - var(--space-1));
+  inline-size: calc(var(--size-control) - var(--space-1));
+  margin-inline-end: calc(-1 * var(--space-1));
+  color: var(--color-text-faint);
+}
+
+/* Position, flip and height cap come from `ox-anchored` (src/styles/anchored.css). */
+.suggestions {
+  z-index: 10;
+  min-inline-size: 240px;
+  margin: 0;
+  padding: var(--space-1);
+  overflow-y: auto;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-popover);
+  box-shadow: var(--shadow-popover);
+  color: var(--color-text);
+  list-style: none;
+}
+
+.suggestions[hidden] {
+  display: none;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  block-size: var(--size-row);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.option[aria-selected='true'] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.group {
+  padding: var(--space-1) var(--space-2) 0;
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+}
+
+.forget {
+  margin-inline: auto calc(-1 * var(--space-1));
+  inline-size: var(--size-row);
+  block-size: var(--size-row);
+  color: inherit;
+}
+
+.option:not(:hover, [aria-selected='true']) .forget {
+  visibility: hidden;
+}
+
+.option[data-kind='recent'] .label {
+  max-inline-size: 48ch;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  text-overflow: ellipsis;
+}
+
+.option[data-kind='keyword'] .label {
+  color: var(--syntax-keyword);
+}
+
+.option[aria-selected='true'] .label {
+  color: inherit;
+}
+
+.detail {
+  margin-inline-start: auto;
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+}
+
+.option[aria-selected='true'] .detail {
+  color: inherit;
+  opacity: 0.8;
+}
