@@ -1,0 +1,38 @@
+<ol class="activity" [class.ruled]="ruled()">
+  @for (item of shown(); track item.key) {
+    <li class="item" [attr.data-outcome]="item.result">
+      <span class="icon" aria-hidden="true">
+        @switch (item.result) {
+          @case ('done') {
+            <svg lucideCircleCheck></svg>
+          }
+          @case ('blocked') {
+            <svg lucideBan></svg>
+          }
+          @case ('review') {
+            <svg lucideEye></svg>
+          }
+          @default {
+            <svg lucideTriangleAlert></svg>
+          }
+        }
+      </span>
+      <div class="body">
+        <p class="line">
+          <span class="client">{{ item.client }}</span>
+          <span class="action" [title]="item.tool">{{ item.action }}</span>
+          @if (showConnection() && item.connection; as connection) {
+            <span class="on">on {{ connection }}</span>
+          }
+        </p>
+        @if (item.sql; as sql) {
+          <app-mcp-activity-sql [sql]="sql" [engine]="item.engine" />
+        }
+        <p class="result">{{ item.outcome }}</p>
+      </div>
+      <div class="side">
+        <span class="time">{{ item.time }}</span>
+      </div>
+    </li>
+  }
+</ol>

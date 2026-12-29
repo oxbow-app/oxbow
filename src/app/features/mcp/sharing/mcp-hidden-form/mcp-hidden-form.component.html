@@ -1,0 +1,86 @@
+<form
+  class="form"
+  novalidate
+  [attr.aria-label]="'Hidden tables and columns of ' + connectionName()"
+  (submit)="save($event)"
+  (keydown.escape)="cancelled.emit()"
+>
+  <p class="note">
+    <svg lucideShieldAlert aria-hidden="true"></svg>
+    <span>
+      Oxbow leaves these out of what agents see, but SQL can still reach them through views,
+      functions or the catalog. Only a separate read-only user without grants on them enforces it.
+      @if (mcpUser(); as user) {
+        Agents log in as <code>{{ user }}</code
+        >: revoke those grants there.
+      }
+    </span>
+    @if (!mcpUser()) {
+      <button oxButton type="button" (click)="useDifferentUser.emit()">
+        Use a Different User for Agents…
+      </button>
+    }
+  </p>
+
+  @if (loading()) {
+    <p class="hint placeholder">Loading tables…</p>
+  } @else if (loadError(); as error) {
+    <ox-error-message [error]="error" />
+  } @else if (rows().length === 0) {
+    <p class="hint placeholder">This connection has no tables.</p>
+  } @else {
+    <ul class="tables" [attr.aria-label]="'Tables of ' + connectionName()">
+      @for (row of rows(); track row.key) {
+        <li class="table">
+          <div class="line">
+            <label class="check">
+              <input type="checkbox" [checked]="row.hidden" (change)="toggleTable(row, $event)" />
+              <span class="name">{{ row.key }}</span>
+            </label>
+            @if (row.hiddenColumns > 0 && !row.hidden) {
+              <span class="count">{{ row.hiddenColumns }} hidden</span>
+            }
+            @if (!row.hidden) {
+              <button
+                oxButton
+                type="button"
+                [attr.aria-expanded]="expanded() === row.key"
+                [attr.aria-label]="'Columns of ' + row.key"
+                (click)="toggleExpanded(row)"
+              >
+                Columns
+              </button>
+            }
+          </div>
+          @if (expanded() === row.key) {
+            @if (columnsLoading()) {
+              <p class="hint nested">Loading columns…</p>
+            } @else {
+              <ul class="columns" [attr.aria-label]="'Columns of ' + row.key">
+                @for (column of columns(); track column.name) {
+                  <li>
+                    <label class="check">
+                      <input
+                        type="checkbox"
+                        [checked]="column.hidden"
+                        (change)="toggleColumn(row, column.name, $event)"
+                      />
+                      <span class="name">{{ column.name }}</span>
+                      <span class="type">{{ column.typeName }}</span>
+                    </label>
+                  </li>
+                }
+              </ul>
+            }
+          }
+        </li>
+      }
+    </ul>
+  }
+
+  <div class="actions">
+    <span class="hint">{{ summary() }}</span>
+    <button oxButton type="button" (click)="cancelled.emit()">Cancel</button>
+    <button oxButton variant="primary" type="submit" [disabled]="busy()">Save</button>
+  </div>
+</form>

@@ -1,0 +1,48 @@
+[
+  {
+    "atMemoryLimit": false,
+    "canFetchMore": false,
+    "changesSchema": false,
+    "columnSources": [
+      {
+        "column": "id",
+        "schema": "public",
+        "table": "people"
+      },
+      null
+    ],
+    "editTarget": {
+      "columns": ["id", "name"],
+      "keyColumns": ["id"],
+      "schema": "public",
+      "table": "people"
+    },
+    "elapsedMs": 7,
+    "messages": [],
+    "pageSize": 100,
+    "resultId": "result-1",
+    "rowsAffected": null,
+    "rowsBuffered": 3,
+    "rowsReturned": 3,
+    "stoppedEarly": false,
+    "timeZone": null,
+    "truncated": false
+  },
+  {
+    "atMemoryLimit": true,
+    "canFetchMore": true,
+    "changesSchema": true,
+    "columnSources": [],
+    "editTarget": null,
+    "elapsedMs": 7,
+    "messages": [],
+    "pageSize": 250,
+    "resultId": "result-2",
+    "rowsAffected": null,
+    "rowsBuffered": 10000,
+    "rowsReturned": 10000,
+    "stoppedEarly": true,
+    "timeZone": null,
+    "truncated": true
+  }
+]

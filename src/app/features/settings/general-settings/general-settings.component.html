@@ -1,0 +1,66 @@
+<h2>General</h2>
+
+<section class="block" aria-labelledby="about-title">
+  <h3 class="block-title" id="about-title">About</h3>
+  <div class="group">
+    <div class="row stack">
+      <div class="text">
+        <span class="label">Oxbow</span>
+        <p class="hint">
+          @if (version(); as version) {
+            Version {{ version }} Beta
+          } @else {
+            Beta
+          }
+        </p>
+        <p class="hint">
+          Created by Diego Inostroza. Free software under the GNU Affero General Public License v3,
+          with no warranty.
+        </p>
+      </div>
+      <div class="links">
+        <button oxButton (click)="openReleaseNotes()">Release Notes…</button>
+        <button oxButton (click)="openSourceCode()">Source Code…</button>
+        <button oxButton (click)="reportProblem()">Report a Problem…</button>
+        <button oxButton (click)="showingLicenses.set(true)">Third-Party Licenses…</button>
+      </div>
+    </div>
+  </div>
+  @if (showingLicenses()) {
+    <app-third-party-licenses-sheet (dismissed)="showingLicenses.set(false)" />
+  }
+  @if (linkError(); as error) {
+    <ox-error-message [error]="error" />
+  }
+</section>
+
+<app-display-settings />
+
+<app-workspace-settings />
+
+<section class="block" aria-labelledby="updates-title">
+  <h3 class="block-title" id="updates-title">Updates</h3>
+  <div class="group">
+    <div class="row">
+      <div class="text">
+        <span class="label">Check for Updates Automatically</span>
+        <p class="hint">
+          Oxbow asks GitHub for a new version when it opens and once a day. Nothing is downloaded or
+          installed until you choose Install and Restart. Off, it checks only from Oxbow › Check for
+          Updates….
+        </p>
+      </div>
+      <input
+        type="checkbox"
+        oxSwitch
+        aria-label="Check for Updates Automatically"
+        [checked]="checkAutomatically()"
+        [disabled]="!preferences.hasValue()"
+        (change)="toggleCheck($event)"
+      />
+    </div>
+  </div>
+  @if (error(); as error) {
+    <ox-error-message [error]="error" />
+  }
+</section>

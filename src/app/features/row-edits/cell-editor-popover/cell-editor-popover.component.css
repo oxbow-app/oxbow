@@ -1,0 +1,219 @@
+:host {
+  display: contents;
+}
+
+/*
+ * A floating layer in the top layer, hanging from the edited cell (`ox-anchored`: flip and height cap). It is
+ * a column whose field and SQL preview shrink and scroll, so the header and the Apply button always stay in view;
+ * the overflow stays visible for the "More" menu.
+ */
+.surface {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-inline-size: var(--size-cell-editor-min);
+  max-inline-size: min(var(--size-cell-editor-max), calc(100vw - 2 * var(--space-2)));
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-popover);
+  box-shadow: var(--shadow-popover);
+  color: var(--color-text);
+  font: var(--weight-regular) var(--text-md) / var(--leading-ui) var(--font-ui);
+  overflow: visible;
+  opacity: 1;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    display var(--duration-fast) allow-discrete,
+    overlay var(--duration-fast) allow-discrete;
+}
+
+.surface:not(:popover-open) {
+  opacity: 0;
+}
+
+@starting-style {
+  .surface:popover-open {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface {
+    transition: none;
+  }
+}
+
+.header,
+.footer,
+.bool,
+.views {
+  flex: none;
+}
+
+.views {
+  align-self: start;
+}
+
+.viewer {
+  flex: 0 1 auto;
+  min-block-size: 0;
+  inline-size: var(--size-cell-editor-max);
+  max-inline-size: 100%;
+}
+
+.sql {
+  flex: 0 1 auto;
+  min-block-size: 0;
+  overflow: auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-half);
+  min-inline-size: 0;
+  padding-inline-start: var(--space-1);
+}
+
+.title {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  margin-inline-end: var(--space-2);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-text-strong);
+  font-weight: var(--weight-semibold);
+}
+
+.type {
+  flex: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.tool svg {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+.tool[aria-expanded='true'] {
+  background: var(--color-bg-hover);
+}
+
+.more {
+  position: relative;
+  display: inline-flex;
+}
+
+.menu {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-1));
+  inset-inline-end: 0;
+  z-index: 1;
+  display: grid;
+  min-inline-size: max-content;
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-popover);
+  box-shadow: var(--shadow-popover);
+}
+
+.item {
+  block-size: var(--size-control);
+  padding: 0 var(--space-3) 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: start;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.item:hover:not(:disabled),
+.item:focus-visible {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  outline: none;
+}
+
+.item:disabled {
+  color: var(--color-text-faint);
+}
+
+.field {
+  box-sizing: border-box;
+  inline-size: calc(var(--field-columns) * 1ch + 2 * var(--space-2));
+  min-inline-size: 100%;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-hairline) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-input);
+  color: var(--color-text);
+  font: var(--weight-regular) var(--text-md) / var(--leading-code) var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  flex: 0 1 auto;
+  min-block-size: 3lh;
+  resize: none;
+  white-space: pre;
+  overflow: auto;
+}
+
+.field:focus {
+  border-color: var(--color-accent);
+  outline: var(--size-focus-ring) solid var(--color-focus-ring);
+  outline-offset: 0;
+}
+
+.field[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+
+.field:read-only {
+  background: var(--color-bg-chrome);
+}
+
+.field::placeholder {
+  color: var(--syntax-null);
+  font-style: italic;
+}
+
+.bool {
+  justify-self: start;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  min-block-size: var(--size-control);
+}
+
+.error,
+.hint {
+  flex: 1;
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.error {
+  color: var(--color-danger);
+}
+
+.hint {
+  padding-inline-start: var(--space-1);
+  color: var(--color-text-muted);
+}

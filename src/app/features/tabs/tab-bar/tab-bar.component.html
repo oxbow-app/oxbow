@@ -1,0 +1,122 @@
+<div class="bar" data-tauri-drag-region>
+  <ul
+    class="tabs"
+    data-tauri-drag-region
+    ngTabList
+    cdkDropList
+    cdkDropListOrientation="horizontal"
+    (cdkDropListDropped)="drop($event)"
+    aria-label="Open tabs"
+    selectionMode="explicit"
+    [selectedTab]="activeId() ?? undefined"
+    (selectedTabChange)="select($event)"
+  >
+    @for (tab of tabs(); track tab.id) {
+      <li
+        class="tab"
+        ngTab
+        cdkDrag
+        cdkDragLockAxis="x"
+        cdkDragBoundary=".tabs"
+        [cdkDragDisabled]="renamingId() === tab.id"
+        [value]="tab.id"
+        [class.active]="tab.id === activeId()"
+        [attr.title]="tab.kind === 'query' && tab.file ? tab.file.path : tab.title"
+        (auxclick)="closeOnMiddleClick($event, tab.id)"
+        (contextmenu)="onContextMenu($event, tab)"
+        (keydown)="onKeydown($event, tab)"
+        (dblclick)="startRename(tab)"
+      >
+        @switch (tab.kind) {
+          @case ('query') {
+            @if (tab.fromAgent) {
+              <svg lucideBot class="kind" aria-hidden="true"></svg>
+            } @else {
+              <svg lucideFileCode class="kind query" aria-hidden="true"></svg>
+            }
+          }
+          @case ('table') {
+            @switch (tab.tableKind) {
+              @case ('table') {
+                <svg lucideTable2 class="kind table" aria-hidden="true"></svg>
+              }
+              @case ('view') {
+                <svg lucideEye class="kind view" aria-hidden="true"></svg>
+              }
+              @default {
+                <svg lucideLayers class="kind view" aria-hidden="true"></svg>
+              }
+            }
+          }
+          @case ('diagram') {
+            <svg lucideWorkflow class="kind schema" aria-hidden="true"></svg>
+          }
+          @case ('agent') {
+            <svg lucideBot class="kind" aria-hidden="true"></svg>
+          }
+          @case ('definition') {
+            @switch (tab.object.ref.kind) {
+              @case ('procedure') {
+                <svg lucideCog class="kind view" aria-hidden="true"></svg>
+              }
+              @case ('trigger') {
+                <svg lucideZap class="kind view" aria-hidden="true"></svg>
+              }
+              @default {
+                <svg lucideSquareFunction class="kind view" aria-hidden="true"></svg>
+              }
+            }
+          }
+          @case ('server') {
+            @if (tab.page === 'processes') {
+              <svg lucideActivity class="kind" aria-hidden="true"></svg>
+            } @else {
+              <svg lucideUsers class="kind" aria-hidden="true"></svg>
+            }
+          }
+          @case ('search') {
+            <svg lucideTextSearch class="kind" aria-hidden="true"></svg>
+          }
+        }
+        @if (renamingId() === tab.id) {
+          <app-inline-name-field
+            label="Query name"
+            [value]="tab.title"
+            (committed)="commitRename(tab, $event)"
+            (cancelled)="renamingId.set(null)"
+          />
+        } @else {
+          <span class="title">{{ tab.title }}</span>
+          @if (editedIds().has(tab.id)) {
+            <span class="edited" role="img" aria-label="Edited"></span>
+          }
+          <button
+            oxIconButton
+            class="close"
+            tabindex="-1"
+            [label]="'Close ' + tab.title"
+            shortcut="Mod+W"
+            (click)="close($event, tab.id)"
+          >
+            <svg lucideX aria-hidden="true"></svg>
+          </button>
+        }
+      </li>
+    }
+  </ul>
+  <button
+    oxIconButton
+    class="new agent"
+    label="Agent Activity"
+    shortcut="Alt+Mod+A"
+    (click)="agentRequested.emit()"
+  >
+    <svg lucideBot aria-hidden="true"></svg>
+  </button>
+  <button oxIconButton class="new" label="New Query Tab" shortcut="Mod+T" (click)="created.emit()">
+    <svg lucidePlus aria-hidden="true"></svg>
+  </button>
+  @if (windowControls) {
+    <ox-window-controls class="window-controls" />
+  }
+</div>

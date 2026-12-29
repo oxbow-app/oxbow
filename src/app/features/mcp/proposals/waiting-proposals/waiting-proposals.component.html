@@ -1,0 +1,13 @@
+@if (items().length > 0) {
+  <ul class="list" aria-label="Agent work waiting for you">
+    @for (item of items(); track item.id) {
+      <li class="item" role="status">
+        <svg lucideBot class="icon" aria-hidden="true"></svg>
+        <p class="text">{{ item.text }}</p>
+        <button oxIconButton [label]="item.label" (click)="item.dismiss()">
+          <svg lucideX aria-hidden="true"></svg>
+        </button>
+      </li>
+    }
+  </ul>
+}

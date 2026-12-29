@@ -1,0 +1,161 @@
+:host {
+  display: block;
+  min-block-size: 0;
+  background: var(--color-bg-content);
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  block-size: 100%;
+  margin: 0;
+  padding: var(--space-4);
+  box-sizing: border-box;
+  color: var(--color-text-faint);
+  text-align: center;
+  text-wrap: balance;
+}
+
+kbd {
+  font: inherit;
+  color: var(--color-text-muted);
+}
+
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--size-result-tabs) minmax(0, 1fr);
+  block-size: 100%;
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  min-inline-size: 0;
+  border-bottom: var(--border-width) solid var(--color-border);
+  background: var(--color-bg-chrome);
+}
+
+.strip {
+  display: flex;
+  align-items: stretch;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+/* The statements scroll; Messages stays in reach beside them. */
+.scroller {
+  display: flex;
+  align-items: stretch;
+  min-inline-size: 0;
+  margin-bottom: calc(-1 * var(--border-width));
+  padding-bottom: var(--border-width);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+/* WebKit before 18.2 ignores `scrollbar-width`, and its classic scrollbar would take the row's height. */
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.scroller .tab:last-child {
+  border-right: none;
+}
+
+/* Plan and Messages stay in reach beside the statements; each tab already ends in a border. */
+.plan,
+.messages {
+  border-left: var(--border-width) solid var(--color-border);
+}
+
+.plan + .messages {
+  border-left: none;
+}
+
+/* Same language as the query tabs above: the active one joins the content below it. */
+.tab {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: none;
+  margin-bottom: calc(-1 * var(--border-width));
+  padding: 0 var(--space-3);
+  border-right: var(--border-width) solid var(--color-border);
+  color: var(--color-text-muted);
+  font-family: var(--font-ui);
+  font-size: var(--text-md);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text);
+}
+
+.tab.active {
+  background: var(--color-bg-content);
+  color: var(--color-text-strong);
+  font-weight: var(--weight-semibold);
+}
+
+/* The joined tab already marks the selection; keyboard focus on another tab shows as the hover tint, never a ring. */
+.tab:focus-visible {
+  outline: none;
+}
+
+.tab:focus-visible:not(.active) {
+  background: var(--color-bg-hover);
+  color: var(--color-text);
+}
+
+.slot {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+.icon {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  color: var(--color-icon);
+}
+
+.danger {
+  color: var(--color-danger);
+}
+
+.close {
+  visibility: hidden;
+  inline-size: calc(var(--size-icon) + var(--space-1));
+  block-size: calc(var(--size-icon) + var(--space-1));
+  margin-inline-end: calc(-1 * var(--space-1));
+}
+
+.close svg {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+.tab:hover .close,
+.tab.active .close {
+  visibility: visible;
+}
+
+.panel {
+  display: grid;
+  min-block-size: 0;
+}
+
+/* Aria marks inactive panels inert; they stay rendered (scroll and grid state kept) but hidden. */
+.panel[inert] {
+  display: none;
+}

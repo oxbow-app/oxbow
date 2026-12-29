@@ -1,0 +1,31 @@
+<ox-sheet heading="Parameters" (dismissed)="cancelled.emit()">
+  <form class="form" novalidate aria-label="Parameters" (submit)="submit($event)">
+    @for (entry of form.entries; track $index) {
+      <label class="name" [for]="'parameter-' + $index">{{
+        entry.name().value() | parameterLabel
+      }}</label>
+      <input
+        oxTextField
+        mono
+        [id]="'parameter-' + $index"
+        [placeholder]="entry.type().value() === 'null' ? 'NULL' : ''"
+        [formField]="entry.value"
+      />
+      <select
+        oxPopupButton
+        [attr.aria-label]="'Send ' + (entry.name().value() | parameterLabel) + ' as'"
+        [formField]="entry.type"
+      >
+        <option value="text">Text</option>
+        <option value="number">Number</option>
+        <option value="null">NULL</option>
+      </select>
+      <ox-field-error class="error" [field]="entry.value" />
+    }
+    <p class="hint">Values are sent to the server apart from the SQL, never written into it.</p>
+    <div sheetActions>
+      <button oxButton oxKeepFocus (click)="cancelled.emit()">Cancel</button>
+      <button oxButton variant="primary" type="submit">Run</button>
+    </div>
+  </form>
+</ox-sheet>

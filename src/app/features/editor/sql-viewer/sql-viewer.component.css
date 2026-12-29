@@ -1,0 +1,5 @@
+:host {
+  display: block;
+  min-inline-size: 0;
+  background: var(--color-bg-content);
+}

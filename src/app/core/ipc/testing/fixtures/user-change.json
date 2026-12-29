@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "create",
+    "password": "s3cret",
+    "readOnly": true,
+    "user": {
+      "host": "%",
+      "name": "report"
+    }
+  },
+  {
+    "kind": "setPassword",
+    "password": "n3w",
+    "user": {
+      "host": null,
+      "name": "app"
+    }
+  },
+  {
+    "kind": "grant",
+    "privileges": ["SELECT"],
+    "scope": {
+      "database": "shop",
+      "kind": "database"
+    },
+    "user": {
+      "host": "%",
+      "name": "report"
+    }
+  },
+  {
+    "kind": "revoke",
+    "privileges": ["PROCESS"],
+    "scope": {
+      "kind": "global"
+    },
+    "user": {
+      "host": "%",
+      "name": "report"
+    }
+  }
+]

@@ -1,0 +1,108 @@
+:host {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+/* The grid stays alive under the Structure view, so pending edits survive the switch. */
+:host(.showing-structure) > :not(.structure) {
+  display: none;
+}
+
+.structure {
+  grid-row: 1 / -1;
+  min-block-size: 0;
+}
+
+:host(:not(.showing-structure)) > .structure {
+  display: none;
+}
+
+/* Without a banner, the grid takes the first row; keep it in the stretching one. */
+.grid,
+.state {
+  grid-row: 2;
+  min-block-size: 0;
+}
+
+/* The rows of the previous sort or filter stay, dimmed, until the new ones arrive. */
+.grid.refreshing {
+  opacity: var(--opacity-hint);
+  transition: opacity var(--duration-fast);
+}
+
+.notices {
+  grid-row: 1;
+  display: grid;
+}
+
+.banner {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-border);
+  background: var(--color-bg-chrome);
+}
+
+/* An agent's proposal: the edits themselves carry the grid's edit colors; the banner says whose they are. */
+.proposal {
+  align-items: center;
+}
+
+.proposal-text {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.proposal-icon {
+  flex: none;
+  inline-size: var(--size-icon);
+  block-size: var(--size-icon);
+  color: var(--color-icon);
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.note {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.spinner {
+  color: var(--color-icon);
+  animation: spin calc(8 * var(--duration-fast)) linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

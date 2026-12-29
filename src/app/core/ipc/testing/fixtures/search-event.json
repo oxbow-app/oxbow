@@ -1,0 +1,47 @@
+[
+  {
+    "index": 2,
+    "kind": "searching",
+    "table": {
+      "schema": "public",
+      "table": "customers"
+    },
+    "total": 14
+  },
+  {
+    "filter": "\"email\" ILIKE '%ann%' ESCAPE '!'",
+    "kind": "matched",
+    "more": false,
+    "rows": 3,
+    "table": {
+      "schema": "public",
+      "table": "customers"
+    }
+  },
+  {
+    "kind": "skipped",
+    "reason": {
+      "kind": "timedOut",
+      "seconds": 10
+    },
+    "table": {
+      "schema": "public",
+      "table": "events"
+    }
+  },
+  {
+    "kind": "skipped",
+    "reason": {
+      "error": {
+        "code": "42501",
+        "kind": "query",
+        "message": "permission denied for table secrets"
+      },
+      "kind": "failed"
+    },
+    "table": {
+      "schema": "public",
+      "table": "secrets"
+    }
+  }
+]

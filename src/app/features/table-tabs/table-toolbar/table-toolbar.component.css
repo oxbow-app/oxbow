@@ -1,0 +1,98 @@
+:host {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.path {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--space-1);
+  /* The table name gives way first, down to a few readable characters; never under them. It never takes more
+     than a third of the toolbar either, so a long name leaves the filter its room (the tooltip has it whole). */
+  min-inline-size: calc(var(--size-icon-sm) + var(--space-1) + 6ch);
+  max-inline-size: 33%;
+  white-space: nowrap;
+}
+
+.schema {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  text-overflow: ellipsis;
+}
+
+.separator {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  color: var(--color-text-faint);
+}
+
+.kind {
+  color: var(--color-kind-table);
+}
+
+.kind.view {
+  color: var(--color-kind-view);
+}
+
+.table {
+  overflow: hidden;
+  color: var(--color-text-strong);
+  font-weight: var(--weight-semibold);
+  text-overflow: ellipsis;
+}
+
+.hint {
+  min-inline-size: 0;
+  overflow: hidden;
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+button {
+  flex: none;
+}
+
+.spacer {
+  flex: 1;
+}
+
+button svg {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  color: var(--color-icon);
+}
+
+/*
+ * A narrowing toolbar gives way in order, like the query and diagram toolbars: the table name is cut first
+ * (above), then the schema goes (the sidebar shows it), then the buttons drop their words, keeping the icon and the
+ * tooltip. The filter never gets narrower than its placeholder. The window keeps enough room for this compact form
+ * (the sidebar gives way), so nothing has to scroll.
+ */
+@container window-toolbar (inline-size < 52rem) {
+  .schema,
+  .separator {
+    display: none;
+  }
+}
+
+@container window-toolbar (inline-size < 46rem) {
+  /* Alone in sight, the icon is centered again (the selector outweighs the button's own optical rule). */
+  button > svg:first-child:not(:last-child) {
+    margin-inline-start: 0;
+  }
+
+  .label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

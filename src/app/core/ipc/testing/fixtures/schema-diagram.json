@@ -1,0 +1,158 @@
+[
+  {
+    "foreignKeys": [
+      {
+        "columns": ["tenant_id"],
+        "name": "orders_tenant_id_fkey",
+        "onDelete": "restrict",
+        "onUpdate": "cascade",
+        "referencedColumns": ["id"],
+        "referencedSchema": "public",
+        "referencedTable": "tenants",
+        "schema": "public",
+        "table": "orders"
+      }
+    ],
+    "schema": "public",
+    "tables": [
+      {
+        "columns": [
+          {
+            "collation": null,
+            "comment": null,
+            "dataType": "bigint",
+            "default": null,
+            "generated": null,
+            "identity": null,
+            "isPrimaryKey": false,
+            "name": "id",
+            "nullable": true,
+            "onUpdate": null
+          }
+        ],
+        "comment": null,
+        "indexes": [],
+        "kind": "view",
+        "name": "open_orders",
+        "primaryKey": null
+      },
+      {
+        "columns": [
+          {
+            "collation": null,
+            "comment": null,
+            "dataType": "integer",
+            "default": null,
+            "generated": null,
+            "identity": null,
+            "isPrimaryKey": true,
+            "name": "tenant_id",
+            "nullable": false,
+            "onUpdate": null
+          },
+          {
+            "collation": null,
+            "comment": null,
+            "dataType": "bigint",
+            "default": null,
+            "generated": null,
+            "identity": "byDefault",
+            "isPrimaryKey": true,
+            "name": "id",
+            "nullable": false,
+            "onUpdate": null
+          },
+          {
+            "collation": "C",
+            "comment": null,
+            "dataType": "character varying(40)",
+            "default": "'new'::character varying",
+            "generated": null,
+            "identity": null,
+            "isPrimaryKey": false,
+            "name": "code",
+            "nullable": false,
+            "onUpdate": null
+          },
+          {
+            "collation": null,
+            "comment": "Unit price",
+            "dataType": "numeric(10,2)",
+            "default": null,
+            "generated": null,
+            "identity": null,
+            "isPrimaryKey": false,
+            "name": "price",
+            "nullable": false,
+            "onUpdate": null
+          },
+          {
+            "collation": null,
+            "comment": null,
+            "dataType": "numeric(12,2)",
+            "default": null,
+            "generated": {
+              "expression": "price * 2::numeric",
+              "stored": true
+            },
+            "identity": null,
+            "isPrimaryKey": false,
+            "name": "total",
+            "nullable": true,
+            "onUpdate": null
+          },
+          {
+            "collation": null,
+            "comment": null,
+            "dataType": "timestamp(3)",
+            "default": "CURRENT_TIMESTAMP(3)",
+            "generated": null,
+            "identity": null,
+            "isPrimaryKey": false,
+            "name": "updated_at",
+            "nullable": true,
+            "onUpdate": "CURRENT_TIMESTAMP(3)"
+          }
+        ],
+        "comment": "Customer orders",
+        "indexes": [
+          {
+            "columns": ["tenant_id", "code"],
+            "method": "btree",
+            "name": "orders_code_key",
+            "predicate": null,
+            "primary": false,
+            "unique": true
+          },
+          {
+            "columns": ["created_at DESC"],
+            "method": "btree",
+            "name": "orders_open_idx",
+            "predicate": "status = 'open'::text",
+            "primary": false,
+            "unique": false
+          },
+          {
+            "columns": ["tenant_id", "id"],
+            "method": "btree",
+            "name": "orders_pkey",
+            "predicate": null,
+            "primary": true,
+            "unique": true
+          }
+        ],
+        "kind": "table",
+        "name": "orders",
+        "primaryKey": {
+          "columns": ["tenant_id", "id"],
+          "name": "orders_pkey"
+        }
+      }
+    ]
+  },
+  {
+    "foreignKeys": [],
+    "schema": "empty",
+    "tables": []
+  }
+]

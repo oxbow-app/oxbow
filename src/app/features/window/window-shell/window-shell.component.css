@@ -1,0 +1,194 @@
+:host {
+  display: grid;
+  grid-template-columns: var(--sidebar-width, var(--size-sidebar)) minmax(0, 1fr);
+  block-size: 100dvh;
+  overflow: hidden;
+}
+
+.sidebar {
+  position: relative;
+  display: grid;
+  /*
+   * One column that never grows past the sidebar's width: the implicit column was `auto`, which widened to the
+   * longest row and pushed the header buttons, the search hint and the tree past the border.
+   */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--size-titlebar) auto auto auto minmax(0, 1fr);
+  min-inline-size: 0;
+  min-block-size: 0;
+  border-right: var(--border-width) solid var(--color-border);
+  background: var(--color-bg-chrome);
+}
+
+/*
+ * Windows and Linux: no traffic lights, so the strip holds the ≡ button and the connection header shares its
+ * row, starting after the button. Both are placed in row 1 explicitly so they overlap instead of stacking.
+ */
+.sidebar.menu-button {
+  grid-template-rows: var(--size-titlebar) auto auto minmax(0, 1fr);
+}
+
+.menu-button .titlebar {
+  display: flex;
+  align-items: center;
+  grid-row: 1;
+  grid-column: 1;
+  padding-inline-start: var(--space-2);
+}
+
+.menu-button .connection {
+  grid-row: 1;
+  grid-column: 1;
+  align-self: center;
+  margin-inline-start: calc(var(--space-2) + var(--size-control) + var(--space-1));
+  padding-block-end: 0;
+  padding-inline-start: var(--space-1);
+}
+
+.connection {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  padding: 0 var(--space-2) var(--space-2) var(--space-3);
+}
+
+.database {
+  color: var(--color-kind-schema);
+}
+
+.identity {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: start;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.identity .chevron {
+  align-self: center;
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  color: var(--color-icon);
+}
+
+.identity:hover .chevron {
+  color: var(--color-text);
+}
+
+.switch-error {
+  margin: 0 var(--space-3) var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.switch-host-key {
+  margin: 0 var(--space-3) var(--space-2);
+}
+
+.identity strong {
+  overflow: hidden;
+  color: var(--color-text-strong);
+  font-weight: var(--weight-semibold);
+  text-overflow: ellipsis;
+}
+
+.identity small {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.database-switcher {
+  margin: calc(-1 * var(--space-1)) var(--space-3) var(--space-2);
+}
+
+.search {
+  margin: 0 var(--space-3) var(--space-2);
+}
+
+.sidebar-body {
+  min-block-size: 0;
+  /* Each sidebar section scrolls on its own; this only catches a window too short for their headers. */
+  overflow: auto;
+}
+
+.main {
+  display: grid;
+  /* An explicit column: the implicit one is as wide as its widest row's minimum (the table toolbar, the status
+     bar), so a narrow window pushed the whole column, the window buttons included, past its right edge. */
+  grid-template-columns: minmax(0, 1fr);
+  /* The last row is as tall as the status bar's content: the bar itself, plus the transaction strip and the
+     lost-transaction notice above it while they show. A fixed height pushed the bar out of the window. */
+  grid-template-rows: var(--size-tabbar) auto minmax(0, 1fr) auto;
+  min-inline-size: 0;
+  min-block-size: 0;
+  background: var(--color-bg-content);
+}
+
+/* The toolbar row is absent without tabs: pin content and status bar to their rows. */
+.main > app-status-bar {
+  grid-row: 4;
+}
+
+.toolbar {
+  /* The one container every tab's toolbar measures to decide what gives way as the row narrows. */
+  container: window-toolbar / inline-size;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  block-size: var(--size-toolbar);
+  padding: 0 var(--space-3);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.content {
+  grid-row: 3;
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+.panel {
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+.panel:focus-visible {
+  outline-offset: calc(-1 * var(--space-half));
+}
+
+/* Aria marks the panels of inactive tabs inert; they stay rendered (state kept) but out of sight. */
+.panel[inert] {
+  display: none;
+}
+
+.status-start,
+.status-end {
+  display: contents;
+}
+
+:host-context(html[data-window-inactive]) .toolbar ::ng-deep svg {
+  opacity: var(--opacity-inactive-icon);
+}
+
+/* A hit area straddling the sidebar's border; the border itself stays the visible edge. */
+.sidebar-resize {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: calc(-1 * var(--size-resize-hit) / 2);
+  z-index: 1;
+  inline-size: var(--size-resize-hit);
+  cursor: col-resize;
+}
+
+.sidebar-resize:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 var(--size-focus-ring) var(--color-focus-ring);
+}

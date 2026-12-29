@@ -1,0 +1,18 @@
+[
+  {
+    "connectionId": "c1",
+    "durationMs": 12,
+    "error": null,
+    "executedAtMs": 1792000000000,
+    "rows": 42,
+    "sql": "select * from orders"
+  },
+  {
+    "connectionId": "c1",
+    "durationMs": 3,
+    "error": "relation \"missing\" does not exist",
+    "executedAtMs": 1792000001000,
+    "rows": null,
+    "sql": "select * from missing"
+  }
+]

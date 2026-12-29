@@ -1,0 +1,27 @@
+@if (editing()) {
+  <input
+    #field
+    oxTextField
+    mono
+    [attr.aria-label]="label()"
+    [value]="value()"
+    (keydown.enter)="commit($event)"
+    (keydown.escape)="cancel($event)"
+    (blur)="commit($event)"
+  />
+} @else {
+  <span class="chip" aria-hidden="true">
+    {{ shownLabel() }}
+    <svg lucideChevronDown class="chevron" [size]="14" [strokeWidth]="1.75"></svg>
+  </span>
+  <select #popup [attr.aria-label]="label()" [disabled]="disabled()" (change)="pick($event)">
+    @for (option of shown(); track option.value) {
+      <option [value]="option.value" [selected]="option.value === value()">
+        {{ option.label }}
+      </option>
+    }
+    @if (custom()) {
+      <option [value]="customValue">Custom…</option>
+    }
+  </select>
+}

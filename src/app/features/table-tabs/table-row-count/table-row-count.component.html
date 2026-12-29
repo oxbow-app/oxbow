@@ -1,0 +1,20 @@
+@let current = counter();
+@if (label(); as label) {
+  <span class="total" aria-live="polite">{{ label }}</span>
+}
+@if (current.counting()) {
+  <svg lucideLoaderCircle class="spinner" [size]="14" [strokeWidth]="1.75" aria-hidden="true"></svg>
+  <button type="button" class="action" title="Stop Counting" (click)="stop()">Stop</button>
+} @else {
+  @if (failure(); as failure) {
+    <span class="error" role="status" [attr.title]="failure">Couldn’t count the rows.</span>
+  }
+  <button
+    type="button"
+    class="action"
+    title="Count the rows that match the filter (reads the whole table)"
+    (click)="count()"
+  >
+    {{ countLabel() }}
+  </button>
+}

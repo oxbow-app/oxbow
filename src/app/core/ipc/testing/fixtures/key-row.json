@@ -1,0 +1,41 @@
+[
+  {
+    "ambiguous": false,
+    "columns": [
+      {
+        "isPrimaryKey": true,
+        "name": "id",
+        "nullable": false,
+        "typeName": "int4"
+      },
+      {
+        "isPrimaryKey": false,
+        "name": "name",
+        "nullable": true,
+        "typeName": "text"
+      }
+    ],
+    "values": [
+      {
+        "type": "int",
+        "value": 7
+      },
+      {
+        "type": "text",
+        "value": "Ada"
+      }
+    ]
+  },
+  {
+    "ambiguous": false,
+    "columns": [
+      {
+        "isPrimaryKey": true,
+        "name": "id",
+        "nullable": false,
+        "typeName": "int4"
+      }
+    ],
+    "values": null
+  }
+]

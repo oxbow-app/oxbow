@@ -1,0 +1,72 @@
+/* Row, selection and focus styles come from shared/outline/outline-rows.css. */
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-block-size: 0;
+}
+
+.bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.search {
+  flex: 1;
+}
+
+.tool svg {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+.outline {
+  flex: 0 1 auto;
+  min-block-size: 0;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  font: var(--weight-regular) var(--text-md) / 1 var(--font-mono);
+}
+
+.key {
+  flex: none;
+  color: var(--color-text-strong);
+}
+
+.key.match {
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-soft);
+}
+
+.value {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-text-muted);
+}
+
+.value[data-kind='string'] {
+  color: var(--syntax-string);
+}
+
+.value[data-kind='number'] {
+  color: var(--syntax-number);
+  font-variant-numeric: tabular-nums;
+}
+
+.value[data-kind='boolean'] {
+  color: var(--syntax-keyword);
+}
+
+.value[data-kind='null'] {
+  color: var(--syntax-null);
+  font-style: italic;
+}
+
+.value[data-kind='object'],
+.value[data-kind='array'] {
+  color: var(--color-text-faint);
+}

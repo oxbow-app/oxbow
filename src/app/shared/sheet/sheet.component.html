@@ -1,0 +1,4 @@
+<dialog #dialog [attr.aria-labelledby]="headingId" (cancel)="cancel($event)">
+  <h2 [id]="headingId">{{ heading() }}</h2>
+  <ng-content />
+</dialog>

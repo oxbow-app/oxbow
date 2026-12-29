@@ -1,0 +1,28 @@
+<header class="header" (contextmenu)="headerContextMenu.emit($event)">
+  <button
+    type="button"
+    class="toggle"
+    [class.collapsed]="collapsed()"
+    [attr.aria-expanded]="!collapsed()"
+    [attr.aria-controls]="bodyId"
+    (click)="toggled.emit()"
+  >
+    <svg lucideChevronDown class="chevron" [strokeWidth]="2" aria-hidden="true"></svg>
+    <span class="heading">{{ heading() }}</span>
+    @let shown = count();
+    @let all = total();
+    @if (shown !== undefined) {
+      @if (all === undefined) {
+        <span class="count">{{ shown }}</span>
+      } @else {
+        <span class="count" [attr.aria-label]="shown + ' of ' + all">{{ shown }}/{{ all }}</span>
+      }
+    }
+  </button>
+  <div class="actions">
+    <ng-content select="[sectionActions]" />
+  </div>
+</header>
+<div class="body" role="region" [id]="bodyId" [attr.aria-label]="heading()" [hidden]="collapsed()">
+  <ng-content />
+</div>

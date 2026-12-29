@@ -1,0 +1,153 @@
+<header class="bar">
+  <p class="count">
+    @if (users.hasValue()) {
+      {{ items().length }} {{ items().length === 1 ? 'user' : 'users' }}
+    } @else if (users.isLoading()) {
+      Reading the server’s users…
+    }
+  </p>
+  <button oxButton [disabled]="readOnly() || !options.hasValue()" (click)="sheet.set('newUser')">
+    New User…
+  </button>
+  <button
+    oxIconButton
+    label="Refresh"
+    [disabled]="adminSession.value() === undefined"
+    (click)="refresh()"
+  >
+    <svg lucideRefreshCw aria-hidden="true"></svg>
+  </button>
+</header>
+
+@if (readOnly()) {
+  <p class="note">
+    This connection is read only, so users and privileges can be read but not changed.
+  </p>
+}
+@if (loadError(); as error) {
+  <ox-error-message class="load-error" [error]="error" />
+}
+
+<div class="split">
+  <ul class="list" ngListbox aria-label="Users" selectionMode="follow" [(value)]="selected">
+    @for (item of items(); track item.key) {
+      <li class="row" ngOption [value]="item.key" [label]="item.key">
+        <span class="name">{{ item.key }}</span>
+      </li>
+    }
+  </ul>
+
+  <section class="detail" aria-label="Privileges">
+    @if (selectedUser(); as user) {
+      <header class="detail-head">
+        <h3 class="detail-title">{{ user.name }}</h3>
+        <button
+          oxButton
+          [disabled]="readOnly() || user.canLogin === false"
+          (click)="sheet.set('password')"
+        >
+          Change Password…
+        </button>
+        <button
+          oxButton
+          [disabled]="readOnly() || !options.hasValue()"
+          (click)="sheet.set('grant')"
+        >
+          Grant…
+        </button>
+      </header>
+      @if (attributes()) {
+        <p class="facts">{{ attributes() }}</p>
+      }
+      @if (memberOf()) {
+        <p class="facts">Member of {{ memberOf() }}</p>
+      }
+
+      @if (grantsError(); as error) {
+        <ox-error-message [error]="error" />
+      }
+      <table class="grants">
+        <thead>
+          <tr>
+            <th scope="col">On</th>
+            <th scope="col">Privileges</th>
+            <th scope="col"><span class="hidden-label">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of grantRows(); track $index) {
+            <tr>
+              <td>{{ row.grant.scope | scopeLabel }}</td>
+              <td class="privileges">{{ row.privileges }}</td>
+              <td class="actions">
+                <button oxButton [disabled]="readOnly()" (click)="revoking.set(row.grant)">
+                  Revoke…
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            @if (grants.hasValue()) {
+              <tr>
+                <td class="empty" colspan="3">No privileges granted to this user.</td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+      <p class="hint">
+        Privileges on schemas and tables are those of the current database. Owners hold every
+        privilege on what they own, and privileges through roles are not listed.
+      </p>
+    }
+  </section>
+</div>
+
+@if (adminSession.value(); as sessionId) {
+  @switch (sheet()) {
+    @case ('newUser') {
+      @if (options.hasValue()) {
+        <app-new-user-sheet
+          [sessionId]="sessionId"
+          [userHosts]="options.value().userHosts"
+          (created)="created($event)"
+          (cancelled)="sheet.set(null)"
+        />
+      }
+    }
+    @case ('password') {
+      @if (selectedRef(); as user) {
+        <app-password-sheet
+          [sessionId]="sessionId"
+          [user]="user"
+          (changed)="sheet.set(null)"
+          (cancelled)="sheet.set(null)"
+        />
+      }
+    }
+    @case ('grant') {
+      @if (selectedRef(); as user) {
+        @if (options.hasValue()) {
+          <app-grant-sheet
+            [sessionId]="sessionId"
+            [user]="user"
+            [options]="options.value()"
+            [login]="login()"
+            (granted)="changedGrants()"
+            (cancelled)="sheet.set(null)"
+          />
+        }
+      }
+    }
+  }
+  @if (revoking(); as grant) {
+    @if (selectedRef(); as user) {
+      <app-revoke-sheet
+        [sessionId]="sessionId"
+        [user]="user"
+        [grant]="grant"
+        (revoked)="changedGrants()"
+        (cancelled)="revoking.set(null)"
+      />
+    }
+  }
+}

@@ -1,0 +1,42 @@
+<button
+  oxIconButton
+  label="Query History"
+  [shortcut]="shortcut"
+  popovertarget="history-popover"
+  popovertargetaction="toggle"
+  [pressed]="state.isOpen()"
+  [style.anchor-name]="anchor"
+>
+  <svg lucideClock [size]="16" [strokeWidth]="1.75"></svg>
+</button>
+
+<div
+  #surface
+  id="history-popover"
+  class="surface ox-anchored ox-below-end"
+  popover="auto"
+  role="dialog"
+  aria-label="Query History"
+  [style.position-anchor]="anchor"
+  (toggle)="onToggle($any($event))"
+>
+  @if (state.isOpen()) {
+    <app-history-panel
+      [connectionId]="connectionId()"
+      (insert)="choose($event, 'insert')"
+      (run)="choose($event, 'run')"
+      (clearRequested)="askToClear()"
+    />
+  }
+</div>
+
+@if (asking()) {
+  <ox-confirm-sheet
+    heading="Clear Query History?"
+    message="This removes the saved statements of every connection. It can’t be undone."
+    confirmLabel="Clear History"
+    [error]="clearError()"
+    (confirmed)="clear()"
+    (cancelled)="asking.set(false)"
+  />
+}

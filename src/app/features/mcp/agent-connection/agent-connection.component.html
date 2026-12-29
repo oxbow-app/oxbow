@@ -1,0 +1,84 @@
+<div class="body">
+  @if (access.loadError(); as error) {
+    <ox-error-message [error]="error" />
+  }
+  @if (access.actionError(); as error) {
+    <ox-error-message [error]="error" />
+  }
+
+  @if (access.status(); as status) {
+    <section class="sharing" aria-labelledby="agent-server-title">
+      <div class="setting">
+        <label id="agent-server-title" for="agent-server">Agents</label>
+        <input
+          id="agent-server"
+          type="checkbox"
+          oxSwitch
+          title="Turns agents on or off for every connection"
+          [checked]="status.enabled"
+          (change)="setEnabled($event)"
+        />
+      </div>
+      @if (!status.enabled) {
+        <p class="note">
+          Agents are off for every connection. Their calls are refused with a note to turn them on.
+        </p>
+      }
+    </section>
+  }
+
+  @if (row(); as row) {
+    <section class="sharing" aria-labelledby="agent-sharing-title">
+      <div class="block-head">
+        <h3 id="agent-sharing-title">Sharing</h3>
+        <button
+          oxButton
+          type="button"
+          title="The agent apps, every connection's sharing and the user agents log in as"
+          (click)="openSettings()"
+        >
+          Agent Settings…
+        </button>
+      </div>
+      <app-agent-sharing [connectionId]="row.id" />
+    </section>
+
+    <section class="activity" aria-labelledby="agent-activity-title">
+      <div class="block-head">
+        <h3 id="agent-activity-title">Activity</h3>
+        @if (activity().length > 0) {
+          <button
+            oxButton
+            type="button"
+            title="Clears the activity of this connection"
+            (click)="confirmingClear.set(true)"
+          >
+            Clear…
+          </button>
+        }
+      </div>
+      @if (confirmingClear()) {
+        <ox-confirm-sheet
+          heading="Clear the Activity?"
+          message="This connection’s calls will be removed from the log. This can’t be undone."
+          confirmLabel="Clear"
+          (confirmed)="clearActivity()"
+          (cancelled)="confirmingClear.set(false)"
+        />
+      }
+      @if (!loaded()) {
+        <!-- Nothing yet: the list or the empty note appears once the log is read, in one step. -->
+      } @else if (activity().length === 0) {
+        <p class="empty">
+          @if (row.access.schema) {
+            No calls yet. What agents ask on this connection shows up here as it happens.
+          } @else {
+            Share the connection to let agents use it. Their calls show up here.
+          }
+        </p>
+      } @else {
+        <app-mcp-activity-list [items]="activity()" [showConnection]="false" />
+      }
+    </section>
+  }
+</div>

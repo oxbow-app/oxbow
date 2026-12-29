@@ -1,0 +1,215 @@
+@if (row(); as row) {
+  <section class="access" aria-labelledby="agent-access-title">
+    <h4 id="agent-access-title">What agents may do</h4>
+    <ox-segmented-control
+      class="fill"
+      label="What agents may do"
+      [segments]="levels()"
+      [value]="shownLevel()"
+      (valueChange)="setLevel(row, $event)"
+    />
+    <p class="summary">{{ levelSummary() }}</p>
+    <ul class="effects" aria-label="What that allows">
+      @for (effect of effects(); track effect.title) {
+        <li class="effect" [attr.data-tone]="effect.tone">
+          <span class="effect-title">
+            <span class="dot" aria-hidden="true"></span>
+            {{ effect.title }}
+          </span>
+          <span class="description">{{ effect.text }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+
+  @if (row.access.schema) {
+    <div class="group">
+      <div class="setting">
+        <div class="setting-text">
+          <label for="agent-changes">Review changes in Oxbow</label>
+          <p id="agent-changes-hint" class="description">
+            Row changes an agent proposes open as pending edits. Nothing is saved until you click
+            Save.
+          </p>
+        </div>
+        <input
+          id="agent-changes"
+          type="checkbox"
+          oxSwitch
+          aria-describedby="agent-changes-hint"
+          [checked]="row.access.changes === 'reviewInOxbow'"
+          (change)="setChanges(row, $event)"
+        />
+      </div>
+      <div class="setting">
+        <div class="setting-text">
+          <label for="agent-editor">Open in Editor</label>
+          <p id="agent-editor-hint" class="description">{{ editorHint }}</p>
+        </div>
+        <input
+          id="agent-editor"
+          type="checkbox"
+          oxSwitch
+          aria-describedby="agent-editor-hint"
+          [title]="row.protected ? 'Not on a protected connection' : ''"
+          [checked]="row.access.editor"
+          [disabled]="row.protected"
+          (change)="setEditor(row, $event)"
+        />
+      </div>
+      <div class="setting">
+        <div class="setting-text">
+          <label for="agent-protected">Protected</label>
+          @if (row.protected) {
+            <p id="agent-protected-hint" class="description">{{ protectedHint }}</p>
+          }
+        </div>
+        <input
+          id="agent-protected"
+          type="checkbox"
+          oxSwitch
+          [attr.aria-describedby]="row.protected ? 'agent-protected-hint' : null"
+          [title]="row.protected ? '' : protectedHint"
+          [checked]="row.protected"
+          (change)="setProtected(row, $event)"
+        />
+      </div>
+    </div>
+  }
+
+  <!-- A database file has no logins: agents open the file like Oxbow does. -->
+  @if (!fileBased()) {
+    <section aria-labelledby="agent-login-title">
+      <h4 id="agent-login-title">Login</h4>
+      <div class="group">
+        <div class="setting login">
+          <div class="setting-text">
+            @if (row.access.queries !== 'off') {
+              <app-mcp-login-note
+                [connectionId]="row.id"
+                [mcpUser]="row.mcpUser"
+                [queries]="row.access.queries"
+              />
+            } @else if (row.mcpUser; as user) {
+              <p class="mcp-user">
+                <svg lucideUserRound aria-hidden="true"></svg>
+                <span
+                  >Agents log in as <code>{{ user }}</code></span
+                >
+              </p>
+            } @else {
+              <p class="description">Agents log in with this connection’s own user.</p>
+            }
+            @if (row.mcpUser && row.access.queries === 'readWrite') {
+              <p class="description grants">
+                For writes, <code>{{ row.mcpUser }}</code> needs INSERT, UPDATE and DELETE grants.
+              </p>
+            }
+          </div>
+          <div class="actions">
+            @if (row.mcpUser) {
+              <button oxButton (click)="sheet.set('user')">Change User…</button>
+              <button
+                oxButton
+                [attr.aria-label]="'Remove the agents’ user on ' + row.name"
+                (click)="removeUser(row)"
+              >
+                Remove User
+              </button>
+            } @else {
+              <button oxButton (click)="sheet.set('user')">Use a Different User…</button>
+              <button oxButton (click)="sheet.set('createUser')">Create Read-Only User…</button>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+  }
+
+  <section aria-labelledby="agent-hidden-title">
+    <h4 id="agent-hidden-title">Hidden from agents</h4>
+    <div class="group">
+      <div class="setting">
+        <span class="description hidden-summary">
+          <svg lucideEyeOff aria-hidden="true"></svg>
+          {{ hiddenSummary() ?? 'Agents see every table and column.' }}
+        </span>
+        <button
+          oxButton
+          [title]="
+            row.access.schema
+              ? ''
+              : 'Share the connection first: there is nothing to hide while it is off'
+          "
+          [disabled]="!row.access.schema"
+          (click)="sheet.set('hidden')"
+        >
+          Hide…
+        </button>
+      </div>
+    </div>
+  </section>
+
+  @switch (sheet()) {
+    @case ('user') {
+      <ox-sheet heading="User for Agents" (dismissed)="sheet.set(null)">
+        @if (sheetError(); as error) {
+          <ox-error-message class="sheet-error" [error]="error" />
+        }
+        <app-mcp-user-form
+          [connectionId]="row.id"
+          [connectionName]="row.name"
+          [currentUser]="row.mcpUser"
+          [busy]="saving()"
+          (saved)="saveUser(row, $event)"
+          (cancelled)="sheet.set(null)"
+        />
+      </ox-sheet>
+    }
+    @case ('createUser') {
+      <ox-sheet heading="Create a Read-Only User" (dismissed)="sheet.set(null)">
+        @if (sheetError(); as error) {
+          <ox-error-message class="sheet-error" [error]="error" />
+        }
+        <app-mcp-create-user-form
+          [connectionId]="row.id"
+          [connectionName]="row.name"
+          [busy]="saving()"
+          (created)="createUser(row, $event)"
+          (cancelled)="sheet.set(null)"
+        />
+      </ox-sheet>
+    }
+    @case ('hidden') {
+      <ox-sheet heading="Hide Tables and Columns" (dismissed)="sheet.set(null)">
+        @if (sheetError(); as error) {
+          <ox-error-message class="sheet-error" [error]="error" />
+        }
+        <app-mcp-hidden-form
+          [connectionId]="row.id"
+          [connectionName]="row.name"
+          [current]="row.hidden"
+          [mcpUser]="row.mcpUser"
+          [busy]="saving()"
+          (saved)="saveHidden(row, $event)"
+          (cancelled)="sheet.set(null)"
+          (useDifferentUser)="sheet.set('user')"
+        />
+      </ox-sheet>
+    }
+    @case ('confirmWrites') {
+      <ox-confirm-sheet
+        [heading]="'Let agents change data on “' + row.name + '”?'"
+        [message]="
+          'This connection is not on ' +
+          thisComputer +
+          '. With Read & Write, agents can insert, update and delete its real rows, and each change runs right away, without a review in Oxbow.'
+        "
+        confirmLabel="Allow Writes"
+        tone="primary"
+        (confirmed)="allowWrites(row)"
+        (cancelled)="keepLevel(row)"
+      />
+    }
+  }
+}

@@ -1,0 +1,103 @@
+:host {
+  display: block;
+}
+
+p {
+  margin: 0;
+}
+
+.activity {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.activity.ruled {
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: var(--size-activity-mark) minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+
+/* The outcome's icon on a tint of its color: done, sent for review, failed or blocked. */
+.icon {
+  --tone: var(--color-success);
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--size-activity-mark);
+  block-size: var(--size-activity-mark);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+  color: var(--tone);
+}
+
+.icon svg {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+.item[data-outcome='review'] .icon {
+  --tone: var(--color-accent-text);
+}
+
+.item[data-outcome='error'] .icon {
+  --tone: var(--color-danger);
+}
+
+.item[data-outcome='blocked'] .icon {
+  --tone: var(--color-warning);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.client {
+  color: var(--color-text-strong);
+  font-weight: var(--weight-semibold);
+}
+
+.action {
+  color: var(--color-text);
+}
+
+.on,
+.result {
+  color: var(--color-text-muted);
+}
+
+.item[data-outcome='blocked'] .result {
+  color: var(--color-warning);
+}
+
+.item[data-outcome='error'] .result {
+  color: var(--color-danger);
+}
+
+.side {
+  display: grid;
+  align-content: start;
+  justify-items: end;
+  gap: var(--space-2);
+}
+
+.time {
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}

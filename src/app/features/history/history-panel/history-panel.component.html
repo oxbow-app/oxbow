@@ -1,0 +1,91 @@
+<div
+  class="panel"
+  #panel
+  (keydown.arrowdown)="onArrow($event, 1)"
+  (keydown.arrowup)="onArrow($event, -1)"
+>
+  <header class="header">
+    <ox-search-field [(value)]="query" label="Search history" />
+    <button
+      oxButton
+      type="button"
+      [disabled]="empty() && !searching()"
+      (click)="clearRequested.emit()"
+    >
+      Clear…
+    </button>
+  </header>
+
+  <div class="body">
+    @if (error(); as error) {
+      <ox-error-message class="state" [error]="error" />
+    } @else if (loading()) {
+      <p class="state">Loading…</p>
+    } @else if (empty()) {
+      <p class="state">
+        {{ searching() ? 'No matching statements.' : 'Statements you run will appear here.' }}
+      </p>
+    }
+
+    @for (group of groups(); track $index) {
+      <section class="group">
+        @if (group.heading) {
+          <h3 class="heading">{{ group.heading }}</h3>
+        }
+        @for (row of group.rows; track $index) {
+          <div class="row">
+            <button
+              type="button"
+              class="entry"
+              [attr.data-failed]="row.entry.error ? '' : null"
+              [title]="row.entry.error ?? row.entry.sql"
+              (click)="onClick($event, row.entry)"
+              (dblclick)="onDoubleClick(row.entry)"
+              (keydown.meta.enter)="runFromKeyboard($event, row.entry)"
+              (keydown.control.enter)="runFromKeyboard($event, row.entry)"
+              (keydown.delete)="remove(row.entry)"
+              (keydown.backspace)="remove(row.entry)"
+            >
+              <span class="sql">{{ row.preview }}</span>
+              <span class="meta">
+                @if (row.entry.error) {
+                  <svg
+                    lucideCircleX
+                    class="status danger"
+                    [size]="14"
+                    [strokeWidth]="1.75"
+                    aria-label="Failed"
+                  ></svg>
+                } @else {
+                  <svg
+                    lucideCircleCheck
+                    class="status success"
+                    [size]="14"
+                    [strokeWidth]="1.75"
+                    aria-label="Succeeded"
+                  ></svg>
+                }
+                <span>{{ row.when }}</span>
+                <span>{{ row.stats }}</span>
+                @if (row.connection) {
+                  <span class="connection">{{ row.connection }}</span>
+                }
+              </span>
+            </button>
+            <button
+              oxIconButton
+              type="button"
+              class="remove"
+              label="Delete from History"
+              (click)="remove(row.entry)"
+            >
+              <svg lucideX aria-hidden="true"></svg>
+            </button>
+          </div>
+        }
+      </section>
+    }
+  </div>
+
+  <footer class="footer">Click to insert · Double-click to run · Delete removes</footer>
+</div>

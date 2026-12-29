@@ -1,0 +1,72 @@
+<div class="form" role="group" [attr.aria-label]="'Column ' + column().name">
+  <label class="label" [for]="id + '-name'">Name</label>
+  <input
+    [id]="id + '-name'"
+    oxTextField
+    mono
+    [value]="column().name"
+    [disabled]="locked()"
+    (change)="rename($event)"
+    (keydown.enter)="$any($event.target).blur()"
+  />
+  <label class="label" [for]="id + '-type'">Type</label>
+  <input
+    [id]="id + '-type'"
+    oxTextField
+    mono
+    [value]="column().dataType"
+    [disabled]="locked()"
+    (change)="setType($event)"
+    (keydown.enter)="$any($event.target).blur()"
+  />
+  <label class="label" [for]="id + '-default'">Default</label>
+  <input
+    [id]="id + '-default'"
+    oxTextField
+    mono
+    placeholder="None"
+    title="SQL, such as 'new' or now()"
+    [value]="column().default ?? ''"
+    [disabled]="locked()"
+    (change)="setDefault($event)"
+    (keydown.enter)="$any($event.target).blur()"
+  />
+  @if (comments()) {
+    <label class="label" [for]="id + '-comment'">Comment</label>
+    <input
+      oxTextField
+      placeholder="None"
+      [id]="id + '-comment'"
+      [value]="column().comment ?? ''"
+      [disabled]="locked()"
+      (change)="setComment($event)"
+      (keydown.enter)="$any($event.target).blur()"
+    />
+  }
+  <label class="label" [for]="id + '-null'">Allow NULL</label>
+  <span class="switch-row">
+    <input
+      [id]="id + '-null'"
+      type="checkbox"
+      oxSwitch
+      [checked]="column().nullable"
+      [disabled]="locked() || column().isPrimaryKey"
+      (change)="setNullable($event)"
+    />
+    @if (column().isPrimaryKey) {
+      <span class="hint">Primary key</span>
+    }
+  </span>
+  <div class="actions">
+    <button oxButton [disabled]="locked()" (click)="drop()">Drop Column</button>
+  </div>
+</div>
+@if (dropping(); as request) {
+  <ox-confirm-sheet
+    [heading]="request.heading"
+    [message]="request.message"
+    [confirmLabel]="request.confirmLabel"
+    (confirmed)="confirmDrop()"
+    (cancelled)="dropping.set(null)"
+  />
+}

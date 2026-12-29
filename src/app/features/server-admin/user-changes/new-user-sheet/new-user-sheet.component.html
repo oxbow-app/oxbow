@@ -1,0 +1,62 @@
+<ox-sheet heading="New User" (dismissed)="cancelled.emit()">
+  <form class="form" novalidate aria-label="New user" (submit)="create($event)">
+    <label class="label" for="new-user-name">Name</label>
+    <input id="new-user-name" oxTextField mono [formField]="form.name" />
+    <ox-field-error class="field-error" [field]="form.name" />
+
+    @if (userHosts()) {
+      <label class="label" for="new-user-host">Host</label>
+      <input id="new-user-host" oxTextField mono [formField]="form.host" />
+      <ox-field-error class="field-error" [field]="form.host" />
+    }
+
+    <label class="label" for="new-user-password">Password</label>
+    <input
+      id="new-user-password"
+      type="password"
+      oxTextField
+      [formField]="form.credentials.password"
+    />
+    <ox-field-error class="field-error" [field]="form.credentials.password" />
+
+    <label class="label" for="new-user-confirmation">Confirm</label>
+    <input
+      id="new-user-confirmation"
+      type="password"
+      oxTextField
+      [formField]="form.credentials.confirmation"
+    />
+    <ox-field-error class="field-error" [field]="form.credentials.confirmation" />
+
+    <label class="label" for="new-user-read-only">Read Only</label>
+    <input id="new-user-read-only" type="checkbox" oxSwitch [formField]="form.readOnly" />
+    <p class="hint">
+      Lets the user read the tables and views this connection’s login sees, and nothing else.
+      Without it, the user starts with no privileges.
+    </p>
+
+    <app-sql-preview
+      [statements]="state.statements()"
+      [loading]="state.previewLoading()"
+      [error]="state.previewError()"
+    />
+
+    @if (state.applyError(); as error) {
+      <p class="error" role="alert">{{ error }}</p>
+    }
+    <div sheetActions>
+      <button
+        oxButton
+        oxKeepFocus
+        type="button"
+        [disabled]="state.busy()"
+        (click)="cancelled.emit()"
+      >
+        Cancel
+      </button>
+      <button oxButton variant="primary" type="submit" [disabled]="state.busy()">
+        Create User
+      </button>
+    </div>
+  </form>
+</ox-sheet>

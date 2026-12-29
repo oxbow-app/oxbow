@@ -1,0 +1,77 @@
+<svg lucideFunnel class="icon" aria-hidden="true"></svg>
+<span class="keyword" aria-hidden="true">WHERE</span>
+<input
+  #field
+  type="text"
+  role="combobox"
+  aria-label="Filter rows with an SQL condition"
+  aria-autocomplete="list"
+  [attr.aria-expanded]="suggestions() !== null"
+  [attr.aria-controls]="listId"
+  [attr.aria-activedescendant]="suggestions() === null ? null : optionId(activeIndex())"
+  [attr.aria-invalid]="failed() || null"
+  placeholder="id > 100"
+  [title]="hint()"
+  [disabled]="session().locked()"
+  [value]="draft()"
+  [style.anchor-name]="anchor"
+  (input)="onInput(field)"
+  (keydown)="onKeydown($event, field)"
+  (focus)="onFocus(field)"
+  (blur)="close()"
+  autocomplete="off"
+  autocapitalize="off"
+  spellcheck="false"
+/>
+@if (pending()) {
+  <kbd title="Return applies the filter" oxShortcutKeys="Enter"></kbd>
+}
+@if (draft() || applied() !== null) {
+  <button oxIconButton type="button" class="clear" label="Clear Filter" (click)="clear()">
+    <svg lucideCircleX aria-hidden="true"></svg>
+  </button>
+}
+<ul
+  class="suggestions ox-anchored ox-below-start"
+  role="listbox"
+  aria-label="Suggestions"
+  [id]="listId"
+  [hidden]="suggestions() === null"
+  [style.position-anchor]="anchor"
+>
+  @for (entry of listItems(); track entry.item.label + entry.item.kind) {
+    @let item = entry.item;
+    @let i = entry.index;
+    @if (entry.startsRecent) {
+      <li role="presentation" class="group">Recent</li>
+    }
+    <li
+      role="option"
+      class="option"
+      [id]="optionId(i)"
+      [attr.aria-selected]="i === activeIndex()"
+      [attr.data-kind]="item.kind"
+      (mousedown)="$event.preventDefault()"
+      (click)="accept(i, field)"
+    >
+      <span class="label">{{ item.label }}</span>
+      @if (item.detail) {
+        <span class="detail">{{ item.detail }}</span>
+      }
+      @if (item.kind === 'recent') {
+        <!-- Not focusable: focus stays in the field, where Shift+Delete removes the highlighted filter. -->
+        <button
+          oxIconButton
+          type="button"
+          class="forget"
+          tabindex="-1"
+          label="Remove from Recent"
+          shortcut="Shift+Delete"
+          (click)="$event.stopPropagation(); forget(item.insert, field)"
+        >
+          <svg lucideX aria-hidden="true"></svg>
+        </button>
+      }
+    </li>
+  }
+</ul>

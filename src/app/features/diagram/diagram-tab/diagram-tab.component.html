@@ -1,0 +1,85 @@
+@if (session(); as session) {
+  @switch (session.status().kind) {
+    @case ('loaded') {
+      @if (session.tables().length === 0) {
+        <p class="state">
+          <span class="state-title">No tables in {{ tab().schema }}</span>
+          Tables and views of this schema show up here. New Table creates the first one.
+        </p>
+      } @else {
+        <div class="body">
+          <div class="stage">
+            <app-diagram-canvas
+              class="canvas"
+              [session]="session"
+              (openTable)="open($event)"
+              (linkRequested)="linking.set($event)"
+            />
+            @if (session.pending().length > 0) {
+              <div class="pending">
+                @if (applyError(); as error) {
+                  <ox-error-message class="apply-error" [error]="error" />
+                }
+                <app-pending-changes-bar
+                  actionLabel="Apply"
+                  busyLabel="Applying…"
+                  [count]="session.pending().length"
+                  [saving]="session.applying().kind === 'applying'"
+                  [sql]="pendingSql()"
+                  (discard)="session.discard()"
+                  (save)="apply()"
+                />
+              </div>
+            }
+          </div>
+          @if (inspected(); as table) {
+            <div
+              class="inspector"
+              #inspector
+              [style.--diagram-inspector-width.px]="inspectorWidth.width()"
+            >
+              <div
+                class="inspector-resize"
+                oxWidthHandle
+                edge="start"
+                label="Resize Inspector"
+                liveProperty="--diagram-inspector-width"
+                [(width)]="inspectorWidth.width"
+                [min]="inspectorWidth.limits.min"
+                [max]="inspectorWidth.limits.max"
+                [initial]="inspectorWidth.limits.initial"
+                [liveTarget]="inspector"
+              ></div>
+              <app-table-inspector class="inspector-body" [session]="session" [tableName]="table" />
+            </div>
+          }
+        </div>
+      }
+    }
+    @case ('failed') {
+      <div class="state">
+        @if (error(); as error) {
+          <ox-error-message [error]="error" />
+        }
+        <button oxButton (click)="retry()">Try Again</button>
+      </div>
+    }
+    @default {
+      <p class="state">Loading the diagram…</p>
+    }
+  }
+}
+@if (asking(); as prompt) {
+  <ox-confirm-sheet
+    confirmLabel="Apply"
+    [heading]="prompt.heading"
+    [message]="prompt.message"
+    (confirmed)="confirmApply()"
+    (cancelled)="asking.set(null)"
+  />
+}
+@if (session(); as session) {
+  @if (linking(); as request) {
+    <app-foreign-key-sheet [session]="session" [request]="request" (closed)="linking.set(null)" />
+  }
+}

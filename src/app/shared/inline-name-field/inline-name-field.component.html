@@ -1,0 +1,13 @@
+<input
+  #field
+  class="field"
+  type="text"
+  [attr.aria-label]="label()"
+  spellcheck="false"
+  autocomplete="off"
+  [value]="value()"
+  (keydown)="onKeydown($event)"
+  (click)="$event.stopPropagation()"
+  (dblclick)="$event.stopPropagation()"
+  (blur)="commit()"
+/>

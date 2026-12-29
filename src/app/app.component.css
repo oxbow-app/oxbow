@@ -1,0 +1,9 @@
+:host {
+  display: block;
+  block-size: 100dvh;
+}
+
+/* Each sidebar section scrolls on its own, so the sidebar needs the sidebar body's full height. */
+app-sidebar {
+  block-size: 100%;
+}

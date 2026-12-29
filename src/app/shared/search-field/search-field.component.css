@@ -1,0 +1,60 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  block-size: var(--size-control);
+  padding: 0 var(--space-2);
+  border: var(--border-hairline) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-input);
+  color: var(--color-text-faint);
+}
+
+:host(:focus-within) {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 var(--size-focus-ring) var(--color-focus-ring);
+}
+
+svg {
+  flex: none;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  color: var(--color-icon);
+}
+
+input {
+  flex: 1;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  appearance: none;
+}
+
+input:focus-visible {
+  outline: none;
+}
+
+input::placeholder {
+  color: var(--color-text-faint);
+}
+
+input::-webkit-search-cancel-button {
+  display: none;
+}
+
+kbd {
+  font: inherit;
+  font-size: var(--text-xs);
+}
+
+/* The clear button fits inside the field's height, flush with its trailing padding. */
+.clear {
+  block-size: calc(var(--size-control) - var(--space-1));
+  inline-size: calc(var(--size-control) - var(--space-1));
+  margin-inline-end: calc(-1 * var(--space-1));
+  color: var(--color-text-faint);
+}

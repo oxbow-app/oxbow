@@ -1,0 +1,59 @@
+<div class="world" [style.transform]="worldTransform()">
+  <svg class="edges" aria-hidden="true">
+    <defs>
+      <marker
+        id="diagram-many"
+        viewBox="0 0 8 8"
+        refX="4"
+        refY="4"
+        markerWidth="8"
+        markerHeight="8"
+      >
+        <circle cx="4" cy="4" r="2.5" class="end" />
+      </marker>
+      <marker
+        id="diagram-one"
+        viewBox="0 0 8 12"
+        refX="7"
+        refY="6"
+        markerWidth="8"
+        markerHeight="12"
+        orient="auto"
+      >
+        <path d="M 7 1 V 11" class="bar" />
+      </marker>
+    </defs>
+    @for (edge of session().edges(); track edge.id) {
+      <path
+        class="edge"
+        [attr.data-mark]="edge.mark"
+        [class.active]="
+          session().selected() === edge.fromTable || session().selected() === edge.toTable
+        "
+        [attr.d]="edge.path"
+        marker-start="url(#diagram-many)"
+        marker-end="url(#diagram-one)"
+      >
+        <title>{{ edge.name }}</title>
+      </path>
+    }
+    @if (link(); as link) {
+      <path class="link-draft" [attr.d]="link.path" />
+    }
+  </svg>
+  @for (card of cards(); track card.box.name) {
+    <app-table-card
+      [table]="card.table"
+      [columns]="card.columns"
+      [box]="card.box"
+      [foreign]="card.foreign"
+      [mark]="card.mark"
+      [columnMarks]="card.columnMarks"
+      [linkable]="card.linkable"
+      [linkTarget]="link()?.target?.table === card.box.name ? link()!.target!.column : null"
+      [selected]="session().selected() === card.box.name"
+      [matched]="filtering() && session().matches().has(card.box.name)"
+      [dimmed]="filtering() && !session().matches().has(card.box.name)"
+    />
+  }
+</div>

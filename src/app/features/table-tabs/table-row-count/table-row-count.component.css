@@ -1,0 +1,46 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.error {
+  color: var(--color-danger);
+}
+
+.spinner {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  color: var(--color-icon);
+  animation: spin calc(8 * var(--duration-fast)) linear infinite;
+}
+
+/* A quiet text action, sized for the status bar, like Fetch More. */
+.action {
+  block-size: calc(var(--size-control) - var(--space-1));
+  padding: 0 var(--space-1);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-accent-text);
+  font: inherit;
+  cursor: default;
+}
+
+.action:hover {
+  background: var(--color-bg-hover);
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

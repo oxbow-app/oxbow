@@ -1,0 +1,34 @@
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Name</th>
+      <th scope="col">Timing</th>
+      <th scope="col">Events</th>
+      <th scope="col">Level</th>
+      <th scope="col">Definition</th>
+      <th class="actions" scope="col" aria-label="Actions"></th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (trigger of triggers(); track trigger.name) {
+      <tr>
+        <td class="mono name">{{ trigger.name }}</td>
+        <td class="mono">{{ trigger.timing | triggerTiming }}</td>
+        <td class="mono">{{ trigger.events | triggerEvents }}</td>
+        <td class="muted">{{ trigger.forEachRow ? 'Row' : 'Statement' }}</td>
+        <td class="mono wrap muted">{{ trigger.definition }}</td>
+        <td class="actions">
+          @if (table().schema !== null) {
+            <button
+              oxIconButton
+              [label]="'Open Definition of ' + trigger.name"
+              (click)="open(trigger)"
+            >
+              <svg lucideSquarePen aria-hidden="true"></svg>
+            </button>
+          }
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

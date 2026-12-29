@@ -1,0 +1,154 @@
+@switch (state()) {
+  @case ('loading') {
+    <div class="skeleton" role="status" [attr.aria-label]="'Loading ' + label()">
+      @for (width of skeletonWidths; track $index) {
+        <div class="skeleton-row">
+          <span class="skeleton-icon"></span>
+          <span class="skeleton-label" [style.inline-size.%]="width"></span>
+        </div>
+      }
+    </div>
+  }
+  @case ('error') {
+    @if (group() === 'tables') {
+      <div class="message" role="alert">
+        <svg lucideTriangleAlert class="icon message-icon" [strokeWidth]="1.75"></svg>
+        <p class="message-title">Can’t Load Schema</p>
+        <p class="message-detail">{{ browser.errorMessage() }}</p>
+        <button type="button" class="push-button" (click)="browser.refresh()">Retry</button>
+      </div>
+    }
+  }
+  @case ('empty') {
+    <p class="hint">{{ emptyText() }}</p>
+  }
+  @case ('noMatches') {
+    <p class="hint">{{ noMatchesText() }}</p>
+  }
+  @default {
+    <ul
+      ngTree
+      #tree="ngTree"
+      class="outline"
+      [attr.aria-label]="label()"
+      selectionMode="explicit"
+      [value]="selectedIds()"
+      (valueChange)="onSelectionChange($event)"
+      (keydown.enter)="onEnter($event)"
+      (keydown)="onKeydown($event)"
+    >
+      <ng-template
+        [ngTemplateOutlet]="branch"
+        [ngTemplateOutletContext]="{ nodes: rows(), parent: tree }"
+      />
+    </ul>
+
+    <ng-template #branch let-nodes="nodes" let-parent="parent">
+      @for (node of nodes; track node.id) {
+        <li
+          ngTreeItem
+          #item="ngTreeItem"
+          class="item"
+          [parent]="parent"
+          [value]="node.id"
+          [label]="node.label"
+          [selectable]="node.type === 'table'"
+          [expanded]="node.expanded"
+          (expandedChange)="onExpandedChange(node, $event, item)"
+          [attr.data-node-id]="node.id"
+        >
+          <div
+            class="row"
+            [class.status-row]="node.type === 'status'"
+            [class.collapsed]="node.expandable && !node.expanded"
+            [style.--depth]="node.depth"
+            (click)="onRowClick($event, node)"
+            (dblclick)="onRowDoubleClick($event, node)"
+            (contextmenu)="onContextMenu($event, node)"
+          >
+            @if (node.expandable) {
+              <!-- Lucide rewrites the svg's class attribute, so the collapsed state sits on the row. -->
+              <svg lucideChevronDown class="chevron" [strokeWidth]="2"></svg>
+            } @else {
+              <span class="chevron"></span>
+            }
+
+            @switch (node.type) {
+              @case ('schema') {
+                <svg lucideWorkflow class="icon kind-schema" [strokeWidth]="1.75"></svg>
+              }
+              @case ('table') {
+                @switch (node.kind) {
+                  @case ('table') {
+                    <svg lucideTable class="icon kind-table" [strokeWidth]="1.75"></svg>
+                  }
+                  @case ('view') {
+                    <svg lucideEye class="icon kind-view" [strokeWidth]="1.75"></svg>
+                  }
+                  @default {
+                    <svg lucideLayers class="icon kind-view" [strokeWidth]="1.75"></svg>
+                  }
+                }
+              }
+              @case ('column') {
+                @if (node.column.isPrimaryKey) {
+                  <svg lucideKey class="icon" [strokeWidth]="1.75" aria-label="Primary key"></svg>
+                } @else {
+                  <span class="icon"></span>
+                }
+              }
+            }
+
+            @if (node.type === 'status') {
+              <span class="label status-label">
+                {{ node.label }}
+                @if (node.status === 'error') {
+                  <span class="retry">Retry</span>
+                }
+              </span>
+            } @else {
+              <span
+                class="label"
+                [class.strong]="node.type === 'schema'"
+                [class.push]="node.type === 'column'"
+              >
+                @for (segment of node.segments; track $index) {
+                  @if (segment.match) {
+                    <mark>{{ segment.text }}</mark>
+                  } @else {
+                    <span>{{ segment.text }}</span>
+                  }
+                }
+              </span>
+            }
+
+            @switch (node.type) {
+              @case ('schema') {
+                <span class="count">{{ node.count }}</span>
+              }
+              @case ('table') {
+                @if (node.columnCount !== undefined) {
+                  <span class="count push">{{ node.columnCount }}</span>
+                }
+              }
+              @case ('column') {
+                <span class="count">{{ node.typeLabel }}</span>
+              }
+            }
+          </div>
+
+          @if (node.expandable) {
+            <ul role="group">
+              <ng-template ngTreeItemGroup [ownedBy]="item" #group="ngTreeItemGroup">
+                <ng-template
+                  [ngTemplateOutlet]="branch"
+                  [ngTemplateOutletContext]="{ nodes: node.children, parent: group }"
+                />
+              </ng-template>
+            </ul>
+          }
+        </li>
+      }
+    </ng-template>
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "attributes": ["Create Databases"],
+    "canLogin": true,
+    "host": null,
+    "memberOf": ["readers"],
+    "name": "app"
+  },
+  {
+    "attributes": [],
+    "canLogin": null,
+    "host": "%",
+    "memberOf": [],
+    "name": "report"
+  }
+]

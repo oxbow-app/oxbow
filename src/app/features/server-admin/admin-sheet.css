@@ -1,0 +1,53 @@
+/* Shared by the administration sheets: a label column and a field column, the SQL preview under the fields. */
+.form {
+  display: grid;
+  grid-template-columns: var(--size-form-label) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.label {
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+.field-error,
+.error,
+.hint,
+.choices {
+  grid-column: 2;
+}
+
+.hint {
+  margin: 0;
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+  text-wrap: pretty;
+}
+
+.error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.form [sheetActions] {
+  grid-column: 1 / -1;
+}

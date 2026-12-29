@@ -1,0 +1,67 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Oxbow",
+  "mainBinaryName": "Oxbow",
+  "version": "0.14.0",
+  "identifier": "dev.oxbow.desktop",
+  "build": {
+    "frontendDist": "../dist/oxbow/browser",
+    "devUrl": "http://localhost:4200",
+    "beforeDevCommand": "cargo build --manifest-path src-tauri/Cargo.toml --bin oxbow-mcp && npm run start",
+    "beforeBuildCommand": "npm run build && node scripts/build-mcp-bridge.mjs"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Oxbow",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 900,
+        "minHeight": 560,
+        "resizable": true,
+        "fullscreen": false,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "trafficLightPosition": { "x": 14, "y": 19 }
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'self'",
+        "script-src": "'self'",
+        "style-src": "'self' 'unsafe-inline'",
+        "img-src": "'self' data:",
+        "font-src": "'self'",
+        "connect-src": "ipc: http://ipc.localhost",
+        "object-src": "'none'",
+        "base-uri": "'self'",
+        "form-action": "'none'",
+        "frame-src": "'none'"
+      },
+      "dangerousDisableAssetCspModification": ["style-src"]
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDJDQTM1OUY3MjMzQkZBNjIKUldSaStqc2o5MW1qTEdEUkd4ZXpOUzJlLzh0ZTA4bnNnUUl5Z1ZkMEtyVFVTMGNZMGJPY3Axa3cK",
+      "endpoints": ["https://github.com/oxbow-app/oxbow/releases/latest/download/latest.json"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "copyright": "Copyright © 2026 Diego Inostroza. Licensed under the GNU AGPL v3.",
+    "createUpdaterArtifacts": true,
+    "macOS": {
+      "files": { "MacOS/oxbow-mcp": "target/mcp-bridge/oxbow-mcp" },
+      "signingIdentity": "-"
+    },
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

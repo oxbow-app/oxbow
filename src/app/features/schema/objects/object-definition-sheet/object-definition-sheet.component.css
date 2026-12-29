@@ -1,0 +1,22 @@
+/* A script reads better wide; the dialog inherits the custom property from this host. */
+:host {
+  --size-sheet: var(--size-sheet-wide);
+}
+
+/* Not a scroll container: the viewer draws only the lines that fit in its nearest one, so a box that starts
+   empty and scrolls drew none. Long lines scroll in the viewer; a long script scrolls the dialog. */
+.script {
+  border: var(--border-hairline) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-content);
+}
+
+ox-sql-viewer {
+  padding-block: var(--space-1);
+}
+
+.note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}

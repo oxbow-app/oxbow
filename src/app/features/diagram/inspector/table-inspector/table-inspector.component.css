@@ -1,0 +1,81 @@
+:host {
+  display: block;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-inline-start: var(--border-width) solid var(--color-border);
+  background: var(--color-bg-content);
+  font-size: var(--text-md);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-1) var(--space-2) var(--space-3);
+}
+
+.name {
+  flex: 1;
+  min-inline-size: 0;
+  font-weight: var(--weight-semibold);
+}
+
+.comment {
+  display: block;
+  inline-size: calc(100% - 2 * var(--space-3));
+  margin: 0 var(--space-3) var(--space-2);
+}
+
+.note {
+  margin: 0 var(--space-3) var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.list:focus-visible {
+  outline: none;
+}
+
+.key {
+  display: inline-flex;
+  flex: none;
+  inline-size: var(--size-icon-sm);
+}
+
+.key svg {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+.primary {
+  color: var(--color-warning);
+}
+
+.option:hover {
+  background: var(--color-bg-hover);
+}
+
+/* Selection follows focus, as in the other lists: accent while focused, gray otherwise. */
+.option[aria-selected='true'] {
+  background: var(--color-selection-unfocused);
+}
+
+.list:focus-within .option[aria-selected='true'] {
+  background: var(--color-selection-focused);
+}
+
+.list:focus-within .option[aria-selected='true'] :is(.row-name, .row-detail, .primary) {
+  color: var(--color-on-accent);
+}
+
+:host-context(html[data-window-inactive]) .list .option[aria-selected='true'] {
+  background: var(--color-selection-unfocused);
+}
+
+:host-context(html[data-window-inactive]) .list .option[aria-selected='true'] .row-name {
+  color: var(--color-text);
+}
+
+:host-context(html[data-window-inactive]) .list .option[aria-selected='true'] .row-detail {
+  color: var(--color-text-faint);
+}

@@ -1,0 +1,21 @@
+<form class="field" novalidate aria-label="Go to Page" (submit)="goToTyped($event)">
+  <label class="label" [for]="id">Page</label>
+  <input
+    type="number"
+    class="page"
+    inputmode="numeric"
+    autocomplete="off"
+    [id]="id"
+    [formField]="form.page"
+    [attr.title]="hint()"
+    [attr.aria-describedby]="error() === null ? null : id + '-error'"
+    (keydown.escape)="restore()"
+    (blur)="restore()"
+  />
+  @if (countLabel(); as label) {
+    <span class="count">{{ label }}</span>
+  }
+</form>
+@if (error(); as error) {
+  <span class="error" role="alert" [id]="id + '-error'">{{ error }}</span>
+}

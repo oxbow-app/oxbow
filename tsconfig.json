@@ -1,0 +1,70 @@
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "preserve",
+    "resolveJsonModule": true,
+    "paths": {
+      "@core/*": ["./src/app/core/*"],
+      "@shared/*": ["./src/app/shared/*"],
+      "@connections/*": ["./src/app/features/connections/*"],
+      "@schema/*": ["./src/app/features/schema/*"],
+      "@editor/*": ["./src/app/features/editor/*"],
+      "@results/*": ["./src/app/features/results/*"],
+      "@export/*": ["./src/app/features/export/*"],
+      "@row-edits/*": ["./src/app/features/row-edits/*"],
+      "@query-tabs/*": ["./src/app/features/query-tabs/*"],
+      "@table-tabs/*": ["./src/app/features/table-tabs/*"],
+      "@result-status/*": ["./src/app/features/result-status/*"],
+      "@app-menu/*": ["./src/app/features/app-menu/*"],
+      "@tabs/*": ["./src/app/features/tabs/*"],
+      "@window/*": ["./src/app/features/window/*"],
+      "@session/*": ["./src/app/features/session/*"],
+      "@history/*": ["./src/app/features/history/*"],
+      "@structure/*": ["./src/app/features/structure/*"],
+      "@diagram/*": ["./src/app/features/diagram/*"],
+      "@sidebar/*": ["./src/app/features/sidebar/*"],
+      "@queries/*": ["./src/app/features/queries/*"],
+      "@open-tabs/*": ["./src/app/features/open-tabs/*"],
+      "@settings/*": ["./src/app/features/settings/*"],
+      "@updates/*": ["./src/app/features/updates/*"],
+      "@data-import/*": ["./src/app/features/data-import/*"],
+      "@backup/*": ["./src/app/features/backup/*"],
+      "@connection-actions/*": ["./src/app/features/connection-actions/*"],
+      "@mcp/*": ["./src/app/features/mcp/*"],
+      "@keyboard-shortcuts/*": ["./src/app/features/keyboard-shortcuts/*"],
+      "@query-plan/*": ["./src/app/features/query-plan/*"],
+      "@sql-files/*": ["./src/app/features/sql-files/*"],
+      "@open-anything/*": ["./src/app/features/open-anything/*"],
+      "@query-parameters/*": ["./src/app/features/query-parameters/*"],
+      "@server-admin/*": ["./src/app/features/server-admin/*"],
+      "@transaction/*": ["./src/app/features/transaction/*"],
+      "@definitions/*": ["./src/app/features/definitions/*"],
+      "@data-search/*": ["./src/app/features/data-search/*"]
+    }
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    },
+    {
+      "path": "./tsconfig.spec.json"
+    }
+  ]
+}

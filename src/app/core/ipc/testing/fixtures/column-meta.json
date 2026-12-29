@@ -1,0 +1,20 @@
+[
+  {
+    "isPrimaryKey": true,
+    "name": "id",
+    "nullable": false,
+    "typeName": "int8"
+  },
+  {
+    "isPrimaryKey": false,
+    "name": "name",
+    "nullable": true,
+    "typeName": "text"
+  },
+  {
+    "isPrimaryKey": false,
+    "name": "total",
+    "nullable": null,
+    "typeName": "numeric"
+  }
+]

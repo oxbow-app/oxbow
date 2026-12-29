@@ -1,0 +1,125 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  block-size: var(--size-editor-toolbar);
+  padding-inline: var(--space-3);
+  background: var(--color-bg-content);
+  user-select: none;
+  cursor: default;
+}
+
+.start {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  /* The name before the buttons gives way first, down to a few readable characters; never under them. */
+  min-inline-size: calc(var(--size-icon-sm) + var(--space-2) + 6ch);
+  overflow: hidden;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.separator {
+  inline-size: var(--border-hairline);
+  block-size: var(--size-icon);
+  background: var(--color-border-strong);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  block-size: var(--size-control);
+  padding-inline: var(--space-3) var(--space-2);
+  border-radius: var(--radius-md);
+  border: var(--border-hairline) solid var(--color-border-strong);
+  background: var(--color-bg-button);
+  box-shadow: var(--shadow-control);
+  color: var(--color-text);
+  font: inherit;
+  white-space: nowrap;
+  cursor: default;
+
+  &:hover:not(:disabled) {
+    background: var(--color-bg-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    color: var(--color-text-faint);
+    box-shadow: none;
+  }
+
+  /* Same size as the label, on its line (see the shared button's kbd rule). */
+  kbd {
+    font: inherit;
+    letter-spacing: 0.04em;
+    opacity: 0.75;
+  }
+
+  svg {
+    color: var(--color-icon);
+  }
+}
+
+.primary {
+  background: var(--color-accent);
+  border-color: transparent;
+  color: var(--color-on-accent);
+  font-weight: var(--weight-medium);
+
+  &:hover:not(:disabled) {
+    background: var(--color-accent-hover);
+  }
+
+  &:disabled {
+    background: var(--color-bg-control);
+  }
+
+  svg {
+    color: inherit;
+    fill: currentColor;
+  }
+}
+
+/*
+ * A narrowing toolbar gives way in order: the database name is cut first (above), then the buttons drop their
+ * shortcut hints, then their words, keeping the icon and the tooltip. Run, the main action, keeps its word.
+ */
+@container window-toolbar (inline-size < 52rem) {
+  .button kbd {
+    display: none;
+  }
+
+  .button {
+    padding-inline: var(--space-3);
+  }
+}
+
+@container window-toolbar (inline-size < 40rem) {
+  .button:not(.primary) .label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .button:not(.primary) {
+    padding-inline: var(--space-2);
+  }
+}

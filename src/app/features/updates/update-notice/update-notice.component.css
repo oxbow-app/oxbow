@@ -1,0 +1,70 @@
+:host {
+  position: fixed;
+  inset-block-start: calc(var(--size-titlebar) + var(--space-2));
+  inset-inline-end: var(--space-4);
+  max-inline-size: calc(100% - 2 * var(--space-4));
+  z-index: var(--z-window-notice);
+}
+
+/* A floating layer, so it may carry a shadow (oxbow-design, principle 3). */
+.notice {
+  display: grid;
+  gap: var(--space-1);
+  inline-size: var(--size-update-notice);
+  max-inline-size: 100%;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-popover);
+  box-shadow: var(--shadow-popover);
+  color: var(--color-text);
+  font: var(--weight-regular) var(--text-md) / var(--leading-ui) var(--font-ui);
+}
+
+.title {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-weight: var(--weight-semibold);
+}
+
+.detail,
+.notes {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.notes {
+  color: var(--color-text);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.detail {
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+}
+
+.progress {
+  appearance: none;
+  inline-size: 100%;
+  block-size: var(--size-progress-bar);
+  margin-block: var(--space-1);
+  border: 0;
+  border-radius: var(--size-progress-bar);
+  background: var(--color-bg-hover);
+  overflow: hidden;
+}
+
+.progress::-webkit-progress-bar {
+  background: var(--color-bg-hover);
+}
+
+.progress::-webkit-progress-value {
+  background: var(--color-accent);
+}

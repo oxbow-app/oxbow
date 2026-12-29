@@ -1,0 +1,49 @@
+:host {
+  display: block;
+  block-size: 100%;
+  min-block-size: 0;
+  /* No reserved gutter: the section bands and rows reach the edge, and the scrollbar takes room only when the
+     view actually scrolls. */
+  overflow-y: auto;
+  background: var(--color-bg-content);
+}
+
+.comment {
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border-block-end: var(--border-width) solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+}
+
+.note {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.spinner {
+  color: var(--color-icon);
+  animation: spin calc(8 * var(--duration-fast)) linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

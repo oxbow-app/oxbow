@@ -1,0 +1,19 @@
+<svg lucideSearch aria-hidden="true"></svg>
+<input
+  #field
+  type="search"
+  [attr.aria-label]="label()"
+  [placeholder]="placeholder() ?? label()"
+  [value]="value()"
+  (input)="value.set(field.value)"
+  (keydown.escape)="value.set('')"
+  autocomplete="off"
+  spellcheck="false"
+/>
+@if (value()) {
+  <button oxIconButton type="button" class="clear" label="Clear Search" (click)="clear()">
+    <svg lucideCircleX aria-hidden="true"></svg>
+  </button>
+} @else if (shortcut(); as shortcut) {
+  <kbd aria-hidden="true" [oxShortcutKeys]="shortcut"></kbd>
+}

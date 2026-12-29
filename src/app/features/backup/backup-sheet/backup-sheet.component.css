@@ -1,0 +1,96 @@
+p {
+  margin: 0;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: var(--size-form-label) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-block-end: var(--space-3);
+}
+
+.label {
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+.form select {
+  justify-self: start;
+}
+
+.value {
+  color: var(--color-text-strong);
+}
+
+.folder {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.path {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hint,
+.note {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.note {
+  margin-block: var(--space-3) var(--space-1);
+}
+
+.left-out {
+  max-block-size: var(--size-hidden-list-max-height);
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  overflow-y: auto;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-content);
+  list-style: none;
+}
+
+.left-out li {
+  display: flex;
+  flex-direction: column;
+  padding-block: var(--space-1);
+}
+
+.name {
+  color: var(--color-text-strong);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.reason {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.bar {
+  margin-block-start: var(--space-2);
+}
+
+.progress {
+  align-self: center;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.done {
+  color: var(--color-text);
+}

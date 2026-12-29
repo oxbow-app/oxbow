@@ -1,0 +1,64 @@
+<section class="section" [attr.aria-labelledby]="id + '-title'">
+  <div class="section-head">
+    <h3 class="section-title" [id]="id + '-title'">Indexes</h3>
+    <button
+      oxIconButton
+      label="Add Index"
+      [disabled]="locked() || adding()"
+      (click)="startAdding()"
+    >
+      <svg lucidePlus aria-hidden="true"></svg>
+    </button>
+  </div>
+  @if (indexes().length === 0 && !adding()) {
+    <p class="empty">No indexes besides the primary key.</p>
+  }
+  <ul class="rows">
+    @for (index of indexes(); track index.name) {
+      <li class="row" [attr.data-mark]="marks().get(index.name) ?? null">
+        <span class="row-name" [title]="index.name">{{ index.name }}</span>
+        <span class="row-detail">
+          ({{ index.columns.join(', ') }}){{ index.unique ? ' unique' : '' }}
+        </span>
+        <button
+          oxIconButton
+          [label]="'Drop Index ' + index.name"
+          [disabled]="locked() || marks().get(index.name) === 'dropped'"
+          (click)="drop(index.name)"
+        >
+          <svg lucideTrash2 aria-hidden="true"></svg>
+        </button>
+      </li>
+    }
+  </ul>
+  @if (adding()) {
+    <form
+      class="form"
+      novalidate
+      aria-label="Add Index"
+      (submit)="add($event)"
+      (keydown.escape)="adding.set(false)"
+    >
+      <fieldset class="full columns" [attr.aria-describedby]="id + '-columns-error'">
+        <legend class="label">Columns</legend>
+        @for (column of table().columns; track column.name) {
+          <label class="choice">
+            <input
+              type="checkbox"
+              [checked]="form.columns().value().includes(column.name)"
+              (change)="toggleColumn(column.name, $event)"
+            />
+            {{ column.name }}
+          </label>
+        }
+      </fieldset>
+      <ox-field-error class="full" [id]="id + '-columns-error'" [field]="form.columns" />
+      <label class="label" [for]="id + '-unique'">Unique</label>
+      <input type="checkbox" oxSwitch [id]="id + '-unique'" [formField]="form.unique" />
+      <div class="actions">
+        <button oxButton oxKeepFocus (click)="adding.set(false)">Cancel</button>
+        <button oxButton variant="primary" type="submit">Add</button>
+      </div>
+    </form>
+  }
+</section>

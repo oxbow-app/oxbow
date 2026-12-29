@@ -1,0 +1,22 @@
+<ox-sheet heading="Keyboard Shortcuts" (dismissed)="dismissed.emit()">
+  <div class="groups">
+    @for (group of groups(); track group.title) {
+      <section>
+        <h3>{{ group.title }}</h3>
+        <dl>
+          @for (shortcut of group.shortcuts; track shortcut.action) {
+            <div>
+              <dt>{{ shortcut.action }}</dt>
+              <dd>
+                <kbd [oxShortcutKeys]="shortcut.keys"></kbd>
+              </dd>
+            </div>
+          }
+        </dl>
+      </section>
+    }
+  </div>
+  <div sheetActions>
+    <button oxButton variant="primary" type="button" (click)="dismissed.emit()">Done</button>
+  </div>
+</ox-sheet>

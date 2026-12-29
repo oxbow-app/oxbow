@@ -1,0 +1,72 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  block-size: var(--size-control);
+  padding: 0 var(--space-3);
+  border: var(--border-hairline) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-button);
+  box-shadow: var(--shadow-control);
+  color: var(--color-text);
+  font: inherit;
+  white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+/*
+ * Optical balance: a glyph carries less visual weight than a word and has its own side bearing, so a leading
+ * icon with the same padding as text looks farther from the edge. Its side gets a little less.
+ */
+:host ::ng-deep > svg:first-child:not(:last-child) {
+  margin-inline-start: calc(-1 * var(--space-half));
+}
+
+:host(:hover) {
+  background: var(--color-bg-hover);
+}
+
+:host(:active) {
+  background: var(--color-bg-selected);
+}
+
+/* A push button used as a toggle (aria-pressed), when on: the accent tint, like a pressed icon button. */
+:host([aria-pressed='true']) {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+}
+
+:host([aria-pressed='true']:hover) {
+  background: var(--color-accent-soft);
+}
+
+:host([data-variant='primary']) {
+  border-color: transparent;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: var(--weight-medium);
+}
+
+:host([data-variant='primary']:hover) {
+  background: var(--color-accent-hover);
+}
+
+:host([data-variant='destructive']) {
+  color: var(--color-danger);
+  font-weight: var(--weight-medium);
+}
+
+:host(:disabled) {
+  opacity: var(--opacity-disabled);
+  pointer-events: none;
+}
+
+/* The shortcut in the label's own size, only fainter, as in macOS menus: a smaller size centered on its own
+   left the key symbols off the label's line (⌘. sat low, ⇧⌘↵ high). */
+:host ::ng-deep kbd {
+  font: inherit;
+  letter-spacing: 0.04em;
+  opacity: var(--opacity-hint);
+}

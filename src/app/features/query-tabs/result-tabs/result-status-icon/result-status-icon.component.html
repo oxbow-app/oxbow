@@ -1,0 +1,16 @@
+<span class="slot">
+  @switch (status()) {
+    @case ('running') {
+      <svg lucideLoaderCircle class="icon spinner" aria-hidden="true"></svg>
+    }
+    @case ('failed') {
+      <svg lucideCircleX class="icon danger" aria-hidden="true"></svg>
+    }
+    @case ('cancelled') {
+      <svg lucideCircleSlash class="icon cancelled" aria-hidden="true"></svg>
+    }
+    @default {
+      <svg lucideCircleCheck class="icon success" aria-hidden="true"></svg>
+    }
+  }
+</span>

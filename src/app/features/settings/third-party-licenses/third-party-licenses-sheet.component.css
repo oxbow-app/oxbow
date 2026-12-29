@@ -1,0 +1,23 @@
+:host {
+  --size-sheet: var(--size-sheet-wide);
+}
+
+.hint {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.notices {
+  box-sizing: border-box;
+  max-block-size: var(--size-licenses-text);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  overflow: auto;
+  border: var(--border-hairline) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-chrome);
+  color: var(--color-text);
+  font: var(--weight-regular) var(--text-xs) / var(--leading-ui) var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

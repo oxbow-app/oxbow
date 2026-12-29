@@ -1,0 +1,11 @@
+:host {
+  display: block;
+}
+
+.copy {
+  block-size: calc(var(--size-control) - var(--space-1));
+}
+
+ox-sql-viewer {
+  padding-block: var(--space-1);
+}

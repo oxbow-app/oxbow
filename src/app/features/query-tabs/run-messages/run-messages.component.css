@@ -1,0 +1,113 @@
+:host {
+  display: block;
+  block-size: 100%;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+.empty {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text-faint);
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: var(--space-1) 0;
+  list-style: none;
+}
+
+.message {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: var(--space-2);
+  min-block-size: var(--size-row);
+  padding: var(--space-1) var(--space-4);
+  box-sizing: border-box;
+  font-variant-numeric: tabular-nums;
+}
+
+.message + .message {
+  border-top: var(--border-hairline) solid var(--color-border);
+}
+
+.icon {
+  align-self: center;
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+  color: var(--color-icon);
+}
+
+.success {
+  color: var(--color-success);
+}
+
+.danger {
+  color: var(--color-danger);
+}
+
+.label {
+  color: var(--color-text-strong);
+  font-family: var(--font-mono);
+  font-weight: var(--weight-medium);
+}
+
+.text {
+  color: var(--color-text);
+}
+
+.elapsed {
+  color: var(--color-text-faint);
+}
+
+.error {
+  grid-column: 3 / -1;
+}
+
+.server-messages {
+  grid-column: 2 / -1;
+  display: grid;
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.server {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+}
+
+.severity {
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+}
+
+.server-text {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.code {
+  color: var(--color-text-faint);
+}
+
+.extra {
+  grid-column: 2 / -1;
+  color: var(--color-text-faint);
+  white-space: pre-wrap;
+}
+
+.server[data-level='warning'] .severity,
+.server[data-level='warning'] .server-text {
+  color: var(--color-warning);
+}
+
+.server[data-level='error'] .severity,
+.server[data-level='error'] .server-text {
+  color: var(--color-danger);
+}

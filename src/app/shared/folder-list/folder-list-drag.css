@@ -1,0 +1,68 @@
+/*
+ * Dragging rows in a list with folders (`FolderListDrag`): include it last in a component's `styleUrls`. The markup is
+ * `li.item > .row`, with `--shift` on each row, `.dragged` on a dragged folder's item and `.drop-into` on the
+ * header an item would go into; the host carries `dropping-into`, `drop-gap-hidden` and the `--drop-gap-*` values.
+ */
+:host {
+  /* Rows are measured against the list while dragging. */
+  position: relative;
+}
+
+/* How far the drag preview slides the row to open the gap where the dragged row lands. */
+.row {
+  translate: 0 var(--shift, 0px);
+}
+
+.row.cdk-drag-preview {
+  box-sizing: border-box;
+  box-shadow: var(--shadow-popover);
+  background: var(--color-bg-chrome);
+}
+
+/* Over a folder's header the floating row lets the lit header show through. It floats inside the list (the
+   drags' preview container is their parent) so this rule reaches it. */
+:host(.dropping-into) .row.cdk-drag-preview {
+  opacity: var(--opacity-disabled);
+}
+
+/* While a row is dragged, the others slide apart to open the gap where it would land. */
+.cdk-drop-list-dragging .row {
+  transition: translate var(--duration-move) var(--ease-out);
+}
+
+/* On drop the floating row settles into the gap. */
+.row.cdk-drag-preview.cdk-drag-animating {
+  transition: transform var(--duration-move) var(--ease-out);
+}
+
+/* The gap: an empty slot the size of the dragged row, outlined and indented to the level it lands at. */
+.row.cdk-drag-placeholder {
+  margin-inline-start: calc(var(--drop-gap-depth, 0) * var(--space-4));
+  outline: var(--border-width) dashed var(--color-border-strong);
+  outline-offset: calc(-1 * var(--border-width));
+  background: none;
+  translate: 0 var(--drop-gap-shift, 0px);
+}
+
+.row.cdk-drag-placeholder > * {
+  visibility: hidden;
+}
+
+/* Going into a folded folder, the lit header is the whole preview. */
+:host(.drop-gap-hidden) .row.cdk-drag-placeholder {
+  opacity: 0;
+}
+
+/* A dragged folder moves as its header alone. */
+.item.dragged > [role='group'] {
+  display: none;
+}
+
+/* An item dropped here goes into the folder: the whole header lights up. In a sorted list, an item dropped among
+   the loose ones leaves its folder and the sort places it: the whole list lights up. */
+.row.drop-into,
+.drop-out {
+  background: var(--color-accent-soft);
+  outline: var(--space-half) solid var(--color-accent);
+  outline-offset: calc(-1 * var(--space-half));
+}

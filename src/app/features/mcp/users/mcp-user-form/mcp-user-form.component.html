@@ -1,0 +1,32 @@
+<form
+  class="form"
+  novalidate
+  [attr.aria-label]="'Agents’ user on ' + connectionName()"
+  (submit)="save($event)"
+  (keydown.escape)="cancelled.emit()"
+>
+  <label class="label" [for]="connectionId() + '-mcp-user'">User</label>
+  <input
+    oxTextField
+    mono
+    placeholder="oxbow_reader"
+    [id]="connectionId() + '-mcp-user'"
+    [formField]="form.user"
+  />
+  <ox-field-error class="message" [field]="form.user" />
+  <label class="label" [for]="connectionId() + '-mcp-password'">Password</label>
+  <input
+    oxTextField
+    type="password"
+    [id]="connectionId() + '-mcp-password'"
+    [formField]="form.password"
+  />
+  <p class="hint">
+    Agents log in as this user instead of the connection’s. Give it only SELECT, and the database
+    itself refuses any change. The password is kept in the keychain.
+  </p>
+  <div class="actions">
+    <button oxButton oxKeepFocus (click)="cancelled.emit()">Cancel</button>
+    <button oxButton variant="primary" type="submit" [disabled]="busy()">Save</button>
+  </div>
+</form>

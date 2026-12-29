@@ -1,0 +1,141 @@
+:host {
+  display: block;
+  min-inline-size: 0;
+}
+
+.bar {
+  display: flex;
+  align-items: stretch;
+  block-size: var(--size-tabbar);
+  box-sizing: border-box;
+  border-bottom: var(--border-width) solid var(--color-border);
+  background: var(--color-bg-chrome);
+}
+
+.tabs {
+  display: flex;
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  /* The list is a drag region and the tabs are not: the tabs shrink before this strip does. */
+  padding: 0 var(--size-tabbar-drag-area) 0 0;
+  overflow: hidden;
+  list-style: none;
+}
+
+.tab {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 1 var(--size-tab-max);
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  max-inline-size: var(--size-tab-max);
+  margin-bottom: calc(-1 * var(--border-width));
+  padding: 0 var(--space-1) 0 var(--space-3);
+  border-right: var(--border-width) solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.tab:hover {
+  background: var(--color-bg-hover);
+}
+
+.tab.active {
+  background: var(--color-bg-content);
+  color: var(--color-text-strong);
+  font-weight: var(--weight-semibold);
+}
+
+.tab:focus-visible {
+  outline-offset: calc(-1 * var(--space-half));
+}
+
+.kind {
+  flex: none;
+}
+
+.kind.query {
+  color: var(--color-kind-query);
+}
+
+.kind.table {
+  color: var(--color-kind-table);
+}
+
+.kind.view {
+  color: var(--color-kind-view);
+}
+
+.kind.schema {
+  color: var(--color-kind-schema);
+}
+
+.title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A file tab with edits not written to its file yet, as in a document window. */
+.edited {
+  flex: none;
+  inline-size: var(--space-2);
+  block-size: var(--space-2);
+  border-radius: 50%;
+  background: var(--color-text-muted);
+}
+
+.close {
+  visibility: hidden;
+  inline-size: calc(var(--size-icon) + var(--space-1));
+  block-size: calc(var(--size-icon) + var(--space-1));
+}
+
+.close svg,
+.new svg {
+  inline-size: var(--size-icon-sm);
+  block-size: var(--size-icon-sm);
+}
+
+.tab:hover .close,
+.tab.active .close {
+  visibility: visible;
+}
+
+.new {
+  flex: none;
+  align-self: center;
+  margin-inline: var(--space-1);
+}
+
+/* Windows and Linux: the window buttons end the bar, set off from "+" like a separate group. */
+.window-controls {
+  margin-inline-start: var(--space-2);
+}
+
+/* Right before "+", so the two read as one group. */
+.agent {
+  margin-inline-end: 0;
+}
+
+:host-context(html[data-window-inactive]) .new {
+  opacity: var(--opacity-inactive-icon);
+}
+
+.tab.cdk-drag-preview {
+  box-shadow: var(--shadow-popover, 0 2px 8px rgb(0 0 0 / 0.2));
+  background: var(--color-bg-content);
+  opacity: 0.95;
+}
+
+.tab.cdk-drag-placeholder {
+  opacity: 0.4;
+}
+
+.tab.cdk-drag-animating,
+.tabs.cdk-drop-list-dragging .tab:not(.cdk-drag-placeholder) {
+  transition: transform 150ms ease;
+}

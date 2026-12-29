@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- macOS icon grid: an 824px plate centred on the 1024px canvas. Mark from public/oxbow-mark.svg. -->
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14929e"/>
+      <stop offset="1" stop-color="#0b6f79"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#plate)"/>
+  <g transform="translate(100 100) scale(17.1667)">
+    <path d="M12 14c0 14 6 22 12 22s12-8 12-22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M17 14c0 9 3 15 7 15s7-6 7-15" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

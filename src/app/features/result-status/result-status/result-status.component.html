@@ -1,0 +1,26 @@
+@if (active(); as active) {
+  @if (running()) {
+    <span class="item" role="status">Running…</span>
+  }
+  @if (active.rowCount; as rowCount) {
+    @if (paged()) {
+      <app-table-row-count class="item" [counter]="rowCount" />
+    }
+  } @else if (rows(); as rows) {
+    <span class="item">{{ rows }}</span>
+  }
+  @if (columns(); as columns) {
+    <span class="item columns">{{ columns }}</span>
+  }
+  @if (paged()) {
+    <app-page-controls
+      [run]="active.run"
+      [locked]="active.locked"
+      [totalRows]="totalRows()"
+      [numbered]="active.rowCount !== null"
+    />
+  }
+  @if (elapsed(); as elapsed) {
+    <span class="item elapsed" title="Run time">{{ elapsed }}</span>
+  }
+}
