@@ -4,6 +4,8 @@ Thanks for wanting to help. Bug reports and feature requests go to
 [Issues](https://github.com/oxbow-app/oxbow/issues). For anything bigger than a small fix, open an issue before
 writing the code, so we agree on the approach and your time is not wasted.
 
+Everyone who takes part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## Requirements
 
 | Tool | Version | Used for |
