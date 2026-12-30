@@ -1,6 +1,6 @@
 [package]
 name = "oxbow"
-version = "0.14.0"
+version = "0.15.0"
 description = "Oxbow, a desktop database client"
 authors = ["Diego Inostroza"]
 license = "AGPL-3.0-only"
